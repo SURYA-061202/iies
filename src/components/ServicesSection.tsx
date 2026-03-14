@@ -1,70 +1,78 @@
 import { motion } from "framer-motion";
+import { Box, Layers, ScanSearch, CalendarClock, FileSpreadsheet, FolderSync } from "lucide-react";
 
 const services = [
   {
-    title: "Structural Engineering",
-    desc: "Design, analysis and assessment of structures to BS/EN standards. From feasibility through to detailed design and construction support.",
+    icon: Box,
+    title: "BIM Management & Coordination",
+    desc: "Full BIM management from EIR review through to model delivery. We coordinate multi-disciplinary teams to produce clash-free, federated models on time and to standard.",
   },
   {
-    title: "Civil Engineering",
-    desc: "Earthworks, drainage, highways and infrastructure design. Comprehensive civil solutions for complex multi-disciplinary projects.",
+    icon: Layers,
+    title: "3D Modelling & Digital Twins",
+    desc: "Accurate, LOD-compliant 3D models in Revit, Navisworks and Civil 3D. We build living digital twins that support operational decision-making beyond handover.",
   },
   {
-    title: "MEP Services",
-    desc: "Mechanical, electrical and plumbing design for commercial, industrial and residential developments across the UK.",
+    icon: ScanSearch,
+    title: "Clash Detection & Resolution",
+    desc: "Systematic spatial coordination using Navisworks and BIM Collab. We identify and resolve clashes before they reach site — saving time, cost and rework.",
   },
   {
-    title: "Project Management",
-    desc: "End-to-end delivery oversight including programme management, cost control and stakeholder coordination on Tier-1 frameworks.",
+    icon: CalendarClock,
+    title: "4D & 5D BIM",
+    desc: "Linking programme schedules and cost data to 3D models. We provide visual construction sequencing and quantity-linked cost intelligence for better project control.",
   },
   {
-    title: "Site Investigation",
-    desc: "Ground investigation, geotechnical assessment and environmental surveys. Rigorous data for informed design decisions.",
+    icon: FileSpreadsheet,
+    title: "COBie & Information Delivery",
+    desc: "Structured data drops in COBie format to BS 1192 and ISO 19650. We ensure your asset information is complete, validated and ready for FM systems.",
   },
   {
-    title: "Sustainability & Net Zero",
-    desc: "Carbon assessment, BREEAM, energy modelling and sustainability strategies aligned with UK Government net zero targets.",
+    icon: FolderSync,
+    title: "CDE Setup & Management",
+    desc: "Common Data Environment configuration on platforms including Autodesk Construction Cloud, Asite, Viewpoint and SharePoint. We establish naming, workflows and access controls.",
   },
 ];
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="py-[15vh] md:py-[20vh] bg-foreground text-background">
+    <section id="services" className="py-20 md:py-32 bg-foreground text-background">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 30 }}
+          className="max-w-2xl mb-14"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <span className="text-accent font-mono text-sm uppercase tracking-widest">Services</span>
-          <h2 className="text-display text-3xl md:text-5xl lg:text-6xl font-black mt-4">
-            Integrated Engineering<br />Services.
+          <p className="text-accent text-sm font-medium tracking-wide mb-3">Our BIM Services</p>
+          <h2 className="text-display text-3xl md:text-4xl lg:text-5xl font-black">
+            End-to-end BIM capability for every project stage.
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-background/10">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              className="bg-foreground p-8 md:p-12 group cursor-pointer hover:bg-accent transition-colors duration-300"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-            >
-              <span className="font-mono text-sm text-background/40 group-hover:text-background/70 tabular">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="text-display text-xl md:text-2xl font-bold mt-4 mb-4">
-                {service.title}
-              </h3>
-              <p className="text-body text-background/60 group-hover:text-background/80 text-sm leading-relaxed max-w-[45ch]">
-                {service.desc}
-              </p>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, i) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={service.title}
+                className="p-8 border border-background/10 hover:border-accent/40 transition-colors duration-300 group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+              >
+                <Icon className="w-6 h-6 text-accent mb-5" strokeWidth={1.5} />
+                <h3 className="text-display text-lg font-bold mb-3 group-hover:text-accent transition-colors duration-200">
+                  {service.title}
+                </h3>
+                <p className="text-background/55 text-sm leading-relaxed">
+                  {service.desc}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

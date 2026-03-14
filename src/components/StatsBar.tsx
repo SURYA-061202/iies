@@ -1,30 +1,30 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "£2.4B", label: "Managed Assets" },
-  { value: "99.8%", label: "Structural Compliance" },
-  { value: "450+", label: "Projects Delivered" },
-  { value: "22", label: "Years of Service" },
+  { value: "500+", label: "BIM Models Delivered" },
+  { value: "£1.8B", label: "Projects Digitised" },
+  { value: "ISO 19650", label: "Certified" },
+  { value: "15+", label: "Years Experience" },
 ];
 
 const StatsBar = () => {
   return (
-    <section className="border-y border-foreground/10 bg-secondary">
+    <section className="border-y border-foreground/8 bg-background">
       <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-foreground/8">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="p-8 md:p-12 border-r border-foreground/10 last:border-r-0"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              className="px-6 py-8 md:px-10 md:py-12"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
             >
-              <span className="text-display text-3xl md:text-4xl font-black text-foreground tabular">
+              <span className="text-display text-2xl md:text-3xl font-black text-foreground">
                 {stat.value}
               </span>
-              <p className="text-sm uppercase tracking-widest text-muted-foreground mt-2 font-medium">
+              <p className="text-xs text-muted-foreground mt-1.5 font-medium">
                 {stat.label}
               </p>
             </motion.div>

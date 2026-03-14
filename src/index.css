@@ -98,9 +98,6 @@
     font-variant-numeric: tabular-nums;
   }
   .grid-overlay {
-    background-image: 
-      linear-gradient(to right, hsl(0 0% 10% / 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(0 0% 10% / 0.03) 1px, transparent 1px);
-    background-size: calc(100% / 12) 80px;
+    background: none;
   }
 }
