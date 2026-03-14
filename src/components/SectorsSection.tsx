@@ -1,60 +1,66 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import transportImg from "@/assets/project-transport.jpg";
 import energyImg from "@/assets/project-energy.jpg";
 import buildingsImg from "@/assets/project-buildings.jpg";
 import waterImg from "@/assets/project-water.jpg";
 
 const sectors = [
-  { num: "01", title: "Transport", desc: "Highways, rail, bridges and tunnels", img: transportImg },
-  { num: "02", title: "Energy", desc: "Power generation and distribution", img: energyImg },
-  { num: "03", title: "Buildings", desc: "Commercial and residential structures", img: buildingsImg },
-  { num: "04", title: "Water", desc: "Treatment, supply and drainage", img: waterImg },
+  { title: "Transport", desc: "BIM coordination for highways, rail, bridges and tunnel programmes — delivering clash-free models across multi-contractor environments.", img: transportImg },
+  { title: "Energy", desc: "Digital twins and 4D BIM for power generation, transmission and renewable energy infrastructure across the UK.", img: energyImg },
+  { title: "Buildings", desc: "Full lifecycle BIM from concept design through to COBie handover for commercial, residential and public buildings.", img: buildingsImg },
+  { title: "Water", desc: "3D modelling and information management for water treatment, supply networks and flood defence projects.", img: waterImg },
 ];
 
 const SectorsSection = () => {
   return (
-    <section id="sectors" className="py-[15vh] md:py-[20vh]">
+    <section id="sectors" className="py-20 md:py-28">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-end"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <span className="text-accent font-mono text-sm uppercase tracking-widest">Sectors</span>
-          <h2 className="text-display text-3xl md:text-5xl lg:text-6xl font-black text-foreground mt-4">
-            Specialist Capability<br />Across Core Sectors.
-          </h2>
+          <div>
+            <p className="text-accent text-sm font-medium tracking-wide mb-3">Sectors</p>
+            <h2 className="text-display text-3xl md:text-4xl font-black text-foreground">
+              BIM delivery across the UK's core sectors.
+            </h2>
+          </div>
+          <p className="text-body text-muted-foreground md:text-right max-w-md md:ml-auto">
+            We adapt our digital engineering approach to the specific standards and workflows of each sector.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-foreground/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {sectors.map((sector, i) => (
             <motion.div
-              key={sector.num}
-              className="group relative border-r border-b border-foreground/10 overflow-hidden cursor-pointer"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={sector.title}
+              className="group relative overflow-hidden cursor-pointer bg-secondary"
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <div className="aspect-square relative">
+              <div className="relative aspect-[16/9] md:aspect-[2/1]">
                 <img
                   src={sector.img}
-                  alt={sector.title}
-                  className="absolute inset-0 w-full h-full object-cover grayscale opacity-0 group-hover:opacity-20 transition-opacity duration-400"
+                  alt={`${sector.title} sector BIM services`}
+                  className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="relative p-8 md:p-12 flex flex-col justify-between h-full">
-                  <span className="text-accent font-mono text-sm">{sector.num} //</span>
-                  <div>
-                    <h3 className="text-display text-3xl md:text-4xl font-bold group-hover:text-accent transition-colors duration-300">
-                      {sector.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mt-2">{sector.desc}</p>
-                  </div>
-                  <div className="absolute bottom-8 right-8 md:bottom-12 md:right-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <ArrowRight className="w-8 h-8 text-accent" />
+                <div className="relative p-8 md:p-10 flex flex-col justify-end h-full">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className="text-display text-2xl md:text-3xl font-bold text-foreground group-hover:text-accent transition-colors duration-200">
+                        {sector.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm mt-2 max-w-sm leading-relaxed">
+                        {sector.desc}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-accent transition-colors duration-200 shrink-0 mt-1" />
                   </div>
                 </div>
               </div>
