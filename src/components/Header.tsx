@@ -41,7 +41,7 @@ const Header = () => {
         "top-8 bg-transparent"}`
         }>
         
-        <div className="container-wide flex items-center justify-between h-16 lg:h-20">
+        <div className="container-wide flex items-center justify-between h-16 lg:h-20 border-white">
           <a href="#" className="relative z-10 flex items-center gap-1">
             <span className="font-heading text-2xl lg:text-[1.7rem] font-bold tracking-tight text-foreground">
               IIES
