@@ -6,61 +6,92 @@ import buildingsImg from "@/assets/project-buildings.jpg";
 import waterImg from "@/assets/project-water.jpg";
 
 const sectors = [
-  { title: "Transport", desc: "BIM coordination for highways, rail, bridges and tunnel programmes — delivering clash-free models across multi-contractor environments.", img: transportImg },
-  { title: "Energy", desc: "Digital twins and 4D BIM for power generation, transmission and renewable energy infrastructure across the UK.", img: energyImg },
-  { title: "Buildings", desc: "Full lifecycle BIM from concept design through to COBie handover for commercial, residential and public buildings.", img: buildingsImg },
-  { title: "Water", desc: "3D modelling and information management for water treatment, supply networks and flood defence projects.", img: waterImg },
+  {
+    title: "Transport",
+    desc: "BIM coordination for highways, rail, bridges and tunnel programmes across multi-contractor environments.",
+    img: transportImg,
+    stat: "200+ models",
+  },
+  {
+    title: "Energy",
+    desc: "Digital twins and 4D BIM for power generation, transmission and renewable energy infrastructure.",
+    img: energyImg,
+    stat: "£800M+ delivered",
+  },
+  {
+    title: "Buildings",
+    desc: "Full lifecycle BIM from concept through to COBie handover for commercial, residential and public buildings.",
+    img: buildingsImg,
+    stat: "50+ projects",
+  },
+  {
+    title: "Water",
+    desc: "3D modelling and information management for treatment works, supply networks and flood defence.",
+    img: waterImg,
+    stat: "Level 2 BIM",
+  },
 ];
 
 const SectorsSection = () => {
   return (
-    <section id="sectors" className="py-20 md:py-28">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+    <section id="sectors" className="py-24 md:py-36">
+      <div className="container-wide">
         <motion.div
-          className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-6 items-end"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          className="mb-16 md:mb-24"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
         >
-          <div>
-            <p className="text-accent text-sm font-medium tracking-wide mb-3">Sectors</p>
-            <h2 className="text-display text-3xl md:text-4xl font-black text-foreground">
-              BIM delivery across the UK's core sectors.
-            </h2>
+          <div className="flex items-center gap-3 mb-6">
+            <span className="w-8 h-[2px] bg-accent" />
+            <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Sectors</span>
           </div>
-          <p className="text-body text-muted-foreground md:text-right max-w-md md:ml-auto">
-            We adapt our digital engineering approach to the specific standards and workflows of each sector.
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
+              BIM delivery across the UK's core infrastructure sectors
+            </h2>
+            <p className="text-muted-foreground text-base leading-relaxed md:text-right max-w-md md:ml-auto">
+              We adapt our digital engineering approach to the specific standards and workflows of each sector.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Sectors — asymmetric magazine grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {sectors.map((sector, i) => (
             <motion.div
               key={sector.title}
-              className="group relative overflow-hidden cursor-pointer bg-secondary"
-              initial={{ opacity: 0, scale: 0.98 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              className={`group relative overflow-hidden cursor-pointer ${
+                i === 0 ? "md:row-span-2 md:aspect-auto aspect-[4/3]" : "aspect-[16/9]"
+              }`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
             >
-              <div className="relative aspect-[16/9] md:aspect-[2/1]">
-                <img
-                  src={sector.img}
-                  alt={`${sector.title} sector BIM services`}
-                  className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 grayscale group-hover:grayscale-0 transition-all duration-500"
-                />
-                <div className="relative p-8 md:p-10 flex flex-col justify-end h-full">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="text-display text-2xl md:text-3xl font-bold text-foreground group-hover:text-accent transition-colors duration-200">
-                        {sector.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm mt-2 max-w-sm leading-relaxed">
-                        {sector.desc}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-accent transition-colors duration-200 shrink-0 mt-1" />
+              <img
+                src={sector.img}
+                alt={`${sector.title} sector — BIM services`}
+                className="absolute inset-0 w-full h-full object-cover img-zoom"
+              />
+              <div className="absolute inset-0 bg-foreground/60 group-hover:bg-foreground/50 transition-colors duration-500" />
+
+              <div className="relative h-full flex flex-col justify-end p-6 md:p-8 lg:p-10">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <span className="inline-block text-accent text-[11px] font-bold tracking-widest uppercase mb-3">
+                      {sector.stat}
+                    </span>
+                    <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground mb-2">
+                      {sector.title}
+                    </h3>
+                    <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-sm">
+                      {sector.desc}
+                    </p>
+                  </div>
+                  <div className="shrink-0 w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
+                    <ArrowUpRight className="w-4 h-4 text-primary-foreground group-hover:text-accent-foreground transition-colors" />
                   </div>
                 </div>
               </div>
