@@ -1,33 +1,80 @@
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: "500+", label: "BIM Models Delivered" },
-  { value: "£1.8B", label: "Projects Digitised" },
-  { value: "ISO 19650", label: "Certified" },
-  { value: "15+", label: "Years Experience" },
+  { value: 500, suffix: "+", label: "BIM Models Delivered" },
+  { value: 1.8, suffix: "B", prefix: "£", label: "Projects Digitised" },
+  { value: 15, suffix: "+", label: "Years Experience" },
+  { value: 98, suffix: "%", label: "Client Retention" },
 ];
+
+function useCountUp(target: number, inView: boolean, duration = 2000) {
+  const [count, setCount] = useState(0);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!inView || started.current) return;
+    started.current = true;
+    const start = Date.now();
+    const tick = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [inView, target, duration]);
+
+  return count;
+}
+
+function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const count = useCountUp(stat.value, inView);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setInView(true); },
+      { threshold: 0.5 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const displayValue = stat.value >= 100
+    ? Math.round(count)
+    : count.toFixed(1);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="text-center py-10 md:py-14"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+    >
+      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tabular-nums tracking-tight">
+        {stat.prefix || ""}{displayValue}{stat.suffix}
+      </span>
+      <p className="text-muted-foreground text-sm mt-3 font-medium">
+        {stat.label}
+      </p>
+    </motion.div>
+  );
+}
 
 const StatsBar = () => {
   return (
-    <section className="border-y border-foreground/8 bg-background">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-foreground/8">
+    <section className="bg-secondary">
+      <div className="container-wide">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="px-6 py-8 md:px-10 md:py-12"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-            >
-              <span className="text-display text-2xl md:text-3xl font-black text-foreground">
-                {stat.value}
-              </span>
-              <p className="text-xs text-muted-foreground mt-1.5 font-medium">
-                {stat.label}
-              </p>
-            </motion.div>
+            <StatItem key={stat.label} stat={stat} index={i} />
           ))}
         </div>
       </div>

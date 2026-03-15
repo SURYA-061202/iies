@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Schibsted Grotesk", "sans-serif"],
-        body: ["Public Sans", "sans-serif"],
+        heading: ["Space Grotesk", "sans-serif"],
+        body: ["Inter", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -76,15 +76,10 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "clip-in": {
-          from: { clipPath: "inset(100% 0 0 0)" },
-          to: { clipPath: "inset(0 0 0 0)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "clip-in": "clip-in 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards",
       },
     },
   },
