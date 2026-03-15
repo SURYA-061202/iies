@@ -43,7 +43,7 @@ const Header = () => {
         
         <div className="container-wide flex items-center justify-between h-16 lg:h-20">
           <a href="#" className="relative z-10 flex items-center gap-1">
-            <span className="font-heading text-2xl lg:text-[1.7rem] font-bold tracking-tight text-foreground">
+            <span className="font-heading text-2xl lg:text-[1.7rem] font-bold tracking-tight text-foreground bg-[#fcfcfc]">
               IIES
             </span>
             
