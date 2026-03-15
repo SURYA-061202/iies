@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 500, suffix: "+", label: "BIM Models Delivered" },
-  { value: 1.8, suffix: "B", prefix: "£", label: "Projects Digitised" },
-  { value: 15, suffix: "+", label: "Years Experience" },
+  { value: 50, suffix: "+", label: "Projects Delivered" },
+  { value: 100, suffix: "M+", prefix: "$", label: "Projects Digitised" },
+  { value: 5, suffix: "+", label: "Years Experience" },
   { value: 98, suffix: "%", label: "Client Retention" },
 ];
 
@@ -45,7 +45,7 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
     return () => observer.disconnect();
   }, []);
 
-  const displayValue = stat.value >= 100
+  const displayValue = stat.label === "Projects Delivered" || stat.label === "Projects Digitised"
     ? Math.round(count)
     : count.toFixed(1);
 

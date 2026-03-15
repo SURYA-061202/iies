@@ -15,32 +15,33 @@ const AboutSection = () => {
           {/* Left column */}
           <motion.div
             className="lg:col-span-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-[2px] bg-accent" />
-              <span className="text-accent text-[13px] font-medium tracking-widest uppercase">About IIES</span>
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-10 h-[1px] bg-accent/40" />
+              <span className="text-accent text-[11px] font-black tracking-[0.3em] uppercase">Engineering Roots</span>
             </div>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance mb-8">
-              BIM specialists with engineering roots
+            <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[0.95] tracking-tighter mb-10">
+              Information <br /> Managers with <br /> <span className="text-accent drop-shadow-[0_0_10px_rgba(255,128,0,0.3)]">Vision.</span>
             </h2>
 
-            {/* Accreditations */}
-            <div className="grid grid-cols-2 gap-4">
+            {/* Accreditations badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {accreditations.map((item, i) => (
                 <motion.div
                   key={item.value}
-                  className="border-l-2 border-accent pl-4 py-2"
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  className="bg-secondary/40 border border-border/50 p-4 transition-all duration-300 hover:border-accent/40 group/badge relative overflow-hidden"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.3 + i * 0.08 }}
+                  transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
                 >
-                  <span className="font-heading text-base font-bold text-foreground block">{item.value}</span>
-                  <span className="text-muted-foreground text-xs">{item.label}</span>
+                  <div className="absolute top-0 right-0 w-12 h-12 bg-[hsl(var(--accent-cyan))/0.05] blur-xl opacity-0 group-hover/badge:opacity-100 transition-opacity duration-300" />
+                  <span className="font-heading text-sm font-bold text-foreground block tracking-tight relative z-10">{item.value}</span>
+                  <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-black opacity-60 relative z-10">{item.label}</span>
                 </motion.div>
               ))}
             </div>
@@ -48,33 +49,41 @@ const AboutSection = () => {
 
           {/* Right column */}
           <motion.div
-            className="lg:col-span-7 flex flex-col justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="lg:col-span-7 flex flex-col justify-center relative p-8 lg:p-12 bg-secondary/20 border border-border shadow-sm overflow-hidden group/card"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mb-6">
-              IIES is a BIM and digital engineering consultancy headquartered in the United Kingdom. 
-              We support Tier-1 contractors, developers and public sector clients with the digital 
-              tools and processes needed to deliver complex infrastructure on time and on budget.
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[hsl(var(--accent-cyan))/0.02] blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 right-0 p-4 text-[60px] font-black text-foreground/[0.03] select-none leading-none group-hover:text-accent/[0.05] transition-colors duration-500">
+              IIES
+            </div>
+
+            <p className="text-foreground text-xl md:text-2xl leading-[1.4] mb-8 font-medium tracking-tight">
+              IIES is a specialized BIM and Digital Engineering consultancy delivering
+              high-precision information architectures for global tier-1 infrastructure.
             </p>
-            <p className="text-muted-foreground text-base leading-relaxed mb-8">
-              Our team combines deep construction industry knowledge with BIM expertise built over 
-              15+ years. We don't just model — we manage information, coordinate disciplines and 
-              ensure every data point serves a purpose from design through to asset operation.
+            <p className="text-muted-foreground text-base leading-relaxed mb-12 max-w-2xl">
+              We move beyond generic 3D modelling by integrating deep structural knowledge with
+              advanced data schemas. Our methodologies ensure ISO 19650 compliance while
+              driving quantifiable efficiency across the design-to-delivery pipeline.
             </p>
 
-            {/* Quote */}
-            <blockquote className="border-l-2 border-accent pl-6 py-2">
-              <p className="text-foreground/70 text-base italic leading-relaxed mb-3">
-                "IIES transformed how we manage digital information on our largest infrastructure programme. 
-                Their BIM coordination reduced rework by 40% and saved us three months on programme."
+            {/* Premium Quote Overlay */}
+            <div className="bg-background/80 backdrop-blur-sm border-l-4 border-accent p-8 relative">
+              <p className="text-foreground/80 text-lg italic leading-relaxed mb-4 font-medium">
+                "IIES redefined the information flow on our largest capital projects.
+                Their data-first approach eliminated the typical coordination friction
+                and secured our handover success."
               </p>
-              <cite className="text-sm text-muted-foreground not-italic">
-                — Programme Director, Tier-1 UK Contractor
-              </cite>
-            </blockquote>
+              <footer className="flex items-center gap-3">
+                <span className="h-[1px] w-6 bg-accent opacity-40" />
+                <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+                  Head of Infrastructure Delivery, Major UK Rail Project
+                </span>
+              </footer>
+            </div>
           </motion.div>
         </div>
       </div>

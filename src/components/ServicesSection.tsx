@@ -88,7 +88,7 @@ const ServicesSection = () => {
               3D Modelling at the core of everything we deliver
             </h2>
             <p className="text-muted-foreground text-base leading-relaxed max-w-md lg:ml-auto">
-              Our primary service is producing accurate, LOD-compliant 3D BIM models across all 
+              Our primary service is producing accurate, LOD-compliant 3D BIM models across all
               RIBA stages — from conceptual massing to as-built asset handover.
             </p>
           </div>
@@ -96,78 +96,78 @@ const ServicesSection = () => {
 
         {/* Hero service — 3D Modelling */}
         <motion.div
-          className="bg-foreground text-primary-foreground p-8 md:p-12 lg:p-16 mb-6"
+          className="bg-card border border-border p-8 md:p-12 lg:p-16 mb-6 shadow-2xl relative overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-5">
-              <div className="flex items-center gap-3 mb-5">
-                <Box className="w-5 h-5 text-accent" strokeWidth={1.5} />
-                <span className="text-accent text-[11px] font-bold tracking-widest uppercase">Core Service</span>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 blur-[100px] rounded-full -mr-32 -mt-32" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20">
+            <div className="lg:col-span-5 relative z-10">
+              <div className="flex items-center gap-3 mb-6">
+                <Box className="w-5 h-5 text-accent" strokeWidth={2} />
+                <span className="text-accent text-[11px] font-bold tracking-[0.2em] uppercase">Core Capability</span>
               </div>
-              <h3 className="font-heading text-3xl md:text-4xl font-bold leading-[1.1] mb-5">
-                3D BIM Modelling & Digital Twins
+              <h3 className="font-heading text-4xl md:text-5xl font-bold leading-[1] mb-6 tracking-tighter">
+                Integrated <br /> 3D Ecosystems
               </h3>
-              <p className="text-primary-foreground/60 text-base leading-relaxed mb-8">
-                We produce LOD-compliant 3D models in Revit, Civil 3D, Navisworks and Tekla — 
-                with embedded data structured for every RIBA work stage. Our models aren't just 
-                geometry; they're living information assets that drive coordination, cost planning 
-                and operational decision-making.
+              <p className="text-muted-foreground text-base leading-relaxed mb-10 font-medium">
+                We deliver high-fidelity Revit, Civil 3D, and Tekla environments
+                optimized for multi-discipline coordination. Our models are engineered
+                to be the single source of truth for the entire project lifecycle.
               </p>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {["Revit", "Civil 3D", "Navisworks", "Tekla", "ArchiCAD", "Dynamo"].map((tool) => (
-                  <span key={tool} className="px-3 py-1.5 border border-primary-foreground/15 text-primary-foreground/50 text-[11px] font-medium">
+              <div className="flex flex-wrap gap-2 mb-10">
+                {["Revit", "Civil 3D", "Navisworks", "Tekla", "Dynamo", "Solibri"].map((tool) => (
+                  <span key={tool} className="px-3 py-1 bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider border border-border/50">
                     {tool}
                   </span>
                 ))}
               </div>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-accent text-accent-foreground font-semibold text-sm hover:bg-background hover:text-foreground transition-all duration-300 group"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-bold text-[11px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 shadow-xl shadow-primary/10"
               >
-                Discuss Your Model Requirements
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Request Technical Brief
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
             {/* LOD stages */}
-            <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 mb-6">
-                <Layers className="w-4 h-4 text-accent" strokeWidth={1.5} />
-                <span className="text-primary-foreground/50 text-[11px] font-bold tracking-widest uppercase">Level of Development by RIBA Stage</span>
+            <div className="lg:col-span-7 relative z-10 lg:pl-10 lg:border-l border-border/50">
+              <div className="flex items-center gap-2 mb-8">
+                <Layers className="w-4 h-4 text-accent" strokeWidth={2} />
+                <span className="text-muted-foreground text-[10px] font-bold tracking-[0.15em] uppercase">LOD Specification Matrix</span>
               </div>
-              <div className="space-y-0 border-t border-primary-foreground/10">
+              <div className="space-y-4">
                 {lodStages.map((stage, i) => (
                   <motion.div
                     key={stage.stage}
-                    className="group py-5 border-b border-primary-foreground/10 cursor-default"
-                    initial={{ opacity: 0, x: 15 }}
+                    className="p-5 bg-secondary/30 border border-border/40 hover:border-accent/40 shadow-sm transition-all duration-300 relative overflow-hidden group/item"
+                    initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
                   >
-                    <div className="grid grid-cols-12 gap-3 items-start">
-                      <div className="col-span-3 md:col-span-2">
-                        <span className="text-accent text-xs font-bold">{stage.lod}</span>
-                        <p className="text-primary-foreground/30 text-[10px] mt-0.5">{stage.stage}</p>
-                      </div>
-                      <div className="col-span-9 md:col-span-10">
-                        <p className="text-primary-foreground/80 text-sm font-medium mb-1">
-                          {stage.riba}
-                        </p>
-                        <p className="text-primary-foreground/40 text-xs leading-relaxed mb-2">
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 blur-2xl group-hover/item:bg-[hsl(var(--accent-cyan))/0.1] transition-colors duration-500" />
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                      <div>
+                        <div className="flex items-center gap-3 mb-1">
+                          <span className="text-accent text-xs font-black tracking-widest uppercase">{stage.lod}</span>
+                          <span className="h-[1px] w-4 bg-border" />
+                          <span className="text-foreground text-[13px] font-bold uppercase tracking-tight">{stage.riba}</span>
+                        </div>
+                        <p className="text-muted-foreground text-xs leading-relaxed max-w-sm">
                           {stage.desc}
                         </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {stage.deliverables.map((d) => (
-                            <span key={d} className="text-[10px] text-accent/70 font-medium">
-                              {d}{stage.deliverables.indexOf(d) < stage.deliverables.length - 1 ? " ·" : ""}
-                            </span>
-                          ))}
-                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-1 md:justify-end max-w-[180px]">
+                        {stage.deliverables.slice(0, 2).map((d) => (
+                          <span key={d} className="px-2 py-0.5 bg-background border border-border/50 text-[9px] font-bold text-muted-foreground group-hover/item:text-accent group-hover/item:border-accent/40 transition-colors duration-500 uppercase tracking-tighter">
+                            {d}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </motion.div>
