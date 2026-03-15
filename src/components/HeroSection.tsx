@@ -47,7 +47,7 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              Bringing clarity to complex infrastructure
+              LOD-compliant 3D modelling for complex infrastructure
             </motion.h1>
 
             <motion.p
@@ -56,8 +56,8 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              3D coordination, digital twins and information management
-              for the UK's most demanding programmes.
+              Accurate BIM models from LOD 100 to LOD 500 across every RIBA stage — 
+              3D coordination, digital twins and data-rich deliverables for UK infrastructure.
             </motion.p>
 
             <motion.div
