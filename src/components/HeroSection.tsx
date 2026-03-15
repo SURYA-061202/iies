@@ -47,7 +47,7 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              Bringing clarity to complex infrastructure
+              LOD-compliant 3D modelling for complex infrastructure
             </motion.h1>
 
             <motion.p
