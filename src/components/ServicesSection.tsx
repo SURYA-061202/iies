@@ -1,41 +1,79 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Box, Layers } from "lucide-react";
+import { ArrowRight, Box, Layers, Building2, Zap, PenTool } from "lucide-react";
+import { useState } from "react";
 
-const lodStages = [
+const disciplines = [
   {
-    stage: "Stage 1",
-    riba: "Preparation & Briefing",
-    lod: "LOD 100",
-    desc: "Conceptual massing models showing area, height, volume and orientation. Used for feasibility studies and optioneering.",
-    deliverables: ["Mass models", "Site context", "Spatial layouts"],
+    id: "structural",
+    icon: Building2,
+    label: "Structural Modelling",
+    tagline: "Load-bearing precision from foundation to roof.",
+    description:
+      "We model complete structural systems — concrete frames, steel connections, post-tensioned slabs, foundations and retaining walls — with geometry accurate enough for fabrication and clash-free coordination.",
+    capabilities: [
+      "Reinforced concrete frames & slabs",
+      "Structural steelwork with connections",
+      "Foundation systems & piling layouts",
+      "Precast element detailing",
+      "Rebar modelling & scheduling",
+      "Structural analysis integration",
+    ],
+    tools: ["Revit Structure", "Tekla Structures", "ETABS", "Robot Structural"],
+    lodStages: [
+      { lod: "LOD 100", phase: "Feasibility", desc: "Massing volumes showing structural grid, floor-to-floor heights and overall building envelope for early-stage feasibility." },
+      { lod: "LOD 200", phase: "Scheme Design", desc: "Generic structural elements — beams, columns, slabs — with approximate sizes and spatial relationships for design development." },
+      { lod: "LOD 300", phase: "Detailed Design", desc: "Accurate member sizes, connection types, material grades and reinforcement layouts suitable for coordination and clash detection." },
+      { lod: "LOD 350", phase: "Construction", desc: "Fully detailed connections, embed plates, bracketry, pour sequences and construction joints for fabrication-level output." },
+      { lod: "LOD 400–500", phase: "As-Built", desc: "Verified as-built geometry with installed reinforcement, actual steel connections and structural monitoring data for asset handover." },
+    ],
   },
   {
-    stage: "Stage 2",
-    riba: "Concept Design",
-    lod: "LOD 200",
-    desc: "Generic models with approximate geometry, quantities and spatial relationships. Systems and assemblies modelled with indicative sizing.",
-    deliverables: ["Schematic models", "Spatial coordination", "Design options"],
+    id: "mep",
+    icon: Zap,
+    label: "MEP Modelling",
+    tagline: "Every duct, pipe and cable tray — coordinated.",
+    description:
+      "Our MEP models integrate mechanical, electrical and plumbing systems into a single federated environment — resolving spatial conflicts before they reach site and enabling accurate quantity extraction.",
+    capabilities: [
+      "HVAC ductwork & plant rooms",
+      "Piping systems & drainage networks",
+      "Electrical containment & distribution",
+      "Fire protection & suppression systems",
+      "Cable tray & conduit routing",
+      "Plant equipment & access clearances",
+    ],
+    tools: ["Revit MEP", "Navisworks", "BIM Collab", "Solibri"],
+    lodStages: [
+      { lod: "LOD 100", phase: "Feasibility", desc: "Schematic zones indicating plant room locations, riser positions and main service corridor routes for spatial planning." },
+      { lod: "LOD 200", phase: "Scheme Design", desc: "Indicative routing of primary ductwork, pipework and containment with approximate sizing for spatial allocation." },
+      { lod: "LOD 300", phase: "Detailed Design", desc: "Fully routed systems with accurate pipe diameters, duct sizes, insulation, fittings and equipment specifications for coordination." },
+      { lod: "LOD 350", phase: "Construction", desc: "Hanger locations, penetration sleeves, access panels and installation sequences with support steelwork for on-site execution." },
+      { lod: "LOD 400–500", phase: "As-Built", desc: "Verified installed systems with actual equipment serial numbers, commissioning data and maintenance parameters." },
+    ],
   },
   {
-    stage: "Stage 3",
-    riba: "Spatial Coordination",
-    lod: "LOD 300",
-    desc: "Accurate geometry with specific systems, quantities and dimensions. Models suitable for clash detection and design coordination.",
-    deliverables: ["Coordinated models", "Clash reports", "Design freeze"],
-  },
-  {
-    stage: "Stage 4",
-    riba: "Technical Design",
-    lod: "LOD 350–400",
-    desc: "Detailed models with connections, supports, bracketry and fabrication-level geometry. Construction-ready information for subcontractors.",
-    deliverables: ["Construction models", "Fabrication data", "4D sequences"],
-  },
-  {
-    stage: "Stage 5",
-    riba: "Manufacturing & Construction",
-    lod: "LOD 400–500",
-    desc: "As-built models reflecting actual field conditions. Verified geometry, installed equipment data and maintenance parameters for asset handover.",
-    deliverables: ["As-built models", "COBie data", "O&M information"],
+    id: "architectural",
+    icon: PenTool,
+    label: "Architectural Modelling",
+    tagline: "Precision detailing that builds confidence.",
+    description:
+      "We produce architectural BIM models with full wall build-ups, door and window schedules, room data, finishes and facade detailing — delivering coordinated design information from concept through to construction documentation.",
+    capabilities: [
+      "Wall build-ups & partition systems",
+      "Curtain wall & facade detailing",
+      "Door, window & ironmongery schedules",
+      "Room data sheets & finish schedules",
+      "Ceiling plans & bulkhead detailing",
+      "Stair, balustrade & handrail modelling",
+    ],
+    tools: ["Revit Architecture", "AutoCAD", "Dynamo", "Enscape"],
+    lodStages: [
+      { lod: "LOD 100", phase: "Feasibility", desc: "Conceptual massing showing building footprint, height, volume and orientation for early design exploration and planning." },
+      { lod: "LOD 200", phase: "Scheme Design", desc: "Generic walls, floors, roofs with approximate openings, preliminary room layouts and indicative material assignments." },
+      { lod: "LOD 300", phase: "Detailed Design", desc: "Specific wall assemblies, accurate openings with frame details, material specifications, room finishes and ceiling layouts." },
+      { lod: "LOD 350", phase: "Construction", desc: "Fully detailed junctions, thresholds, expansion joints, tile layouts and construction-ready documentation with annotation." },
+      { lod: "LOD 400–500", phase: "As-Built", desc: "Verified installed conditions with actual product data, warranty information and maintenance schedules for facilities management." },
+    ],
   },
 ];
 
@@ -58,7 +96,7 @@ const supportingServices = [
   {
     num: "04",
     title: "COBie & Data Delivery",
-    desc: "Structured data drops in COBie format to BS 1192 and ISO 19650, validated and FM-ready.",
+    desc: "Structured data drops in COBie format validated and FM-ready, aligned with ISO 19650 requirements.",
   },
   {
     num: "05",
@@ -68,10 +106,14 @@ const supportingServices = [
 ];
 
 const ServicesSection = () => {
+  const [activeDiscipline, setActiveDiscipline] = useState("structural");
+  const active = disciplines.find((d) => d.id === activeDiscipline)!;
+  const ActiveIcon = active.icon;
+
   return (
     <section id="services" className="py-24 md:py-36">
       <div className="container-wide">
-        {/* Section header */}
+        {/* Header */}
         <motion.div
           className="mb-16 md:mb-24"
           initial={{ opacity: 0, y: 20 }}
@@ -81,94 +123,146 @@ const ServicesSection = () => {
         >
           <div className="flex items-center gap-3 mb-6">
             <span className="w-8 h-[2px] bg-accent" />
-            <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Our Services</span>
+            <span className="text-accent text-[13px] font-medium tracking-widest uppercase">
+              Our Services
+            </span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
             <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
-              3D Modelling at the core of everything we deliver
+              3D Modelling across every discipline and LOD stage
             </h2>
             <p className="text-muted-foreground text-base leading-relaxed max-w-md lg:ml-auto">
-              Our primary service is producing accurate, LOD-compliant 3D BIM models across all
-              RIBA stages — from conceptual massing to as-built asset handover.
+              We deliver LOD-compliant 3D BIM models for structural, MEP and
+              architectural disciplines — from conceptual massing through to
+              as-built asset handover.
             </p>
           </div>
         </motion.div>
 
-        {/* Hero service — 3D Modelling */}
+        {/* Discipline selector tabs */}
         <motion.div
-          className="bg-card border border-border p-8 md:p-12 lg:p-16 mb-6 shadow-2xl relative overflow-hidden"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="flex flex-wrap gap-2 mb-8"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        >
+          {disciplines.map((d) => {
+            const Icon = d.icon;
+            const isActive = d.id === activeDiscipline;
+            return (
+              <button
+                key={d.id}
+                onClick={() => setActiveDiscipline(d.id)}
+                className={`group flex items-center gap-2.5 px-5 py-3 text-[11px] font-bold uppercase tracking-widest border transition-all duration-300 ${
+                  isActive
+                    ? "bg-accent text-accent-foreground border-accent shadow-lg shadow-accent/10"
+                    : "bg-card text-muted-foreground border-border hover:border-accent/50 hover:text-foreground"
+                }`}
+              >
+                <Icon className="w-4 h-4" strokeWidth={2} />
+                {d.label}
+              </button>
+            );
+          })}
+        </motion.div>
+
+        {/* Active discipline detail */}
+        <motion.div
+          key={activeDiscipline}
+          className="bg-card border border-border p-8 md:p-12 lg:p-16 mb-6 shadow-2xl relative overflow-hidden"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
         >
           <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 blur-[100px] rounded-full -mr-32 -mt-32" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20">
+            {/* Left — overview */}
             <div className="lg:col-span-5 relative z-10">
               <div className="flex items-center gap-3 mb-6">
-                <Box className="w-5 h-5 text-accent" strokeWidth={2} />
-                <span className="text-accent text-[11px] font-bold tracking-[0.2em] uppercase">Core Capability</span>
+                <ActiveIcon className="w-5 h-5 text-accent" strokeWidth={2} />
+                <span className="text-accent text-[11px] font-bold tracking-[0.2em] uppercase">
+                  {active.label}
+                </span>
               </div>
-              <h3 className="font-heading text-4xl md:text-5xl font-bold leading-[1] mb-6 tracking-tighter">
-                Integrated <br /> 3D Ecosystems
+              <h3 className="font-heading text-3xl md:text-4xl font-bold leading-[1.05] mb-4 tracking-tight text-foreground">
+                {active.tagline}
               </h3>
-              <p className="text-muted-foreground text-base leading-relaxed mb-10 font-medium">
-                We deliver high-fidelity Revit, Civil 3D, and Tekla environments
-                optimized for multi-discipline coordination. Our models are engineered
-                to be the single source of truth for the entire project lifecycle.
+              <p className="text-muted-foreground text-sm leading-relaxed mb-8">
+                {active.description}
               </p>
+
+              {/* Capabilities */}
+              <div className="mb-8">
+                <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-muted-foreground mb-3 block">
+                  Capabilities
+                </span>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                  {active.capabilities.map((c) => (
+                    <li
+                      key={c}
+                      className="text-foreground text-xs leading-relaxed flex items-start gap-2"
+                    >
+                      <span className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tools */}
               <div className="flex flex-wrap gap-2 mb-10">
-                {["Revit", "Civil 3D", "Navisworks", "Tekla", "Dynamo", "Solibri"].map((tool) => (
-                  <span key={tool} className="px-3 py-1 bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider border border-border/50">
+                {active.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="px-3 py-1 bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider border border-border/50"
+                  >
                     {tool}
                   </span>
                 ))}
               </div>
+
               <a
                 href="#contact"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-bold text-[11px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 shadow-xl shadow-primary/10"
               >
-                Request Technical Brief
+                Discuss Your Project
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
-            {/* LOD stages */}
+            {/* Right — LOD stages */}
             <div className="lg:col-span-7 relative z-10 lg:pl-10 lg:border-l border-border/50">
               <div className="flex items-center gap-2 mb-8">
                 <Layers className="w-4 h-4 text-accent" strokeWidth={2} />
-                <span className="text-muted-foreground text-[10px] font-bold tracking-[0.15em] uppercase">LOD Specification Matrix</span>
+                <span className="text-muted-foreground text-[10px] font-bold tracking-[0.15em] uppercase">
+                  LOD Progression — {active.label}
+                </span>
               </div>
               <div className="space-y-4">
-                {lodStages.map((stage, i) => (
+                {active.lodStages.map((stage, i) => (
                   <motion.div
-                    key={stage.stage}
+                    key={stage.lod}
                     className="p-5 bg-secondary/30 border border-border/40 hover:border-accent/40 shadow-sm transition-all duration-300 relative overflow-hidden group/item"
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
                   >
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 blur-2xl group-hover/item:bg-[hsl(var(--accent-cyan))/0.1] transition-colors duration-500" />
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-                      <div>
-                        <div className="flex items-center gap-3 mb-1">
-                          <span className="text-accent text-xs font-black tracking-widest uppercase">{stage.lod}</span>
-                          <span className="h-[1px] w-4 bg-border" />
-                          <span className="text-foreground text-[13px] font-bold uppercase tracking-tight">{stage.riba}</span>
-                        </div>
-                        <p className="text-muted-foreground text-xs leading-relaxed max-w-sm">
-                          {stage.desc}
-                        </p>
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 blur-2xl group-hover/item:bg-accent/10 transition-colors duration-500" />
+                    <div className="relative z-10">
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="text-accent text-xs font-black tracking-widest uppercase">
+                          {stage.lod}
+                        </span>
+                        <span className="h-[1px] w-4 bg-border" />
+                        <span className="text-foreground text-[13px] font-bold uppercase tracking-tight">
+                          {stage.phase}
+                        </span>
                       </div>
-                      <div className="flex flex-wrap gap-1 md:justify-end max-w-[180px]">
-                        {stage.deliverables.slice(0, 2).map((d) => (
-                          <span key={d} className="px-2 py-0.5 bg-background border border-border/50 text-[9px] font-bold text-muted-foreground group-hover/item:text-accent group-hover/item:border-accent/40 transition-colors duration-500 uppercase tracking-tighter">
-                            {d}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-muted-foreground text-xs leading-relaxed">
+                        {stage.desc}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -187,7 +281,9 @@ const ServicesSection = () => {
         >
           <div className="flex items-center gap-3 mb-8">
             <span className="w-8 h-[2px] bg-border" />
-            <span className="text-muted-foreground text-[13px] font-medium tracking-widest uppercase">Supporting Services</span>
+            <span className="text-muted-foreground text-[13px] font-medium tracking-widest uppercase">
+              Supporting Services
+            </span>
           </div>
 
           <div className="border-t border-border">
