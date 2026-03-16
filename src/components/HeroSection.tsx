@@ -33,7 +33,7 @@ const HeroSection = () => {
             >
               <div className="h-[2px] w-12 bg-accent shadow-[0_0_15px_rgba(255,128,0,0.5)]" />
               <span className="text-accent text-[11px] font-bold tracking-[0.4em] uppercase">
-                High-Fidelity BIM Intelligence
+                3D BIM Modelling Specialists
               </span>
             </motion.div>
 
@@ -43,9 +43,9 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              Engineering <br />
-              Infrastructure <br />
-              <span className="text-accent">at Scale.</span>
+              Structural. MEP. <br />
+              Architectural. <br />
+              <span className="text-accent">Modelled.</span>
             </motion.h1>
 
             <motion.p
@@ -54,9 +54,9 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.9 }}
             >
-              Precision-driven BIM coordination and digital engineering for
-              multi-billion dollar infrastructure projects. LOD 500 compliant deliverables
-              integrated with advanced project validation.
+              LOD-compliant 3D BIM models for structural, MEP and architectural
+              disciplines — from conceptual massing through to as-built
+              asset handover across complex infrastructure projects.
             </motion.p>
 
             <motion.div
