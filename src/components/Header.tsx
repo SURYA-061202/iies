@@ -38,12 +38,11 @@ const megaMenuData: MegaMenuGroup[] = [
 
 const primaryNav = [
   { label: "Projects", href: "#projects" },
-  { label: "Markets & Services", href: "#services", hasMega: true },
-  { label: "About Us", href: "#about" },
+  { label: "Services & Sectors", href: "#services", hasMega: true },
+  { label: "About", href: "#about" },
 ];
 
 const utilityNav = [
-  { label: "News", href: "#" },
   { label: "Contact", href: "#contact" },
 ];
 
