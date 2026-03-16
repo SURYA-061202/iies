@@ -11,44 +11,26 @@ const megaMenuData: MegaMenuGroup[] = [
   {
     heading: "SECTORS",
     items: [
-      {
-        label: "Transport",
-        href: "#sectors",
-        children: [
-          { label: "Highways & Roads", href: "#sectors" },
-          { label: "Rail & Metro", href: "#sectors" },
-          { label: "Bridges & Tunnels", href: "#sectors" },
-          { label: "Aviation", href: "#sectors" },
-        ],
-      },
-      { label: "Energy", href: "#sectors", children: [
-        { label: "Nuclear", href: "#sectors" },
-        { label: "Renewables", href: "#sectors" },
-        { label: "Power Networks", href: "#sectors" },
-      ]},
-      { label: "Buildings", href: "#sectors", children: [
-        { label: "Commercial", href: "#sectors" },
-        { label: "Healthcare", href: "#sectors" },
-        { label: "Education", href: "#sectors" },
-      ]},
-      { label: "Water", href: "#sectors", children: [
-        { label: "Water Treatment", href: "#sectors" },
-        { label: "Flood Defence", href: "#sectors" },
-        { label: "Drainage Networks", href: "#sectors" },
-      ]},
+      { label: "Transport", href: "#sectors" },
+      { label: "Energy", href: "#sectors" },
+      { label: "Buildings", href: "#sectors" },
+      { label: "Water", href: "#sectors" },
     ],
   },
   {
-    heading: "KEY SERVICES",
+    heading: "SERVICES",
     items: [
-      { label: "3D Modelling", href: "#services", children: [
-        { label: "Structural Modelling", href: "#services" },
-        { label: "MEP Modelling", href: "#services" },
-        { label: "Architectural Modelling", href: "#services" },
-      ]},
+      {
+        label: "3D Modelling",
+        href: "#services",
+        children: [
+          { label: "Structural Modelling", href: "#services" },
+          { label: "MEP Modelling", href: "#services" },
+          { label: "Architectural Modelling", href: "#services" },
+        ],
+      },
       { label: "BIM Management", href: "#services" },
       { label: "Clash Detection", href: "#services" },
-      { label: "4D & 5D BIM", href: "#services" },
       { label: "Digital Delivery", href: "#services" },
     ],
   },
@@ -56,12 +38,11 @@ const megaMenuData: MegaMenuGroup[] = [
 
 const primaryNav = [
   { label: "Projects", href: "#projects" },
-  { label: "Markets & Services", href: "#services", hasMega: true },
-  { label: "About Us", href: "#about" },
+  { label: "Services & Sectors", href: "#services", hasMega: true },
+  { label: "About", href: "#about" },
 ];
 
 const utilityNav = [
-  { label: "News", href: "#" },
   { label: "Contact", href: "#contact" },
 ];
 
