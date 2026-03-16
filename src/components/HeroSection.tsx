@@ -33,7 +33,7 @@ const HeroSection = () => {
             >
               <div className="h-[2px] w-12 bg-accent shadow-[0_0_15px_rgba(255,128,0,0.5)]" />
               <span className="text-accent text-[11px] font-bold tracking-[0.4em] uppercase">
-                High-Fidelity BIM Intelligence
+                3D BIM Modelling Specialists
               </span>
             </motion.div>
 
