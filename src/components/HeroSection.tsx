@@ -43,9 +43,9 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              Engineering <br />
-              Infrastructure <br />
-              <span className="text-accent">at Scale.</span>
+              Structural. MEP. <br />
+              Architectural. <br />
+              <span className="text-accent">Modelled.</span>
             </motion.h1>
 
             <motion.p
