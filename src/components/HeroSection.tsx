@@ -54,9 +54,9 @@ const HeroSection = () => {
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.9 }}
             >
-              Precision-driven BIM coordination and digital engineering for
-              multi-billion dollar infrastructure projects. LOD 500 compliant deliverables
-              integrated with advanced project validation.
+              LOD-compliant 3D BIM models for structural, MEP and architectural
+              disciplines — from conceptual massing through to as-built
+              asset handover across complex infrastructure projects.
             </motion.p>
 
             <motion.div
