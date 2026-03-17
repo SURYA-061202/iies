@@ -6,34 +6,34 @@ import energyImg from "@/assets/project-energy.jpg";
 import buildingsImg from "@/assets/project-buildings.jpg";
 
 const projects = [
-  {
-    img: transportImg,
-    sector: "Transport",
-    title: "HS2 — BIM Coordination Package",
-    scope: "Multi-discipline clash detection & 4D sequencing across 12km civils package",
-    value: "£420M",
-    lod: "LOD 400",
-    services: ["BIM Coordination", "4D Sequencing", "Clash Detection"],
-  },
-  {
-    img: energyImg,
-    sector: "Energy",
-    title: "Hinkley Point C — Digital Twin",
-    scope: "Federated Revit model & COBie data delivery for turbine hall MEP systems",
-    value: "£180M",
-    lod: "LOD 500",
-    services: ["Digital Twin", "COBie", "Federation"],
-  },
-  {
-    img: buildingsImg,
-    sector: "Buildings",
-    title: "Manchester Civic Quarter Hub",
-    scope: "Full lifecycle BIM from Stage 2 concept through to Stage 5 asset handover",
-    value: "£95M",
-    lod: "LOD 500",
-    services: ["BIM Management", "3D Modelling", "Handover"],
-  },
-];
+{
+  img: transportImg,
+  sector: "Transport",
+  title: "HS2 — BIM Coordination Package",
+  scope: "Multi-discipline clash detection & 4D sequencing across 12km civils package",
+  value: "£420M",
+  lod: "LOD 400",
+  services: ["BIM Coordination", "4D Sequencing", "Clash Detection"]
+},
+{
+  img: energyImg,
+  sector: "Energy",
+  title: "Hinkley Point C — Digital Twin",
+  scope: "Federated Revit model & COBie data delivery for turbine hall MEP systems",
+  value: "£180M",
+  lod: "LOD 500",
+  services: ["Digital Twin", "COBie", "Federation"]
+},
+{
+  img: buildingsImg,
+  sector: "Buildings",
+  title: "Manchester Civic Quarter Hub",
+  scope: "Full lifecycle BIM from Stage 2 concept through to Stage 5 asset handover",
+  value: "£95M",
+  lod: "LOD 500",
+  services: ["BIM Management", "3D Modelling", "Handover"]
+}];
+
 
 interface ProjectsSectionProps {
   isHome?: boolean;
@@ -43,15 +43,15 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
   const displayProjects = isHome ? projects.slice(0, 2) : projects;
 
   return (
-    <section id="projects" className="py-24 md:py-36 bg-foreground border-t border-primary-foreground/10">
+    <section id="projects" className="py-24 md:py-36 border-t border-primary-foreground/10 bg-black">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+          transition={{ duration: 0.6 }}>
+          
           <div className="flex items-center gap-3 mb-6">
             <span className="w-8 h-[2px] bg-accent" />
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Projects</span>
@@ -68,23 +68,23 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6">
-          {displayProjects.map((project, i) => (
-            <motion.div
-              key={project.title}
-              className="group grid grid-cols-1 lg:grid-cols-12 bg-foreground border border-primary-foreground/10 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-            >
+          {displayProjects.map((project, i) =>
+          <motion.div
+            key={project.title}
+            className="group grid grid-cols-1 lg:grid-cols-12 bg-foreground border border-primary-foreground/10 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.1 }}>
+            
               {/* Image with technical overlay */}
               <div className="lg:col-span-5 relative overflow-hidden">
                 <div className="aspect-[16/10] lg:aspect-auto lg:h-full">
                   <img
-                    src={project.img}
-                    alt={project.title}
-                    className="w-full h-full object-cover img-zoom grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700"
-                  />
+                  src={project.img}
+                  alt={project.title}
+                  className="w-full h-full object-cover img-zoom grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700" />
+                
                   <div className="absolute inset-0 bg-gradient-to-r from-foreground via-transparent to-transparent opacity-80" />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-accent text-accent-foreground text-[9px] font-black uppercase tracking-widest shadow-lg">
@@ -120,14 +120,14 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                 </p>
 
                 <div className="flex flex-wrap gap-2 relative z-10">
-                  {project.services.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-primary-foreground/40 border border-primary-foreground/10 bg-primary-foreground/5 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300"
-                    >
+                  {project.services.map((tag) =>
+                <span
+                  key={tag}
+                  className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-primary-foreground/40 border border-primary-foreground/10 bg-primary-foreground/5 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300">
+                  
                       {tag}
                     </span>
-                  ))}
+                )}
                 </div>
 
                 <div className="absolute top-10 right-10 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0 relative z-10">
@@ -135,28 +135,28 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                 </div>
               </div>
             </motion.div>
-          ))}
+          )}
         </div>
 
-        {isHome && (
-          <motion.div
-            className="mt-16 text-center"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
+        {isHome &&
+        <motion.div
+          className="mt-16 text-center"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}>
+          
             <Link
-              to="/projects"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-primary-foreground hover:text-foreground transition-all duration-500 shadow-xl"
-            >
+            to="/projects"
+            className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-primary-foreground hover:text-foreground transition-all duration-500 shadow-xl">
+            
               View Full Portfolio
               <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
-        )}
+        }
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default ProjectsSection;
