@@ -414,7 +414,7 @@ const Header = () => {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.15 + gi * 0.1 }}
                 >
-                  <h3 className="font-heading text-[11px] font-bold tracking-[0.2em] uppercase text-muted-foreground mb-4">
+                  <h3 className="font-heading text-[11px] font-bold tracking-[0.2em] uppercase text-primary-foreground/40 mb-4">
                     {group.heading}
                   </h3>
                   <div className="space-y-0">
