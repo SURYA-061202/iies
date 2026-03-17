@@ -424,7 +424,7 @@ const Header = () => {
                       const hasChildren = item.children && item.children.length > 0;
 
                       return (
-                        <div key={item.label} className="border-b border-border/40">
+                        <div key={item.label} className="border-b border-primary-foreground/10">
                           <button
                               onClick={() => {
                                 if (hasChildren) {
