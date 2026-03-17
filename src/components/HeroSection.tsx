@@ -5,21 +5,21 @@ import wavyMesh from "@/assets/wavy_bim_mesh.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative h-screen min-h-[750px] flex flex-col bg-background overflow-hidden">
+    <section className="relative h-screen min-h-[750px] flex flex-col bg-foreground overflow-hidden">
       {/* Background with Grid Overlay */}
       <div className="absolute inset-0 z-0">
         <motion.img
           src={wavyMesh}
           alt="BIM Digital Twin Mesh"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover opacity-30"
           initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          animate={{ scale: 1, opacity: 0.3 }}
           transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
         />
         {/* Gradient overlays for depth */}
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(0,242,255,0.05)_0%,transparent_60%)]" />
-        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/60 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,128,0,0.04)_0%,transparent_60%)]" />
+        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-foreground to-transparent" />
       </div>
 
       {/* Main content */}
