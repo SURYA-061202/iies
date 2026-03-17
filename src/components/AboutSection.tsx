@@ -62,7 +62,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-[hsl(var(--accent-cyan))/0.02] blur-[100px] pointer-events-none" />
-            <div className="absolute top-0 right-0 p-4 text-[60px] font-black text-foreground/[0.03] select-none leading-none group-hover:text-accent/[0.05] transition-colors duration-500">
+            <div className="absolute top-0 right-0 p-4 text-[60px] font-black text-primary-foreground/[0.03] select-none leading-none group-hover:text-accent/[0.05] transition-colors duration-500">
               IIES
             </div>
 
