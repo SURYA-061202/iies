@@ -258,7 +258,7 @@ const Header = () => {
 
             {/* Panel */}
             <motion.div
-              className="relative bg-background border-b border-border mt-20 shadow-2xl"
+              className="relative bg-foreground border-b border-primary-foreground/10 mt-20 shadow-2xl"
               initial={{ y: -10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -10, opacity: 0 }}
