@@ -15,7 +15,7 @@ interface AboutSectionProps {
 
 const AboutSection = ({ isHome }: AboutSectionProps) => {
   return (
-    <section id="about" className={`py-24 md:py-36 ${isHome ? "bg-background" : ""}`}>
+    <section id="about" className={`py-24 md:py-36 ${isHome ? "bg-foreground" : ""}`}>
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           {/* Left column */}
