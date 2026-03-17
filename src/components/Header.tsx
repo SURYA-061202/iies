@@ -117,7 +117,7 @@ const Header = () => {
         "top-0"}`
         }>
         
-        <div className="container-wide flex items-center justify-between h-16 md:h-20 text-2xl">
+        <div className="container-wide flex items-center justify-between h-16 md:h-20 text-2xl bg-black">
           {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center group" onClick={closeAll}>
             <span className="font-heading text-2xl lg:text-[1.6rem] font-bold tracking-tighter text-primary-foreground">
