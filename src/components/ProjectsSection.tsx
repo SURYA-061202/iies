@@ -85,7 +85,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                     alt={project.title}
                     className="w-full h-full object-cover img-zoom grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-foreground via-transparent to-transparent opacity-80" />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-accent text-accent-foreground text-[9px] font-black uppercase tracking-widest shadow-lg">
                       {project.sector}
