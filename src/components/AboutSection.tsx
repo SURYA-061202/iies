@@ -70,7 +70,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
               IIES is a specialized BIM and Digital Engineering consultancy delivering
               high-precision information architectures for global tier-1 infrastructure.
             </p>
-            <p className="text-muted-foreground text-base leading-relaxed mb-12 max-w-2xl">
+            <p className="text-primary-foreground/50 text-base leading-relaxed mb-12 max-w-2xl">
               We move beyond generic 3D modelling by integrating deep structural knowledge with
               advanced data schemas. Our methodologies ensure ISO 19650 compliance while
               driving quantifiable efficiency across the design-to-delivery pipeline.
