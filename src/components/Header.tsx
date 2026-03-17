@@ -25,9 +25,9 @@ const megaMenuData: MegaMenuGroup[] = [
         label: "3D Modelling",
         href: "/services",
         children: [
-          { label: "Structural Modelling", href: "/services" },
-          { label: "MEP Modelling", href: "/services" },
-          { label: "Architectural Modelling", href: "/services" },
+          { label: "Structural Modelling", href: "/services/structural" },
+          { label: "MEP Modelling", href: "/services/mep" },
+          { label: "Architectural Modelling", href: "/services/architectural" },
         ],
       },
       {

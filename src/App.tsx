@@ -9,6 +9,9 @@ import About from "./pages/About.tsx";
 import Sectors from "./pages/Sectors.tsx";
 import Services from "./pages/Services.tsx";
 import Staffing from "./pages/Staffing.tsx";
+import StructuralModelling from "./pages/StructuralModelling.tsx";
+import MEPModelling from "./pages/MEPModelling.tsx";
+import ArchitecturalModelling from "./pages/ArchitecturalModelling.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -27,6 +30,9 @@ const App = () => (
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/staffing" element={<Staffing />} />
+          <Route path="/services/structural" element={<StructuralModelling />} />
+          <Route path="/services/mep" element={<MEPModelling />} />
+          <Route path="/services/architectural" element={<ArchitecturalModelling />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

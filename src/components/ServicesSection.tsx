@@ -240,7 +240,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
                       <div className="pt-6 border-t border-white/10 flex items-center justify-between">
                         <Link
-                          to="/services"
+                          to={`/services/${d.id}`}
                           className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/60 group-hover:text-accent transition-all duration-300 flex items-center gap-3"
                         >
                           Discover More
