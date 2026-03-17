@@ -71,7 +71,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           {displayProjects.map((project, i) => (
             <motion.div
               key={project.title}
-              className="group grid grid-cols-1 lg:grid-cols-12 bg-card border border-border shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
+              className="group grid grid-cols-1 lg:grid-cols-12 bg-foreground border border-primary-foreground/10 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
