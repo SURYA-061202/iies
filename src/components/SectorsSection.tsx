@@ -41,7 +41,7 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
   const displaySectors = isHome ? sectors.slice(0, 2) : sectors;
 
   return (
-    <section id="sectors" className="py-24 md:py-36">
+    <section id="sectors" className="py-24 md:py-36 bg-foreground">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
@@ -55,10 +55,10 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Sectors</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-primary-foreground leading-[1.1] text-balance">
               BIM delivery across the UK's core infrastructure sectors
             </h2>
-            <p className="text-muted-foreground text-base leading-relaxed md:text-right max-w-md md:ml-auto">
+            <p className="text-primary-foreground/50 text-base leading-relaxed md:text-right max-w-md md:ml-auto">
               We adapt our digital engineering approach to the specific standards and workflows of each sector.
             </p>
           </div>

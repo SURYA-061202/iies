@@ -43,7 +43,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
   const displayProjects = isHome ? projects.slice(0, 2) : projects;
 
   return (
-    <section id="projects" className="py-24 md:py-36 bg-secondary">
+    <section id="projects" className="py-24 md:py-36 bg-foreground border-t border-primary-foreground/10">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
@@ -57,7 +57,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Projects</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-primary-foreground leading-[1.1] text-balance">
               Recent BIM deliveries
             </h2>
             <Link to="/contact" className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:underline underline-offset-4 group shrink-0">
@@ -71,7 +71,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           {displayProjects.map((project, i) => (
             <motion.div
               key={project.title}
-              className="group grid grid-cols-1 lg:grid-cols-12 bg-card border border-border shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
+              className="group grid grid-cols-1 lg:grid-cols-12 bg-foreground border border-primary-foreground/10 shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -85,7 +85,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                     alt={project.title}
                     className="w-full h-full object-cover img-zoom grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-foreground via-transparent to-transparent opacity-80" />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-accent text-accent-foreground text-[9px] font-black uppercase tracking-widest shadow-lg">
                       {project.sector}
@@ -95,27 +95,27 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
               </div>
 
               {/* Content */}
-              <div className="lg:col-span-7 p-10 lg:p-16 flex flex-col justify-center relative bg-card/50 backdrop-blur-sm">
+              <div className="lg:col-span-7 p-10 lg:p-16 flex flex-col justify-center relative bg-foreground/50 backdrop-blur-sm">
                 <div className="absolute inset-0 bg-gradient-to-br from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(var(--accent-cyan))/0.03] blur-[60px] rounded-full group-hover:bg-[hsl(var(--accent-cyan))/0.1] transition-all duration-700 pointer-events-none" />
 
                 <div className="flex items-center gap-6 mb-6 relative z-10">
                   <div className="flex flex-col">
-                    <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">Asset Value</span>
-                    <span className="text-foreground text-sm font-bold tracking-tight">{project.value}</span>
+                    <span className="text-primary-foreground/40 text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">Asset Value</span>
+                    <span className="text-primary-foreground text-sm font-bold tracking-tight">{project.value}</span>
                   </div>
-                  <div className="w-[1px] h-8 bg-border" />
+                  <div className="w-[1px] h-8 bg-primary-foreground/10" />
                   <div className="flex flex-col">
-                    <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">BIM Scope</span>
-                    <span className="text-foreground text-sm font-bold tracking-tight">{project.lod || "LOD 500"}</span>
+                    <span className="text-primary-foreground/40 text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">BIM Scope</span>
+                    <span className="text-primary-foreground text-sm font-bold tracking-tight">{project.lod || "LOD 500"}</span>
                   </div>
                 </div>
 
-                <h3 className="font-heading text-3xl md:text-4xl font-bold text-foreground leading-[1] mb-6 tracking-tighter relative z-10 group-hover:text-accent group-hover:drop-shadow-[0_0_8px_rgba(255,128,0,0.3)] transition-all duration-300">
+                <h3 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground leading-[1] mb-6 tracking-tighter relative z-10 group-hover:text-accent group-hover:drop-shadow-[0_0_8px_rgba(255,128,0,0.3)] transition-all duration-300">
                   {project.title}
                 </h3>
 
-                <p className="text-muted-foreground text-base leading-relaxed mb-10 font-medium relative z-10">
+                <p className="text-primary-foreground/50 text-base leading-relaxed mb-10 font-medium relative z-10">
                   {project.scope}
                 </p>
 
@@ -123,7 +123,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                   {project.services.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-muted-foreground border border-border/60 bg-secondary/30 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300"
+                      className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-primary-foreground/40 border border-primary-foreground/10 bg-primary-foreground/5 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300"
                     >
                       {tag}
                     </span>
@@ -147,7 +147,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           >
             <Link
               to="/projects"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 shadow-xl"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-primary-foreground hover:text-foreground transition-all duration-500 shadow-xl"
             >
               View Full Portfolio
               <ArrowRight className="w-4 h-4" />

@@ -111,7 +111,7 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-background/95 backdrop-blur-2xl border-b border-border/50 ${
+        className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-foreground/95 backdrop-blur-2xl border-b border-primary-foreground/10 ${
           scrolled
             ? "top-0 shadow-sm"
             : "top-0"
@@ -120,7 +120,7 @@ const Header = () => {
         <div className="container-wide flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center group" onClick={closeAll}>
-            <span className="font-heading text-2xl lg:text-[1.6rem] font-bold tracking-tighter text-foreground">
+            <span className="font-heading text-2xl lg:text-[1.6rem] font-bold tracking-tighter text-primary-foreground">
               IIES
             </span>
           </Link>
@@ -147,7 +147,7 @@ const Header = () => {
                         }
                       }}
                       className={`flex items-center gap-2 px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 relative ${
-                        isMegaOpen || isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
+                        isMegaOpen || isActive ? "text-accent" : "text-primary-foreground/70 hover:text-primary-foreground"
                       }`}
                     >
                       {item.label}
@@ -168,7 +168,7 @@ const Header = () => {
                       to={item.href}
                       onClick={closeAll}
                       className={`px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 relative ${
-                        isActive ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                        isActive ? "text-accent" : "text-primary-foreground/70 hover:text-primary-foreground"
                       }`}
                     >
                       {item.label}
@@ -198,7 +198,7 @@ const Header = () => {
                   to={item.href}
                   onClick={closeAll}
                   className={`text-[12px] uppercase tracking-[0.12em] font-medium transition-colors duration-300 relative ${
-                    isActive ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                    isActive ? "text-accent" : "text-primary-foreground/70 hover:text-primary-foreground"
                   }`}
                 >
                   {item.label}
@@ -212,7 +212,7 @@ const Header = () => {
               );
             })}
             <button
-              className="w-10 h-10 rounded-full border border-border/60 flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center text-primary-foreground/70 hover:text-primary-foreground hover:border-primary-foreground transition-all duration-300"
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
@@ -221,7 +221,7 @@ const Header = () => {
 
           <button
             onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
-            className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-foreground"
+            className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-primary-foreground"
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -254,11 +254,11 @@ const Header = () => {
             transition={{ duration: 0.3 }}
           >
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" onClick={closeAll} />
+            <div className="absolute inset-0 bg-foreground/60 backdrop-blur-sm" onClick={closeAll} />
 
             {/* Panel */}
             <motion.div
-              className="relative bg-background border-b border-border mt-20 shadow-2xl"
+              className="relative bg-foreground border-b border-primary-foreground/10 mt-20 shadow-2xl"
               initial={{ y: -10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -10, opacity: 0 }}
@@ -269,7 +269,7 @@ const Header = () => {
                 <div className="absolute top-8 right-8">
                   <button 
                     onClick={closeAll}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-border/50 text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300 group/close"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground transition-all duration-300 group/close"
                     aria-label="Close Menu"
                   >
                     <X className="w-5 h-5 group-hover/close:rotate-90 transition-transform duration-300" />
@@ -287,10 +287,10 @@ const Header = () => {
                       <span className="inline-block text-[11px] font-bold tracking-[0.3em] uppercase text-accent mb-4">
                         Category
                       </span>
-                      <h2 className="font-heading text-6xl font-bold tracking-tighter text-foreground mb-6">
+                      <h2 className="font-heading text-6xl font-bold tracking-tighter text-primary-foreground mb-6">
                         {activeMegaGroup}
                       </h2>
-                      <p className="text-muted-foreground text-lg leading-relaxed max-w-xs">
+                      <p className="text-primary-foreground/50 text-lg leading-relaxed max-w-xs">
                         {activeMegaGroup === "SERVICES" 
                           ? "Comprehensive BIM & Engineering solutions tailored for complex global projects."
                           : "Specialized infrastructure and building sectors where we deliver excellence."}
@@ -312,14 +312,14 @@ const Header = () => {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}
                             >
-                              <div className="group flex flex-col py-6 border-b border-border/40 hover:border-accent transition-all duration-300">
+                              <div className="group flex flex-col py-6 border-b border-primary-foreground/10 hover:border-accent transition-all duration-300">
                                 <Link
                                   to={item.href}
                                   onClick={closeAll}
                                   className="flex items-center justify-between mb-2"
                                 >
                                   <div className="flex items-center gap-3">
-                                    <span className="text-xl font-bold tracking-tight group-hover:text-accent transition-colors">
+                                    <span className="text-xl font-bold tracking-tight text-primary-foreground group-hover:text-accent transition-colors">
                                       {item.label}
                                     </span>
                                     {hasChildren && (
@@ -336,15 +336,15 @@ const Header = () => {
                                         key={child.label}
                                         to={child.href}
                                         onClick={closeAll}
-                                        className="text-[13px] text-muted-foreground hover:text-accent transition-colors flex items-center gap-1.5"
+                                        className="text-[13px] text-primary-foreground/50 hover:text-accent transition-colors flex items-center gap-1.5"
                                       >
-                                        <span className="w-1 h-1 rounded-full bg-border group-hover:bg-accent/30 transition-colors" />
+                                        <span className="w-1 h-1 rounded-full bg-primary-foreground/20 group-hover:bg-accent/30 transition-colors" />
                                         {child.label}
                                       </Link>
                                     ))}
                                   </div>
                                 ) : (
-                                  <span className="text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors">
+                                  <span className="text-sm text-primary-foreground/40 group-hover:text-primary-foreground/60 transition-colors">
                                     Explore our expertise in {item.label.toLowerCase()}
                                   </span>
                                 )}
@@ -369,12 +369,12 @@ const Header = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background lg:hidden overflow-y-auto pt-20"
+            className="fixed inset-0 z-40 bg-foreground lg:hidden overflow-y-auto pt-20"
           >
             <div className="container-wide py-8">
               <button
                 onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
-                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-foreground"
+                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-primary-foreground"
                 aria-label="Toggle menu"
               >
                 <X size={22} />
@@ -395,8 +395,8 @@ const Header = () => {
                     <Link
                       to={item.href}
                       onClick={closeAll}
-                      className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-border/50 ${
-                        isActive ? "text-accent" : "text-foreground hover:text-accent"
+                      className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-primary-foreground/10 ${
+                        isActive ? "text-accent" : "text-primary-foreground hover:text-accent"
                       }`}
                     >
                       {item.label}
@@ -414,7 +414,7 @@ const Header = () => {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.15 + gi * 0.1 }}
                 >
-                  <h3 className="font-heading text-[11px] font-bold tracking-[0.2em] uppercase text-muted-foreground mb-4">
+                  <h3 className="font-heading text-[11px] font-bold tracking-[0.2em] uppercase text-primary-foreground/40 mb-4">
                     {group.heading}
                   </h3>
                   <div className="space-y-0">
@@ -424,7 +424,7 @@ const Header = () => {
                       const hasChildren = item.children && item.children.length > 0;
 
                       return (
-                        <div key={item.label} className="border-b border-border/40">
+                        <div key={item.label} className="border-b border-primary-foreground/10">
                           <button
                               onClick={() => {
                                 if (hasChildren) {
@@ -434,7 +434,7 @@ const Header = () => {
                                 }
                               }}
                               className={`w-full flex items-center justify-between py-3.5 text-left transition-colors duration-200 ${
-                                isOpen ? "text-accent" : "text-foreground"
+                                isOpen ? "text-accent" : "text-primary-foreground"
                               }`}
                             >
                               {hasChildren ? (
@@ -445,7 +445,7 @@ const Header = () => {
                                 </Link>
                               )}
                             {hasChildren && (
-                              isOpen ? <Minus className="w-4 h-4 text-muted-foreground" /> : <Plus className="w-4 h-4 text-muted-foreground" />
+                              isOpen ? <Minus className="w-4 h-4 text-primary-foreground/40" /> : <Plus className="w-4 h-4 text-primary-foreground/40" />
                             )}
                           </button>
 
@@ -464,7 +464,7 @@ const Header = () => {
                                       key={child.label}
                                       to={child.href}
                                       onClick={closeAll}
-                                      className="block py-1.5 text-sm text-muted-foreground hover:text-accent transition-colors"
+                                      className="block py-1.5 text-sm text-primary-foreground/50 hover:text-accent transition-colors"
                                     >
                                       {child.label}
                                     </Link>
