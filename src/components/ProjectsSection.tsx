@@ -115,7 +115,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                   {project.title}
                 </h3>
 
-                <p className="text-muted-foreground text-base leading-relaxed mb-10 font-medium relative z-10">
+                <p className="text-primary-foreground/50 text-base leading-relaxed mb-10 font-medium relative z-10">
                   {project.scope}
                 </p>
 
