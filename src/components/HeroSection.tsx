@@ -68,7 +68,7 @@ const HeroSection = () => {
             >
               <Link
                 to="/services"
-                className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 overflow-hidden shadow-2xl shadow-primary/20"
+                className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-primary-foreground hover:text-foreground transition-all duration-500 overflow-hidden shadow-2xl shadow-accent/20"
               >
                 <span className="relative z-10">Initialize Project</span>
                 <ArrowRight className="relative z-10 w-4 h-4 group-hover:translate-x-1 transition-transform" />
