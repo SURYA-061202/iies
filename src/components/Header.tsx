@@ -221,7 +221,7 @@ const Header = () => {
 
           <button
             onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
-            className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-foreground"
+            className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-primary-foreground"
             aria-label="Toggle menu"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
