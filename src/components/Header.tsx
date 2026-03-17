@@ -464,7 +464,7 @@ const Header = () => {
                                       key={child.label}
                                       to={child.href}
                                       onClick={closeAll}
-                                      className="block py-1.5 text-sm text-muted-foreground hover:text-accent transition-colors"
+                                      className="block py-1.5 text-sm text-primary-foreground/50 hover:text-accent transition-colors"
                                     >
                                       {child.label}
                                     </Link>
