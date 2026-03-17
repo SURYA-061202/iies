@@ -55,7 +55,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
 
           {/* Right column */}
           <motion.div
-            className="lg:col-span-7 flex flex-col justify-center relative p-8 lg:p-12 bg-secondary/20 border border-border shadow-sm overflow-hidden group/card"
+            className="lg:col-span-7 flex flex-col justify-center relative p-8 lg:p-12 bg-primary-foreground/5 border border-primary-foreground/10 shadow-sm overflow-hidden group/card"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
