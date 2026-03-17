@@ -434,7 +434,7 @@ const Header = () => {
                                 }
                               }}
                               className={`w-full flex items-center justify-between py-3.5 text-left transition-colors duration-200 ${
-                                isOpen ? "text-accent" : "text-foreground"
+                                isOpen ? "text-accent" : "text-primary-foreground"
                               }`}
                             >
                               {hasChildren ? (
