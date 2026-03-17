@@ -70,7 +70,7 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
 
 const StatsBar = () => {
   return (
-    <section className="bg-secondary">
+    <section className="bg-foreground border-y border-primary-foreground/10">
       <div className="container-wide">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) => (

@@ -167,7 +167,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.4 }}
               >
-                <p className="text-muted-foreground text-base leading-relaxed max-w-md mb-8">
+                <p className="text-primary-foreground/50 text-base leading-relaxed max-w-md mb-8">
                   We deliver LOD-compliant 3D BIM models for structural, MEP and
                   architectural disciplines across the UK's critical infrastructure.
                 </p>
