@@ -123,7 +123,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                   {project.services.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-muted-foreground border border-border/60 bg-secondary/30 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300"
+                      className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-primary-foreground/40 border border-primary-foreground/10 bg-primary-foreground/5 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300"
                     >
                       {tag}
                     </span>
