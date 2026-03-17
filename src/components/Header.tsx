@@ -254,7 +254,7 @@ const Header = () => {
             transition={{ duration: 0.3 }}
           >
             {/* Backdrop */}
-            <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" onClick={closeAll} />
+            <div className="absolute inset-0 bg-foreground/60 backdrop-blur-sm" onClick={closeAll} />
 
             {/* Panel */}
             <motion.div
