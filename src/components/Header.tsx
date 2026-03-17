@@ -269,7 +269,7 @@ const Header = () => {
                 <div className="absolute top-8 right-8">
                   <button 
                     onClick={closeAll}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-border/50 text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300 group/close"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground transition-all duration-300 group/close"
                     aria-label="Close Menu"
                   >
                     <X className="w-5 h-5 group-hover/close:rotate-90 transition-transform duration-300" />
