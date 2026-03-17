@@ -95,7 +95,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
               </div>
 
               {/* Content */}
-              <div className="lg:col-span-7 p-10 lg:p-16 flex flex-col justify-center relative bg-foreground/50 backdrop-blur-sm">
+              <div className="lg:col-span-7 p-10 lg:p-16 flex flex-col justify-center relative backdrop-blur-sm bg-black">
                 <div className="absolute inset-0 bg-gradient-to-br from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                 <div className="absolute top-0 right-0 w-32 h-32 bg-[hsl(var(--accent-cyan))/0.03] blur-[60px] rounded-full group-hover:bg-[hsl(var(--accent-cyan))/0.1] transition-all duration-700 pointer-events-none" />
 
