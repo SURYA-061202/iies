@@ -369,7 +369,7 @@ const Header = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-background lg:hidden overflow-y-auto pt-20"
+            className="fixed inset-0 z-40 bg-foreground lg:hidden overflow-y-auto pt-20"
           >
             <div className="container-wide py-8">
               <button
