@@ -319,7 +319,7 @@ const Header = () => {
                                   className="flex items-center justify-between mb-2"
                                 >
                                   <div className="flex items-center gap-3">
-                                    <span className="text-xl font-bold tracking-tight group-hover:text-accent transition-colors">
+                                    <span className="text-xl font-bold tracking-tight text-primary-foreground group-hover:text-accent transition-colors">
                                       {item.label}
                                     </span>
                                     {hasChildren && (
