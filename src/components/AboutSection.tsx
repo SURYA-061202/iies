@@ -30,7 +30,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
               <div className="w-10 h-[1px] bg-accent/40" />
               <span className="text-accent text-[11px] font-black tracking-[0.3em] uppercase">Engineering Roots</span>
             </div>
-            <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[0.95] tracking-tighter mb-10">
+            <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-[0.95] tracking-tighter mb-10">
               Information <br /> Managers with <br /> <span className="text-accent drop-shadow-[0_0_10px_rgba(255,128,0,0.3)]">Vision.</span>
             </h2>
 
