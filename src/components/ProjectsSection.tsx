@@ -111,7 +111,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                   </div>
                 </div>
 
-                <h3 className="font-heading text-3xl md:text-4xl font-bold text-foreground leading-[1] mb-6 tracking-tighter relative z-10 group-hover:text-accent group-hover:drop-shadow-[0_0_8px_rgba(255,128,0,0.3)] transition-all duration-300">
+                <h3 className="font-heading text-3xl md:text-4xl font-bold text-primary-foreground leading-[1] mb-6 tracking-tighter relative z-10 group-hover:text-accent group-hover:drop-shadow-[0_0_8px_rgba(255,128,0,0.3)] transition-all duration-300">
                   {project.title}
                 </h3>
 
