@@ -41,7 +41,7 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
   const displaySectors = isHome ? sectors.slice(0, 2) : sectors;
 
   return (
-    <section id="sectors" className="py-24 md:py-36">
+    <section id="sectors" className="py-24 md:py-36 bg-foreground">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
