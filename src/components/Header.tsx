@@ -290,7 +290,7 @@ const Header = () => {
                       <h2 className="font-heading text-6xl font-bold tracking-tighter text-primary-foreground mb-6">
                         {activeMegaGroup}
                       </h2>
-                      <p className="text-muted-foreground text-lg leading-relaxed max-w-xs">
+                      <p className="text-primary-foreground/50 text-lg leading-relaxed max-w-xs">
                         {activeMegaGroup === "SERVICES" 
                           ? "Comprehensive BIM & Engineering solutions tailored for complex global projects."
                           : "Specialized infrastructure and building sectors where we deliver excellence."}
