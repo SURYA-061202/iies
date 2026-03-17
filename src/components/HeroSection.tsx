@@ -50,7 +50,7 @@ const HeroSection = () => {
             </motion.h1>
 
             <motion.p
-              className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-[50ch] mb-12 font-medium"
+              className="text-primary-foreground/60 text-lg md:text-xl leading-relaxed max-w-[50ch] mb-12 font-medium"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.9 }}
