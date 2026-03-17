@@ -111,7 +111,7 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-background/95 backdrop-blur-2xl border-b border-border/50 ${
+        className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-foreground/95 backdrop-blur-2xl border-b border-primary-foreground/10 ${
           scrolled
             ? "top-0 shadow-sm"
             : "top-0"
