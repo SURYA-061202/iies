@@ -445,7 +445,7 @@ const Header = () => {
                                 </Link>
                               )}
                             {hasChildren && (
-                              isOpen ? <Minus className="w-4 h-4 text-muted-foreground" /> : <Plus className="w-4 h-4 text-muted-foreground" />
+                              isOpen ? <Minus className="w-4 h-4 text-primary-foreground/40" /> : <Plus className="w-4 h-4 text-primary-foreground/40" />
                             )}
                           </button>
 
