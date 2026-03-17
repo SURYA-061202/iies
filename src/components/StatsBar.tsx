@@ -58,7 +58,7 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tabular-nums tracking-tight">
+      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground tabular-nums tracking-tight">
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
       <p className="text-muted-foreground text-sm mt-3 font-medium">
