@@ -374,7 +374,7 @@ const Header = () => {
             <div className="container-wide py-8">
               <button
                 onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
-                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-foreground"
+                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-primary-foreground"
                 aria-label="Toggle menu"
               >
                 <X size={22} />
