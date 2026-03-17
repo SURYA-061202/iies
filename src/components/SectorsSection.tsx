@@ -58,7 +58,7 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
             <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-primary-foreground leading-[1.1] text-balance">
               BIM delivery across the UK's core infrastructure sectors
             </h2>
-            <p className="text-muted-foreground text-base leading-relaxed md:text-right max-w-md md:ml-auto">
+            <p className="text-primary-foreground/50 text-base leading-relaxed md:text-right max-w-md md:ml-auto">
               We adapt our digital engineering approach to the specific standards and workflows of each sector.
             </p>
           </div>

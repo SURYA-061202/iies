@@ -85,7 +85,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
               </p>
               <footer className="flex items-center gap-3">
                 <span className="h-[1px] w-6 bg-accent opacity-40" />
-                <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+                <span className="text-[11px] font-black uppercase tracking-widest text-primary-foreground/40">
                   Head of Infrastructure Delivery, Major UK Rail Project
                 </span>
               </footer>

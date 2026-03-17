@@ -147,7 +147,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           >
             <Link
               to="/projects"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 shadow-xl"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-primary-foreground hover:text-foreground transition-all duration-500 shadow-xl"
             >
               View Full Portfolio
               <ArrowRight className="w-4 h-4" />
