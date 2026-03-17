@@ -39,7 +39,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
               {accreditations.map((item, i) => (
                 <motion.div
                   key={item.value}
-                  className="bg-secondary/40 border border-border/50 p-4 transition-all duration-300 hover:border-accent/40 group/badge relative overflow-hidden"
+                  className="bg-primary-foreground/5 border border-primary-foreground/10 p-4 transition-all duration-300 hover:border-accent/40 group/badge relative overflow-hidden"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
