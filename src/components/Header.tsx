@@ -212,7 +212,7 @@ const Header = () => {
               );
             })}
             <button
-              className="w-10 h-10 rounded-full border border-border/60 flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center text-primary-foreground/70 hover:text-primary-foreground hover:border-primary-foreground transition-all duration-300"
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
