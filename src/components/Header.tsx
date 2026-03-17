@@ -128,7 +128,9 @@ const Header = () => {
           {/* Desktop primary nav */}
           <nav className="hidden lg:flex items-center gap-0">
             {primaryNav.map((item) => {
-              const isActive = location.pathname === item.href;
+              const isActive = item.href === "/" 
+                ? location.pathname === "/" 
+                : location.pathname.startsWith(item.href);
               const hasMega = !!item.megaGroup;
               const isMegaOpen = activeMegaGroup === item.megaGroup;
 
@@ -187,7 +189,9 @@ const Header = () => {
           {/* Desktop utility nav */}
           <div className="hidden lg:flex items-center gap-6">
             {utilityNav.map((item) => {
-              const isActive = location.pathname === item.href;
+              const isActive = item.href === "/" 
+                ? location.pathname === "/" 
+                : location.pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.label}
@@ -378,7 +382,9 @@ const Header = () => {
 
               {/* Primary nav links */}
               {primaryNav.filter((n) => !n.megaGroup).map((item, i) => {
-                const isActive = location.pathname === item.href;
+                const isActive = item.href === "/" 
+                  ? location.pathname === "/" 
+                  : location.pathname.startsWith(item.href);
                 return (
                   <motion.div
                     key={item.label}
