@@ -395,8 +395,8 @@ const Header = () => {
                     <Link
                       to={item.href}
                       onClick={closeAll}
-                      className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-border/50 ${
-                        isActive ? "text-accent" : "text-foreground hover:text-accent"
+                      className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-primary-foreground/10 ${
+                        isActive ? "text-accent" : "text-primary-foreground hover:text-accent"
                       }`}
                     >
                       {item.label}
