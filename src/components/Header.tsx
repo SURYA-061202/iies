@@ -312,7 +312,7 @@ const Header = () => {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}
                             >
-                              <div className="group flex flex-col py-6 border-b border-border/40 hover:border-accent transition-all duration-300">
+                              <div className="group flex flex-col py-6 border-b border-primary-foreground/10 hover:border-accent transition-all duration-300">
                                 <Link
                                   to={item.href}
                                   onClick={closeAll}
