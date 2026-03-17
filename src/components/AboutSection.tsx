@@ -66,7 +66,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
               IIES
             </div>
 
-            <p className="text-foreground text-xl md:text-2xl leading-[1.4] mb-8 font-medium tracking-tight">
+            <p className="text-primary-foreground text-xl md:text-2xl leading-[1.4] mb-8 font-medium tracking-tight">
               IIES is a specialized BIM and Digital Engineering consultancy delivering
               high-precision information architectures for global tier-1 infrastructure.
             </p>
