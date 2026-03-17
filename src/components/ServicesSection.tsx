@@ -128,7 +128,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
   if (isHome) {
     return (
-      <section id="services" className="py-24 md:py-32 bg-secondary/30">
+      <section id="services" className="py-24 md:py-32 bg-foreground border-b border-primary-foreground/10">
         <div className="container-wide">
           <div className="mb-16 relative">
             <motion.div
