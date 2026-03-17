@@ -336,9 +336,9 @@ const Header = () => {
                                         key={child.label}
                                         to={child.href}
                                         onClick={closeAll}
-                                        className="text-[13px] text-muted-foreground hover:text-accent transition-colors flex items-center gap-1.5"
+                                        className="text-[13px] text-primary-foreground/50 hover:text-accent transition-colors flex items-center gap-1.5"
                                       >
-                                        <span className="w-1 h-1 rounded-full bg-border group-hover:bg-accent/30 transition-colors" />
+                                        <span className="w-1 h-1 rounded-full bg-primary-foreground/20 group-hover:bg-accent/30 transition-colors" />
                                         {child.label}
                                       </Link>
                                     ))}
