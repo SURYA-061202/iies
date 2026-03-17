@@ -39,7 +39,7 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.h1
-              className="font-heading text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-foreground leading-[0.95] tracking-tighter mb-8"
+              className="font-heading text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-primary-foreground leading-[0.95] tracking-tighter mb-8"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
