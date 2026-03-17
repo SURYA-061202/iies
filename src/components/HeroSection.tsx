@@ -23,7 +23,7 @@ const HeroSection = () => {
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 flex-1 flex items-center pt-24">
+      <div className="relative z-10 flex-1 flex items-center pt-24 bg-black">
         <div className="container-wide w-full bg-black">
           <div className="max-w-[800px]">
             <motion.div
