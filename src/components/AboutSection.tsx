@@ -46,8 +46,8 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
                   transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
                 >
                   <div className="absolute top-0 right-0 w-12 h-12 bg-[hsl(var(--accent-cyan))/0.05] blur-xl opacity-0 group-hover/badge:opacity-100 transition-opacity duration-300" />
-                  <span className="font-heading text-sm font-bold text-foreground block tracking-tight relative z-10">{item.value}</span>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-black opacity-60 relative z-10">{item.label}</span>
+                  <span className="font-heading text-sm font-bold text-primary-foreground block tracking-tight relative z-10">{item.value}</span>
+                  <span className="text-[10px] text-primary-foreground/40 uppercase tracking-widest font-black opacity-60 relative z-10">{item.label}</span>
                 </motion.div>
               ))}
             </div>
