@@ -77,8 +77,8 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
             </p>
 
             {/* Premium Quote Overlay */}
-            <div className="bg-background/80 backdrop-blur-sm border-l-4 border-accent p-8 relative">
-              <p className="text-foreground/80 text-lg italic leading-relaxed mb-4 font-medium">
+            <div className="bg-foreground/80 backdrop-blur-sm border-l-4 border-accent p-8 relative">
+              <p className="text-primary-foreground/80 text-lg italic leading-relaxed mb-4 font-medium">
                 "IIES redefined the information flow on our largest capital projects.
                 Their data-first approach eliminated the typical coordination friction
                 and secured our handover success."
