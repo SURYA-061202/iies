@@ -198,7 +198,7 @@ const Header = () => {
                   to={item.href}
                   onClick={closeAll}
                   className={`text-[12px] uppercase tracking-[0.12em] font-medium transition-colors duration-300 relative ${
-                    isActive ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                    isActive ? "text-accent" : "text-primary-foreground/70 hover:text-primary-foreground"
                   }`}
                 >
                   {item.label}
