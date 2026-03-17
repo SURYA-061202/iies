@@ -57,7 +57,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Projects</span>
           </div>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
+            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-primary-foreground leading-[1.1] text-balance">
               Recent BIM deliveries
             </h2>
             <Link to="/contact" className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:underline underline-offset-4 group shrink-0">
