@@ -9,6 +9,9 @@ import About from "./pages/About.tsx";
 import Sectors from "./pages/Sectors.tsx";
 import Services from "./pages/Services.tsx";
 import Staffing from "./pages/Staffing.tsx";
+import StructuralModelling from "./pages/StructuralModelling.tsx";
+import MEPModelling from "./pages/MEPModelling.tsx";
+import ArchitecturalModelling from "./pages/ArchitecturalModelling.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
