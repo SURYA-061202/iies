@@ -61,7 +61,7 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
       <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground tabular-nums tracking-tight">
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
-      <p className="text-muted-foreground text-sm mt-3 font-medium">
+      <p className="text-primary-foreground/40 text-sm mt-3 font-medium">
         {stat.label}
       </p>
     </motion.div>
