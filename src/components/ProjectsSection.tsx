@@ -102,7 +102,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                 <div className="flex items-center gap-6 mb-6 relative z-10">
                   <div className="flex flex-col">
                     <span className="text-primary-foreground/40 text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">Asset Value</span>
-                    <span className="text-foreground text-sm font-bold tracking-tight">{project.value}</span>
+                    <span className="text-primary-foreground text-sm font-bold tracking-tight">{project.value}</span>
                   </div>
                   <div className="w-[1px] h-8 bg-border" />
                   <div className="flex flex-col">
