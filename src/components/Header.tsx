@@ -147,7 +147,7 @@ const Header = () => {
                         }
                       }}
                       className={`flex items-center gap-2 px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 relative ${
-                        isMegaOpen || isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
+                        isMegaOpen || isActive ? "text-accent" : "text-primary-foreground/70 hover:text-primary-foreground"
                       }`}
                     >
                       {item.label}
