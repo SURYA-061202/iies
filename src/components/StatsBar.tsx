@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: 50, suffix: "+", label: "Projects Delivered" },
-  { value: 100, suffix: "M+", prefix: "$", label: "Projects Digitised" },
-  { value: 5, suffix: "+", label: "Years Experience" },
-  { value: 98, suffix: "%", label: "Client Retention" },
-];
+{ value: 50, suffix: "+", label: "Projects Delivered" },
+{ value: 100, suffix: "M+", prefix: "$", label: "Projects Digitised" },
+{ value: 5, suffix: "+", label: "Years Experience" },
+{ value: 98, suffix: "%", label: "Client Retention" }];
+
 
 function useCountUp(target: number, inView: boolean, duration = 2000) {
   const [count, setCount] = useState(0);
@@ -29,7 +29,7 @@ function useCountUp(target: number, inView: boolean, duration = 2000) {
   return count;
 }
 
-function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
+function StatItem({ stat, index }: {stat: typeof stats[0];index: number;}) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const count = useCountUp(stat.value, inView);
@@ -38,16 +38,16 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
+      ([entry]) => {if (entry.isIntersecting) setInView(true);},
       { threshold: 0.5 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const displayValue = stat.label === "Projects Delivered" || stat.label === "Projects Digitised"
-    ? Math.round(count)
-    : count.toFixed(1);
+  const displayValue = stat.label === "Projects Delivered" || stat.label === "Projects Digitised" ?
+  Math.round(count) :
+  count.toFixed(1);
 
   return (
     <motion.div
@@ -56,30 +56,30 @@ function StatItem({ stat, index }: { stat: typeof stats[0]; index: number }) {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-    >
+      transition={{ duration: 0.5, delay: index * 0.1 }}>
+      
       <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground tabular-nums tracking-tight">
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
       <p className="text-primary-foreground/40 text-sm mt-3 font-medium">
         {stat.label}
       </p>
-    </motion.div>
-  );
+    </motion.div>);
+
 }
 
 const StatsBar = () => {
   return (
     <section className="bg-foreground border-y border-primary-foreground/10">
-      <div className="container-wide">
+      <div className="container-wide bg-black">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat, i) => (
-            <StatItem key={stat.label} stat={stat} index={i} />
-          ))}
+          {stats.map((stat, i) =>
+          <StatItem key={stat.label} stat={stat} index={i} />
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default StatsBar;
