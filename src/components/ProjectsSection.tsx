@@ -104,7 +104,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                     <span className="text-primary-foreground/40 text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">Asset Value</span>
                     <span className="text-primary-foreground text-sm font-bold tracking-tight">{project.value}</span>
                   </div>
-                  <div className="w-[1px] h-8 bg-border" />
+                  <div className="w-[1px] h-8 bg-primary-foreground/10" />
                   <div className="flex flex-col">
                     <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-widest mb-1 opacity-60">BIM Scope</span>
                     <span className="text-foreground text-sm font-bold tracking-tight">{project.lod || "LOD 500"}</span>
