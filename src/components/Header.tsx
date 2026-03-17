@@ -287,7 +287,7 @@ const Header = () => {
                       <span className="inline-block text-[11px] font-bold tracking-[0.3em] uppercase text-accent mb-4">
                         Category
                       </span>
-                      <h2 className="font-heading text-6xl font-bold tracking-tighter text-foreground mb-6">
+                      <h2 className="font-heading text-6xl font-bold tracking-tighter text-primary-foreground mb-6">
                         {activeMegaGroup}
                       </h2>
                       <p className="text-muted-foreground text-lg leading-relaxed max-w-xs">
