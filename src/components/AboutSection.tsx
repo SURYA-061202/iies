@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const accreditations = [
   { value: "ISO 9001", label: "Quality Management" },
@@ -7,9 +9,13 @@ const accreditations = [
   { value: "Achilles UVDB", label: "Supply Chain Verification" },
 ];
 
-const AboutSection = () => {
+interface AboutSectionProps {
+  isHome?: boolean;
+}
+
+const AboutSection = ({ isHome }: AboutSectionProps) => {
   return (
-    <section id="about" className="py-24 md:py-36">
+    <section id="about" className={`py-24 md:py-36 ${isHome ? "bg-background" : ""}`}>
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           {/* Left column */}
@@ -84,6 +90,17 @@ const AboutSection = () => {
                 </span>
               </footer>
             </div>
+            {isHome && (
+              <div className="mt-10">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest hover:shadow-xl transition-all duration-300"
+                >
+                  Learn More About Us
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
           </motion.div>
         </div>
       </div>

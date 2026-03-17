@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import transportImg from "@/assets/project-transport.jpg";
 import energyImg from "@/assets/project-energy.jpg";
 import buildingsImg from "@/assets/project-buildings.jpg";
@@ -32,7 +33,13 @@ const sectors = [
   },
 ];
 
-const SectorsSection = () => {
+interface SectorsSectionProps {
+  isHome?: boolean;
+}
+
+const SectorsSection = ({ isHome }: SectorsSectionProps) => {
+  const displaySectors = isHome ? sectors.slice(0, 2) : sectors;
+
   return (
     <section id="sectors" className="py-24 md:py-36">
       <div className="container-wide">
@@ -59,7 +66,7 @@ const SectorsSection = () => {
 
         {/* Sectors — asymmetric magazine grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {sectors.map((sector, i) => (
+          {displaySectors.map((sector, i) => (
             <motion.div
               key={sector.title}
               className={`group relative overflow-hidden cursor-pointer ${
@@ -70,34 +77,48 @@ const SectorsSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
             >
-              <img
-                src={sector.img}
-                alt={`${sector.title} sector — BIM services`}
-                className="absolute inset-0 w-full h-full object-cover img-zoom"
-              />
-              <div className="absolute inset-0 bg-foreground/60 group-hover:bg-foreground/50 transition-colors duration-500" />
+              <Link to="/sectors" className="block h-full w-full">
+                <img
+                  src={sector.img}
+                  alt={`${sector.title} sector — BIM services`}
+                  className="absolute inset-0 w-full h-full object-cover img-zoom"
+                />
+                <div className="absolute inset-0 bg-foreground/60 group-hover:bg-foreground/50 transition-colors duration-500" />
 
-              <div className="relative h-full flex flex-col justify-end p-6 md:p-8 lg:p-10">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <span className="inline-block text-accent text-[11px] font-bold tracking-widest uppercase mb-3">
-                      {sector.stat}
-                    </span>
-                    <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground mb-2">
-                      {sector.title}
-                    </h3>
-                    <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-sm">
-                      {sector.desc}
-                    </p>
-                  </div>
-                  <div className="shrink-0 w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
-                    <ArrowUpRight className="w-4 h-4 text-primary-foreground group-hover:text-accent-foreground transition-colors" />
+                <div className="relative h-full flex flex-col justify-end p-6 md:p-8 lg:p-10">
+                  <div className="flex items-end justify-between gap-4">
+                    <div>
+                      <span className="inline-block text-accent text-[11px] font-bold tracking-widest uppercase mb-3">
+                        {sector.stat}
+                      </span>
+                      <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground mb-2">
+                        {sector.title}
+                      </h3>
+                      <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-sm">
+                        {sector.desc}
+                      </p>
+                    </div>
+                    <div className="shrink-0 w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
+                      <ArrowUpRight className="w-4 h-4 text-primary-foreground group-hover:text-accent-foreground transition-colors" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </div>
+
+        {isHome && (
+          <div className="mt-16 text-center">
+            <Link
+              to="/sectors"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg shadow-accent/20"
+            >
+              View All Sectors
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

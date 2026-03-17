@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Plus, Minus, ArrowRight, Search } from "lucide-react";
 
@@ -11,10 +12,10 @@ const megaMenuData: MegaMenuGroup[] = [
   {
     heading: "SECTORS",
     items: [
-      { label: "Transport", href: "#sectors" },
-      { label: "Energy", href: "#sectors" },
-      { label: "Buildings", href: "#sectors" },
-      { label: "Water", href: "#sectors" },
+      { label: "Transport", href: "/sectors" },
+      { label: "Energy", href: "/sectors" },
+      { label: "Buildings", href: "/sectors" },
+      { label: "Water", href: "/sectors" },
     ],
   },
   {
@@ -22,35 +23,68 @@ const megaMenuData: MegaMenuGroup[] = [
     items: [
       {
         label: "3D Modelling",
-        href: "#services",
+        href: "/services",
         children: [
-          { label: "Structural Modelling", href: "#services" },
-          { label: "MEP Modelling", href: "#services" },
-          { label: "Architectural Modelling", href: "#services" },
+          { label: "Structural Modelling", href: "/services" },
+          { label: "MEP Modelling", href: "/services" },
+          { label: "Architectural Modelling", href: "/services" },
         ],
       },
-      { label: "BIM Management", href: "#services" },
-      { label: "Clash Detection", href: "#services" },
-      { label: "Digital Delivery", href: "#services" },
+      {
+        label: "BIM Management",
+        href: "/services",
+        children: [
+          { label: "BIM Coordination", href: "/services" },
+          { label: "EIR & BEP Creation", href: "/services" },
+          { label: "CDE Management", href: "/services" },
+        ],
+      },
+      {
+        label: "Clash Detection",
+        href: "/services",
+        children: [
+          { label: "Automated Clash Review", href: "/services" },
+          { label: "Coordination Workshops", href: "/services" },
+          { label: "Audit Reports", href: "/services" },
+        ],
+      },
+      {
+        label: "BIM Staffing",
+        href: "/services/staffing",
+        children: [
+          { label: "Resource Deployment", href: "/services/staffing" },
+          { label: "Talent Solutions", href: "/services/staffing" },
+          { label: "Technical Vetting", href: "/services/staffing" },
+        ],
+      },
+      { label: "Digital Delivery", href: "/services" },
     ],
   },
 ];
 
 const primaryNav = [
-  { label: "Projects", href: "#projects" },
-  { label: "Services & Sectors", href: "#services", hasMega: true },
-  { label: "About", href: "#about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Services", href: "/services", megaGroup: "SERVICES" },
+  { label: "Sectors", href: "/sectors", megaGroup: "SECTORS" },
+  { label: "About", href: "/about" },
 ];
 
 const utilityNav = [
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [activeMegaGroup, setActiveMegaGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+  const location = useLocation();
+
+  const megaOpen = !!activeMegaGroup;
+
+  useEffect(() => {
+    closeAll();
+  }, [location.pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -69,7 +103,7 @@ const Header = () => {
   };
 
   const closeAll = () => {
-    setMegaOpen(false);
+    setActiveMegaGroup(null);
     setMenuOpen(false);
     setExpandedItems({});
   };
@@ -77,73 +111,112 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed left-0 right-0 z-50 transition-all duration-500 bg-background/95 backdrop-blur-2xl border-b border-border/50 ${
           scrolled
-            ? "top-0 bg-background/95 backdrop-blur-2xl shadow-[0_1px_0_0_hsl(var(--border))]"
-            : "top-0 bg-transparent"
+            ? "top-0 shadow-sm"
+            : "top-0"
         }`}
       >
         <div className="container-wide flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="#" className="relative z-10 flex items-center group" onClick={closeAll}>
+          <Link to="/" className="relative z-10 flex items-center group" onClick={closeAll}>
             <span className="font-heading text-2xl lg:text-[1.6rem] font-bold tracking-tighter text-foreground">
               IIES
             </span>
-          </a>
+          </Link>
 
           {/* Desktop primary nav */}
           <nav className="hidden lg:flex items-center gap-0">
-            {primaryNav.map((item) => (
-              <div key={item.label} className="relative">
-                {item.hasMega ? (
-                  <button
-                    onClick={() => { setMegaOpen(!megaOpen); setMenuOpen(false); }}
-                    className={`flex items-center gap-2 px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 ${
-                      megaOpen ? "text-accent" : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {item.label}
-                    <span className="relative w-4 h-4 flex items-center justify-center">
-                      <span className={`absolute w-3 h-[1.5px] bg-current transition-transform duration-300 ${megaOpen ? "rotate-0" : "rotate-0"}`} />
-                      <span className={`absolute w-3 h-[1.5px] bg-current transition-transform duration-300 ${megaOpen ? "rotate-0" : "rotate-90"}`} />
-                    </span>
-                  </button>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={closeAll}
-                    className="px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold text-muted-foreground hover:text-foreground transition-colors duration-300"
-                  >
-                    {item.label}
-                  </a>
-                )}
-              </div>
-            ))}
+            {primaryNav.map((item) => {
+              const isActive = location.pathname === item.href;
+              const hasMega = !!item.megaGroup;
+              const isMegaOpen = activeMegaGroup === item.megaGroup;
+
+              return (
+                <div key={item.label} className="relative">
+                  {hasMega ? (
+                    <button
+                      onClick={() => { 
+                        if (isMegaOpen) {
+                          setActiveMegaGroup(null);
+                        } else {
+                          setActiveMegaGroup(item.megaGroup!); 
+                          setMenuOpen(false); 
+                        }
+                      }}
+                      className={`flex items-center gap-2 px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 relative ${
+                        isMegaOpen || isActive ? "text-accent" : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                      <span className="relative w-4 h-4 flex items-center justify-center">
+                        <span className={`absolute w-3 h-[1.5px] bg-current transition-transform duration-300 ${isMegaOpen ? "rotate-0" : "rotate-0"}`} />
+                        <span className={`absolute w-3 h-[1.5px] bg-current transition-transform duration-300 ${isMegaOpen ? "rotate-0" : "rotate-90"}`} />
+                      </span>
+                      {(isActive || isMegaOpen) && (
+                        <motion.div
+                          layoutId="activeNav"
+                          className="absolute bottom-0 left-5 right-5 h-[2px] bg-accent"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </button>
+                  ) : (
+                    <Link
+                      to={item.href}
+                      onClick={closeAll}
+                      className={`px-5 py-2 text-[12px] uppercase tracking-[0.15em] font-semibold transition-colors duration-300 relative ${
+                        isActive ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeNav"
+                          className="absolute bottom-0 left-5 right-5 h-[2px] bg-accent"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
           {/* Desktop utility nav */}
           <div className="hidden lg:flex items-center gap-6">
-            {utilityNav.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={closeAll}
-                className="text-[12px] uppercase tracking-[0.12em] font-medium text-muted-foreground hover:text-foreground transition-colors duration-300"
-              >
-                {item.label}
-              </a>
-            ))}
+            {utilityNav.map((item) => {
+              const isActive = location.pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  onClick={closeAll}
+                  className={`text-[12px] uppercase tracking-[0.12em] font-medium transition-colors duration-300 relative ${
+                    isActive ? "text-accent" : "text-foreground/70 hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavUtility"
+                      className="absolute -bottom-1 left-0 right-0 h-[1px] bg-accent"
+                    />
+                  )}
+                </Link>
+              );
+            })}
             <button
-              className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300"
+              className="w-10 h-10 rounded-full border border-border/60 flex items-center justify-center text-foreground/70 hover:text-foreground hover:border-foreground transition-all duration-300"
               aria-label="Search"
             >
               <Search className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Mobile toggle */}
           <button
-            onClick={() => { setMenuOpen(!menuOpen); setMegaOpen(false); }}
+            onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
             className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-foreground"
             aria-label="Toggle menu"
           >
@@ -181,91 +254,102 @@ const Header = () => {
 
             {/* Panel */}
             <motion.div
-              className="relative bg-card border-b border-border mt-20 shadow-2xl"
-              initial={{ y: -20, opacity: 0 }}
+              className="relative bg-background border-b border-border mt-20 shadow-2xl"
+              initial={{ y: -10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ y: -10, opacity: 0 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="container-wide py-12 md:py-16">
-                <div className="flex items-start justify-between">
-                  <div className="grid grid-cols-2 gap-20 flex-1">
-                    {megaMenuData.map((group) => (
-                      <div key={group.heading}>
-                        <h3 className="font-heading text-sm font-bold tracking-[0.2em] uppercase text-foreground mb-8">
-                          {group.heading}
-                        </h3>
-                        <div className="space-y-0">
-                          {group.items.map((item) => {
-                            const key = `${group.heading}-${item.label}`;
-                            const isOpen = expandedItems[key];
-                            const hasChildren = item.children && item.children.length > 0;
+              <div className="container-wide py-16 lg:py-24 relative">
+                {/* Top Right Close Button */}
+                <div className="absolute top-8 right-8">
+                  <button 
+                    onClick={closeAll}
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-border/50 text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300 group/close"
+                    aria-label="Close Menu"
+                  >
+                    <X className="w-5 h-5 group-hover/close:rotate-90 transition-transform duration-300" />
+                  </button>
+                </div>
 
-                            return (
-                              <div key={item.label} className="border-b border-border/50">
-                                <button
-                                  onClick={() => {
-                                    if (hasChildren) {
-                                      toggleExpand(key);
-                                    } else {
-                                      closeAll();
-                                      document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
-                                    }
-                                  }}
-                                  className={`w-full flex items-center justify-between py-4 group/item text-left transition-colors duration-300 ${
-                                    isOpen ? "text-accent" : "text-foreground hover:text-accent"
-                                  }`}
-                                >
-                                  <span className="text-base font-medium tracking-tight">
-                                    {item.label}
-                                  </span>
-                                  {hasChildren && (
-                                    <span className="w-5 h-5 flex items-center justify-center text-muted-foreground group-hover/item:text-accent transition-colors">
-                                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                                    </span>
-                                  )}
-                                </button>
-
-                                <AnimatePresence>
-                                  {isOpen && hasChildren && (
-                                    <motion.div
-                                      initial={{ height: 0, opacity: 0 }}
-                                      animate={{ height: "auto", opacity: 1 }}
-                                      exit={{ height: 0, opacity: 0 }}
-                                      transition={{ duration: 0.25, ease: "easeInOut" }}
-                                      className="overflow-hidden"
-                                    >
-                                      <div className="pl-4 pb-4 space-y-1">
-                                        {item.children!.map((child) => (
-                                          <a
-                                            key={child.label}
-                                            href={child.href}
-                                            onClick={closeAll}
-                                            className="block py-1.5 text-sm text-muted-foreground hover:text-accent transition-colors duration-200"
-                                          >
-                                            {child.label}
-                                          </a>
-                                        ))}
-                                      </div>
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
+                <div className="flex gap-24 items-start max-w-6xl mx-auto">
+                  {/* Left branding/category side */}
+                  <div className="w-1/3">
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1, duration: 0.6 }}
+                    >
+                      <span className="inline-block text-[11px] font-bold tracking-[0.3em] uppercase text-accent mb-4">
+                        Category
+                      </span>
+                      <h2 className="font-heading text-6xl font-bold tracking-tighter text-foreground mb-6">
+                        {activeMegaGroup}
+                      </h2>
+                      <p className="text-muted-foreground text-lg leading-relaxed max-w-xs">
+                        {activeMegaGroup === "SERVICES" 
+                          ? "Comprehensive BIM & Engineering solutions tailored for complex global projects."
+                          : "Specialized infrastructure and building sectors where we deliver excellence."}
+                      </p>
+                    </motion.div>
                   </div>
 
-                  {/* Close button */}
-                  <button
-                    onClick={closeAll}
-                    className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300 ml-12 shrink-0"
-                    aria-label="Close menu"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  {/* Right grid side */}
+                  <div className="flex-1">
+                    <div className="grid grid-cols-2 gap-x-12 gap-y-2">
+                      {megaMenuData
+                        .find((g) => g.heading === activeMegaGroup)
+                        ?.items.map((item, idx) => {
+                          const hasChildren = item.children && item.children.length > 0;
+                          return (
+                            <motion.div
+                              key={item.label}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}
+                            >
+                              <div className="group flex flex-col py-6 border-b border-border/40 hover:border-accent transition-all duration-300">
+                                <Link
+                                  to={item.href}
+                                  onClick={closeAll}
+                                  className="flex items-center justify-between mb-2"
+                                >
+                                  <div className="flex items-center gap-3">
+                                    <span className="text-xl font-bold tracking-tight group-hover:text-accent transition-colors">
+                                      {item.label}
+                                    </span>
+                                    {hasChildren && (
+                                      <Plus className="w-3.5 h-3.5 text-accent/60 group-hover:text-accent group-hover:rotate-90 transition-all duration-500" strokeWidth={3} />
+                                    )}
+                                  </div>
+                                  <ArrowRight className="w-5 h-5 -translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-accent" />
+                                </Link>
+                                
+                                {hasChildren ? (
+                                  <div className="flex flex-wrap gap-x-4 gap-y-2 mt-2">
+                                    {item.children!.map((child) => (
+                                      <Link
+                                        key={child.label}
+                                        to={child.href}
+                                        onClick={closeAll}
+                                        className="text-[13px] text-muted-foreground hover:text-accent transition-colors flex items-center gap-1.5"
+                                      >
+                                        <span className="w-1 h-1 rounded-full bg-border group-hover:bg-accent/30 transition-colors" />
+                                        {child.label}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <span className="text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors">
+                                    Explore our expertise in {item.label.toLowerCase()}
+                                  </span>
+                                )}
+                              </div>
+                            </motion.div>
+                          );
+                        })}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -284,20 +368,36 @@ const Header = () => {
             className="fixed inset-0 z-40 bg-background lg:hidden overflow-y-auto pt-20"
           >
             <div className="container-wide py-8">
+              <button
+                onClick={() => { setMenuOpen(!menuOpen); setActiveMegaGroup(null); }}
+                className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center text-foreground"
+                aria-label="Toggle menu"
+              >
+                <X size={22} />
+              </button>
+
               {/* Primary nav links */}
-              {primaryNav.filter((n) => !n.hasMega).map((item, i) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  onClick={closeAll}
-                  className="block font-heading text-2xl font-bold text-foreground hover:text-accent transition-colors py-4 border-b border-border/50"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.25 }}
-                >
-                  {item.label}
-                </motion.a>
-              ))}
+              {primaryNav.filter((n) => !n.megaGroup).map((item, i) => {
+                const isActive = location.pathname === item.href;
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.25 }}
+                  >
+                    <Link
+                      to={item.href}
+                      onClick={closeAll}
+                      className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-border/50 ${
+                        isActive ? "text-accent" : "text-foreground hover:text-accent"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
 
               {/* Mega menu groups inline on mobile */}
               {megaMenuData.map((group, gi) => (
@@ -320,19 +420,24 @@ const Header = () => {
                       return (
                         <div key={item.label} className="border-b border-border/40">
                           <button
-                            onClick={() => {
-                              if (hasChildren) {
-                                toggleExpand(key);
-                              } else {
-                                closeAll();
-                                document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
-                              }
-                            }}
-                            className={`w-full flex items-center justify-between py-3.5 text-left transition-colors duration-200 ${
-                              isOpen ? "text-accent" : "text-foreground"
-                            }`}
-                          >
-                            <span className="text-base font-medium">{item.label}</span>
+                              onClick={() => {
+                                if (hasChildren) {
+                                  toggleExpand(key);
+                                } else {
+                                  closeAll();
+                                }
+                              }}
+                              className={`w-full flex items-center justify-between py-3.5 text-left transition-colors duration-200 ${
+                                isOpen ? "text-accent" : "text-foreground"
+                              }`}
+                            >
+                              {hasChildren ? (
+                                <span className="text-base font-medium">{item.label}</span>
+                              ) : (
+                                <Link to={item.href} className="text-base font-medium w-full" onClick={closeAll}>
+                                  {item.label}
+                                </Link>
+                              )}
                             {hasChildren && (
                               isOpen ? <Minus className="w-4 h-4 text-muted-foreground" /> : <Plus className="w-4 h-4 text-muted-foreground" />
                             )}
@@ -349,14 +454,14 @@ const Header = () => {
                               >
                                 <div className="pl-4 pb-3 space-y-1">
                                   {item.children!.map((child) => (
-                                    <a
+                                    <Link
                                       key={child.label}
-                                      href={child.href}
+                                      to={child.href}
                                       onClick={closeAll}
                                       className="block py-1.5 text-sm text-muted-foreground hover:text-accent transition-colors"
                                     >
                                       {child.label}
-                                    </a>
+                                    </Link>
                                   ))}
                                 </div>
                               </motion.div>
@@ -370,17 +475,20 @@ const Header = () => {
               ))}
 
               {/* CTA */}
-              <motion.a
-                href="#contact"
-                onClick={closeAll}
-                className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest"
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                Get in Touch
-                <ArrowRight className="w-4 h-4" />
-              </motion.a>
+                <Link
+                  to="/contact"
+                  onClick={closeAll}
+                  className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest"
+                >
+                  Get in Touch
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         )}

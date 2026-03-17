@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -8,10 +9,10 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           {/* Brand */}
           <div className="md:col-span-4">
-            <div className="flex items-center gap-1 mb-4">
+            <Link to="/" className="flex items-center gap-1 mb-4">
               <span className="font-heading text-2xl font-bold tracking-tight">IIES</span>
               <span className="w-2 h-2 rounded-full bg-accent mt-auto mb-1" />
-            </div>
+            </Link>
             <p className="text-primary-foreground/35 text-sm leading-relaxed max-w-xs mb-6">
               BIM & Digital Engineering for the UK's critical infrastructure programmes.
             </p>
@@ -35,9 +36,9 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {["BIM Management", "3D Modelling", "Clash Detection", "4D/5D BIM", "CDE Setup"].map((item) => (
                 <li key={item}>
-                  <a href="#services" className="text-primary-foreground/35 text-sm hover:text-accent transition-colors duration-200">
+                  <Link to="/services" className="text-primary-foreground/35 text-sm hover:text-accent transition-colors duration-200">
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -49,9 +50,9 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {["Transport", "Energy", "Buildings", "Water"].map((item) => (
                 <li key={item}>
-                  <a href="#sectors" className="text-primary-foreground/35 text-sm hover:text-accent transition-colors duration-200">
+                  <Link to="/sectors" className="text-primary-foreground/35 text-sm hover:text-accent transition-colors duration-200">
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

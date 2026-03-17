@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import transportImg from "@/assets/project-transport.jpg";
 import energyImg from "@/assets/project-energy.jpg";
 import buildingsImg from "@/assets/project-buildings.jpg";
@@ -34,7 +35,13 @@ const projects = [
   },
 ];
 
-const ProjectsSection = () => {
+interface ProjectsSectionProps {
+  isHome?: boolean;
+}
+
+const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
+  const displayProjects = isHome ? projects.slice(0, 2) : projects;
+
   return (
     <section id="projects" className="py-24 md:py-36 bg-secondary">
       <div className="container-wide">
@@ -53,15 +60,15 @@ const ProjectsSection = () => {
             <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
               Recent BIM deliveries
             </h2>
-            <a href="#contact" className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:underline underline-offset-4 group shrink-0">
+            <Link to="/contact" className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:underline underline-offset-4 group shrink-0">
               Discuss your project
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6">
-          {projects.map((project, i) => (
+          {displayProjects.map((project, i) => (
             <motion.div
               key={project.title}
               className="group grid grid-cols-1 lg:grid-cols-12 bg-card border border-border shadow-xl hover:shadow-2xl hover:border-accent/40 transition-all duration-500 cursor-pointer overflow-hidden"
@@ -130,6 +137,23 @@ const ProjectsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {isHome && (
+          <motion.div
+            className="mt-16 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 shadow-xl"
+            >
+              View Full Portfolio
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        )}
       </div>
     </section>
   );

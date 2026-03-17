@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import wavyMesh from "@/assets/wavy_bim_mesh.png";
 
 const HeroSection = () => {
@@ -65,19 +66,19 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1.2 }}
             >
-              <a
-                href="#services"
+              <Link
+                to="/services"
                 className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500 overflow-hidden shadow-2xl shadow-primary/20"
               >
                 <span className="relative z-10">Initialize Project</span>
                 <ArrowRight className="relative z-10 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#projects"
+              </Link>
+              <Link
+                to="/projects"
                 className="inline-flex items-center justify-center gap-3 px-10 py-5 border border-border bg-background/50 backdrop-blur-sm text-foreground text-[12px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-500"
               >
                 Portfolio
-              </a>
+              </Link>
             </motion.div>
           </div>
         </div>
