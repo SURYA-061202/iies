@@ -344,7 +344,7 @@ const Header = () => {
                                     ))}
                                   </div>
                                 ) : (
-                                  <span className="text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors">
+                                  <span className="text-sm text-primary-foreground/40 group-hover:text-primary-foreground/60 transition-colors">
                                     Explore our expertise in {item.label.toLowerCase()}
                                   </span>
                                 )}
