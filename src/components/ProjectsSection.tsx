@@ -43,7 +43,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
   const displayProjects = isHome ? projects.slice(0, 2) : projects;
 
   return (
-    <section id="projects" className="py-24 md:py-36 bg-secondary">
+    <section id="projects" className="py-24 md:py-36 bg-foreground border-t border-primary-foreground/10">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
