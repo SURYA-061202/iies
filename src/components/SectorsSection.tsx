@@ -7,31 +7,31 @@ import buildingsImg from "@/assets/project-buildings.jpg";
 import waterImg from "@/assets/project-water.jpg";
 
 const sectors = [
-  {
-    title: "Transport",
-    desc: "BIM coordination for highways, rail, bridges and tunnel programmes across multi-contractor environments.",
-    img: transportImg,
-    stat: "200+ models",
-  },
-  {
-    title: "Energy",
-    desc: "Digital twins and 4D BIM for power generation, transmission and renewable energy infrastructure.",
-    img: energyImg,
-    stat: "£800M+ delivered",
-  },
-  {
-    title: "Buildings",
-    desc: "Full lifecycle BIM from concept through to COBie handover for commercial, residential and public buildings.",
-    img: buildingsImg,
-    stat: "50+ projects",
-  },
-  {
-    title: "Water",
-    desc: "3D modelling and information management for treatment works, supply networks and flood defence.",
-    img: waterImg,
-    stat: "Level 2 BIM",
-  },
-];
+{
+  title: "Transport",
+  desc: "BIM coordination for highways, rail, bridges and tunnel programmes across multi-contractor environments.",
+  img: transportImg,
+  stat: "200+ models"
+},
+{
+  title: "Energy",
+  desc: "Digital twins and 4D BIM for power generation, transmission and renewable energy infrastructure.",
+  img: energyImg,
+  stat: "£800M+ delivered"
+},
+{
+  title: "Buildings",
+  desc: "Full lifecycle BIM from concept through to COBie handover for commercial, residential and public buildings.",
+  img: buildingsImg,
+  stat: "50+ projects"
+},
+{
+  title: "Water",
+  desc: "3D modelling and information management for treatment works, supply networks and flood defence.",
+  img: waterImg,
+  stat: "Level 2 BIM"
+}];
+
 
 interface SectorsSectionProps {
   isHome?: boolean;
@@ -41,15 +41,15 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
   const displaySectors = isHome ? sectors.slice(0, 2) : sectors;
 
   return (
-    <section id="sectors" className="py-24 md:py-36 bg-foreground">
+    <section id="sectors" className="py-24 md:py-36 bg-black">
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+          transition={{ duration: 0.6 }}>
+          
           <div className="flex items-center gap-3 mb-6">
             <span className="w-8 h-[2px] bg-accent" />
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Sectors</span>
@@ -66,23 +66,23 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
 
         {/* Sectors — asymmetric magazine grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {displaySectors.map((sector, i) => (
-            <motion.div
-              key={sector.title}
-              className={`group relative overflow-hidden cursor-pointer ${
-                i === 0 ? "md:row-span-2 md:aspect-auto aspect-[4/3]" : "aspect-[16/9]"
-              }`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-            >
+          {displaySectors.map((sector, i) =>
+          <motion.div
+            key={sector.title}
+            className={`group relative overflow-hidden cursor-pointer ${
+            i === 0 ? "md:row-span-2 md:aspect-auto aspect-[4/3]" : "aspect-[16/9]"}`
+            }
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.1 }}>
+            
               <Link to="/sectors" className="block h-full w-full">
                 <img
-                  src={sector.img}
-                  alt={`${sector.title} sector — BIM services`}
-                  className="absolute inset-0 w-full h-full object-cover img-zoom"
-                />
+                src={sector.img}
+                alt={`${sector.title} sector — BIM services`}
+                className="absolute inset-0 w-full h-full object-cover img-zoom" />
+              
                 <div className="absolute inset-0 bg-foreground/60 group-hover:bg-foreground/50 transition-colors duration-500" />
 
                 <div className="relative h-full flex flex-col justify-end p-6 md:p-8 lg:p-10">
@@ -105,23 +105,23 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
                 </div>
               </Link>
             </motion.div>
-          ))}
+          )}
         </div>
 
-        {isHome && (
-          <div className="mt-16 text-center">
+        {isHome &&
+        <div className="mt-16 text-center">
             <Link
-              to="/sectors"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg shadow-accent/20"
-            >
+            to="/sectors"
+            className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest hover:translate-y-[-4px] transition-all duration-300 shadow-lg shadow-accent/20">
+            
               View All Sectors
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        )}
+        }
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default SectorsSection;
