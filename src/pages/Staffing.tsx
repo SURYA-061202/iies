@@ -224,8 +224,8 @@ export default function Staffing() {
       </section>
 
       {/* 3. Talent Engineering - Human Vetting Refined */}
-      <section className="py-24 lg:py-40 bg-black text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+      <section className="py-24 lg:py-40 bg-zinc-50 text-black border-y border-zinc-100 overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
           <img
             src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop"
             className="w-full h-full object-cover grayscale"
@@ -240,17 +240,17 @@ export default function Staffing() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative aspect-square rounded-[80px_10px_80px_10px] overflow-hidden group shadow-2xl border border-white/10"
+              className="relative aspect-square rounded-[80px_10px_80px_10px] overflow-hidden group shadow-2xl border border-zinc-200"
             >
               <img
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                 alt="Assessment"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent"></div>
               <div className="absolute bottom-12 left-12">
                 <span className="text-accent text-[11px] font-black uppercase tracking-[0.4em] mb-3 block italic">Technical Rigor</span>
-                <h4 className="text-4xl font-bold text-white tracking-tighter uppercase leading-none">Vetting Protocol</h4>
+                <h4 className="text-4xl font-bold text-black tracking-tighter uppercase leading-none">Vetting Protocol</h4>
               </div>
             </motion.div>
 
@@ -264,8 +264,8 @@ export default function Staffing() {
                 <Target className="w-5 h-5 text-accent" />
                 <span className="text-accent text-[13px] font-black uppercase tracking-[0.4em]">Quality Assurance</span>
               </div>
-              <h3 className="font-heading text-5xl lg:text-7xl font-bold tracking-tighter uppercase leading-[0.9] mb-16">
-                Talent <br /> <span className="text-zinc-600">Engineering</span>
+              <h3 className="font-heading text-5xl lg:text-7xl font-bold tracking-tighter uppercase leading-[0.9] mb-16 text-black">
+                Talent <br /> <span className="text-zinc-300">Engineering</span>
               </h3>
 
               <div className="space-y-12">
@@ -275,12 +275,12 @@ export default function Staffing() {
                     variants={itemVariants}
                     className="flex gap-8 group"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:border-accent transition-all duration-500 shadow-xl">
+                    <div className="w-14 h-14 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:border-accent transition-all duration-500 shadow-xl">
                       <CheckCircle2 size={28} className="text-accent group-hover:text-white transition-colors" />
                     </div>
                     <div>
-                      <h5 className="font-heading text-xl font-bold mb-3 uppercase tracking-tight text-white">{item.t}</h5>
-                      <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">{item.d}</p>
+                      <h5 className="font-heading text-xl font-bold mb-3 uppercase tracking-tight text-black">{item.t}</h5>
+                      <p className="text-zinc-500 text-sm leading-relaxed max-w-sm">{item.d}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -290,7 +290,7 @@ export default function Staffing() {
                 variants={itemVariants}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="mt-20 px-16 py-6 bg-accent text-white text-[11px] font-black uppercase tracking-[0.5em] hover:bg-white hover:text-black transition-all duration-500 rounded-full flex items-center gap-4 group shadow-2xl shadow-accent/20"
+                className="mt-20 px-16 py-6 bg-accent text-white text-[11px] font-black uppercase tracking-[0.5em] hover:bg-black hover:text-white transition-all duration-500 rounded-full flex items-center gap-4 group shadow-2xl shadow-accent/20"
               >
                 Request Access
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />

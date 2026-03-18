@@ -152,7 +152,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
               <motion.h2
-                className="font-heading text-3xl md:text-4xl lg:text-[2.8rem] font-bold text-primary-foreground leading-[1.1] text-balance"
+                className="font-heading text-3xl md:text-4xl lg:text-[2.8rem] font-bold text-white leading-[1.1] text-balance"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -167,7 +167,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.4 }}>
                 
-                <p className="text-primary-foreground/50 text-base leading-relaxed max-w-md mb-8">
+                <p className="text-white/50 text-base leading-relaxed max-w-md mb-8">
                   We deliver LOD-compliant 3D BIM models for structural, MEP and
                   architectural disciplines across the UK's critical infrastructure.
                 </p>

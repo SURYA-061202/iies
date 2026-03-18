@@ -9,7 +9,7 @@ const Projects = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background pt-20">
+    <div className="min-h-screen bg-white pt-20">
       <Header />
       <ProjectsSection />
       <Footer />

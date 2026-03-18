@@ -174,7 +174,7 @@ export default function ServiceDisciplinePage({ discipline, otherDisciplines }: 
       </section>
 
       {/* LOD Stages */}
-      <section className="py-24 lg:py-40 bg-foreground text-primary-foreground overflow-hidden relative">
+      <section className="py-24 lg:py-40 bg-zinc-50 border-y border-zinc-100 overflow-hidden relative">
         <div className="container-wide relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -189,8 +189,8 @@ export default function ServiceDisciplinePage({ discipline, otherDisciplines }: 
                 Level of Development
               </span>
             </div>
-            <h2 className="font-heading text-4xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.95]">
-              LOD <span className="text-primary-foreground/30">Progression</span>
+            <h2 className="font-heading text-4xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.95] text-black">
+              LOD <span className="text-zinc-200">Progression</span>
             </h2>
           </motion.div>
 
@@ -202,19 +202,19 @@ export default function ServiceDisciplinePage({ discipline, otherDisciplines }: 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="group relative p-8 border border-primary-foreground/10 hover:border-accent/40 hover:bg-primary-foreground/5 transition-all duration-500"
+                className="group relative p-8 border border-zinc-100 hover:border-accent/40 hover:bg-white transition-all duration-500"
               >
-                <span className="text-7xl font-black text-primary-foreground/[0.06] absolute top-4 right-4 leading-none select-none group-hover:text-accent/10 transition-colors duration-500">
+                <span className="text-7xl font-black text-black/[0.03] absolute top-4 right-4 leading-none select-none group-hover:text-accent/10 transition-colors duration-500">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="relative z-10">
                   <span className="text-accent text-[11px] font-black tracking-[0.3em] uppercase block mb-2">
                     {stage.lod}
                   </span>
-                  <h4 className="font-heading text-lg font-bold uppercase tracking-tight mb-4 text-primary-foreground">
+                  <h4 className="font-heading text-lg font-bold uppercase tracking-tight mb-4 text-black">
                     {stage.phase}
                   </h4>
-                  <p className="text-primary-foreground/60 text-[13px] leading-relaxed">
+                  <p className="text-zinc-500 text-[13px] leading-relaxed">
                     {stage.desc}
                   </p>
                 </div>

@@ -41,7 +41,7 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
   const displaySectors = isHome ? sectors.slice(0, 2) : sectors;
 
   return (
-    <section id="sectors" className="py-24 md:py-36 bg-black">
+    <section id="sectors" className={`py-24 md:py-36 transition-colors duration-500 ${isHome ? "bg-black" : "bg-white"}`}>
       <div className="container-wide">
         <motion.div
           className="mb-16 md:mb-24"
@@ -55,10 +55,14 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
             <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Sectors</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-primary-foreground leading-[1.1] text-balance">
+            <h2 className={`font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold leading-[1.1] text-balance transition-colors duration-500 ${
+              isHome ? "text-white" : "text-black"
+            }`}>
               BIM delivery across the UK's core infrastructure sectors
             </h2>
-            <p className="text-primary-foreground/50 text-base leading-relaxed md:text-right max-w-md md:ml-auto">
+            <p className={`text-base leading-relaxed md:text-right max-w-md md:ml-auto transition-colors duration-500 ${
+              isHome ? "text-white/50" : "text-zinc-500"
+            }`}>
               We adapt our digital engineering approach to the specific standards and workflows of each sector.
             </p>
           </div>
@@ -83,7 +87,9 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
                 alt={`${sector.title} sector — BIM services`}
                 className="absolute inset-0 w-full h-full object-cover img-zoom" />
               
-                <div className="absolute inset-0 bg-foreground/60 group-hover:bg-foreground/50 transition-colors duration-500" />
+                <div className={`absolute inset-0 transition-colors duration-500 ${
+                  isHome ? "bg-black/60 group-hover:bg-black/50" : "bg-white/10 group-hover:bg-black/40"
+                }`} />
 
                 <div className="relative h-full flex flex-col justify-end p-6 md:p-8 lg:p-10">
                   <div className="flex items-end justify-between gap-4">
@@ -91,15 +97,19 @@ const SectorsSection = ({ isHome }: SectorsSectionProps) => {
                       <span className="inline-block text-accent text-[11px] font-bold tracking-widest uppercase mb-3">
                         {sector.stat}
                       </span>
-                      <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground mb-2">
+                      <h3 className={`font-heading text-2xl md:text-3xl lg:text-4xl font-bold mb-2 transition-colors duration-500 ${
+                        isHome ? "text-white" : "text-white"
+                      }`}>
                         {sector.title}
                       </h3>
-                      <p className="text-primary-foreground/60 text-sm leading-relaxed max-w-sm">
+                      <p className={`text-sm leading-relaxed max-w-sm transition-colors duration-500 ${
+                        isHome ? "text-white/60" : "text-white/90 font-medium"
+                      }`}>
                         {sector.desc}
                       </p>
                     </div>
-                    <div className="shrink-0 w-10 h-10 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
-                      <ArrowUpRight className="w-4 h-4 text-primary-foreground group-hover:text-accent-foreground transition-colors" />
+                    <div className="shrink-0 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-300">
+                      <ArrowUpRight className="w-4 h-4 text-white group-hover:text-accent-foreground transition-colors" />
                     </div>
                   </div>
                 </div>

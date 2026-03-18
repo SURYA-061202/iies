@@ -11,16 +11,24 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-foreground">
+    <div className="min-h-screen bg-black text-white dark selection:bg-white selection:text-black">
       <Header />
       <HeroSection />
-      <StatsBar />
+      <div className="h-px bg-white/30 w-full" />
+      <StatsBar isHome />
+      <div className="h-px bg-white/30 w-full" />
       <ServicesSection isHome />
-      <ApproachSection />
+      <div className="h-px bg-white/30 w-full" />
+      <ApproachSection isHome />
+      <div className="h-px bg-white/30 w-full" />
       <SectorsSection isHome />
+      <div className="h-px bg-white/30 w-full" />
       <ProjectsSection isHome />
+      <div className="h-px bg-white/30 w-full" />
       <AboutSection isHome />
-      <ContactSection />
+      <div className="h-px bg-white/30 w-full" />
+      <ContactSection isHome />
+      <div className="h-px bg-white/30 w-full" />
       <Footer />
     </div>
   );

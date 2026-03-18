@@ -27,9 +27,9 @@ const steps = [
 }];
 
 
-const ApproachSection = () => {
+const ApproachSection = ({ isHome }: { isHome?: boolean }) => {
   return (
-    <section id="approach" className="py-24 md:py-36 text-primary-foreground overflow-hidden bg-black">
+    <section id="approach" className={`py-24 md:py-36 overflow-hidden transition-colors duration-500 ${isHome ? "bg-black text-white" : "bg-white text-black"}`}>
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           {/* Left — sticky heading */}
@@ -47,12 +47,12 @@ const ApproachSection = () => {
             <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold leading-[1.1] text-balance mb-6">
               A clear process, every time
             </h2>
-            <p className="text-primary-foreground/50 text-base leading-relaxed max-w-md">
+            <p className={`text-base leading-relaxed max-w-md transition-colors duration-500 ${isHome ? "text-white/50" : "text-zinc-500"}`}>
               Every project follows the same rigorous BIM workflow — adapted to scale, sector 
               and client requirements but always rooted in ISO 19650 best practice.
             </p>
           </motion.div>
-
+ 
           {/* Right — process steps */}
           <div className="lg:col-span-7">
             {steps.map((step, i) =>
@@ -66,23 +66,25 @@ const ApproachSection = () => {
               
                 {/* Vertical line */}
                 {i < steps.length - 1 &&
-              <div className="absolute left-[22px] md:left-[26px] top-12 bottom-0 w-[1px] bg-primary-foreground/10" />
+              <div className={`absolute left-[22px] md:left-[26px] top-12 bottom-0 w-[1px] transition-colors duration-500 ${isHome ? "bg-white/10" : "bg-zinc-200"}`} />
               }
-
+ 
                 {/* Number circle */}
-                <div className="absolute left-0 top-0 w-11 h-11 md:w-[52px] md:h-[52px] rounded-full border border-primary-foreground/15 flex items-center justify-center group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300">
-                  <span className="text-xs font-heading font-bold text-primary-foreground/40 group-hover:text-accent transition-colors">
+                <div className={`absolute left-0 top-0 w-11 h-11 md:w-[52px] md:h-[52px] rounded-full border flex items-center justify-center group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300 ${
+                  isHome ? "border-white/15" : "border-zinc-200"
+                }`}>
+                  <span className={`text-xs font-heading font-bold transition-colors ${isHome ? "text-white/40 group-hover:text-accent" : "text-zinc-400 group-hover:text-accent"}`}>
                     {step.num}
                   </span>
                 </div>
-
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary-foreground group-hover:text-accent transition-colors duration-300 mb-3">
+ 
+                <h3 className={`font-heading text-2xl md:text-3xl font-bold group-hover:text-accent transition-colors duration-300 mb-3 ${isHome ? "text-white" : "text-black"}`}>
                   {step.title}
                 </h3>
-                <p className="text-primary-foreground/60 text-base leading-relaxed mb-2 max-w-lg">
+                <p className={`text-base leading-relaxed mb-2 max-w-lg transition-colors duration-500 ${isHome ? "text-white/60" : "text-zinc-600"}`}>
                   {step.desc}
                 </p>
-                <p className="text-primary-foreground/35 text-sm italic">
+                <p className={`text-sm italic transition-colors duration-500 ${isHome ? "text-white/35" : "text-zinc-400"}`}>
                   {step.detail}
                 </p>
               </motion.div>

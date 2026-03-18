@@ -29,7 +29,7 @@ function useCountUp(target: number, inView: boolean, duration = 2000) {
   return count;
 }
 
-function StatItem({ stat, index }: {stat: typeof stats[0];index: number;}) {
+function StatItem({ stat, index, isHome }: {stat: typeof stats[0];index: number;isHome?: boolean;}) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const count = useCountUp(stat.value, inView);
@@ -58,23 +58,23 @@ function StatItem({ stat, index }: {stat: typeof stats[0];index: number;}) {
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}>
       
-      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground tabular-nums tracking-tight">
+      <span className={`font-heading text-4xl md:text-5xl lg:text-6xl font-bold tabular-nums tracking-tight transition-colors duration-500 ${isHome ? "text-white" : "text-black"}`}>
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
-      <p className="text-primary-foreground/40 text-sm mt-3 font-medium">
+      <p className={`text-sm mt-3 font-medium transition-colors duration-500 ${isHome ? "text-white/40" : "text-zinc-500"}`}>
         {stat.label}
       </p>
     </motion.div>);
 
 }
 
-const StatsBar = () => {
+const StatsBar = ({ isHome }: { isHome?: boolean }) => {
   return (
-    <section className="bg-foreground border-y border-primary-foreground/10">
-      <div className="container-wide bg-black">
+    <section className={`border-y transition-colors duration-500 ${isHome ? "bg-black border-white/10" : "bg-white border-zinc-100"}`}>
+      <div className={`container-wide ${isHome ? "bg-black" : "bg-white"}`}>
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) =>
-          <StatItem key={stat.label} stat={stat} index={i} />
+          <StatItem key={stat.label} stat={stat} index={i} isHome={isHome} />
           )}
         </div>
       </div>
