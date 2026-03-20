@@ -7,7 +7,6 @@ const stats = [
 { value: 5, suffix: "+", label: "Years Experience" },
 { value: 98, suffix: "%", label: "Client Retention" }];
 
-
 function useCountUp(target: number, inView: boolean, duration = 2000) {
   const [count, setCount] = useState(0);
   const started = useRef(false);
@@ -29,7 +28,7 @@ function useCountUp(target: number, inView: boolean, duration = 2000) {
   return count;
 }
 
-function StatItem({ stat, index, isHome }: {stat: typeof stats[0];index: number;isHome?: boolean;}) {
+function StatItem({ stat, index }: {stat: typeof stats[0];index: number;}) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const count = useCountUp(stat.value, inView);
@@ -58,28 +57,26 @@ function StatItem({ stat, index, isHome }: {stat: typeof stats[0];index: number;
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}>
       
-      <span className={`font-heading text-4xl md:text-5xl lg:text-6xl font-bold tabular-nums tracking-tight transition-colors duration-500 ${isHome ? "text-white" : "text-black"}`}>
+      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tabular-nums tracking-tight text-foreground">
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
-      <p className={`text-sm mt-3 font-medium transition-colors duration-500 ${isHome ? "text-white/40" : "text-zinc-500"}`}>
+      <p className="text-sm mt-3 font-medium text-muted-foreground">
         {stat.label}
       </p>
     </motion.div>);
-
 }
 
 const StatsBar = ({ isHome }: { isHome?: boolean }) => {
   return (
-    <section className={`border-y transition-colors duration-500 ${isHome ? "bg-black border-white/10" : "bg-white border-zinc-100"}`}>
-      <div className={`container-wide ${isHome ? "bg-black" : "bg-white"}`}>
+    <section className="border-y border-border bg-background">
+      <div className="container-wide">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, i) =>
-          <StatItem key={stat.label} stat={stat} index={i} isHome={isHome} />
+          <StatItem key={stat.label} stat={stat} index={i} />
           )}
         </div>
       </div>
     </section>);
-
 };
 
 export default StatsBar;

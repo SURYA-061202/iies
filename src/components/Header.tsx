@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Plus, Minus, ArrowRight, Search } from "lucide-react";
 
 interface MegaMenuGroup {
   heading: string;
@@ -16,7 +15,6 @@ const megaMenuData: MegaMenuGroup[] = [
   { label: "Energy", href: "/sectors" },
   { label: "Buildings", href: "/sectors" },
   { label: "Water", href: "/sectors" }]
-
 },
 {
   heading: "SERVICES",
@@ -28,7 +26,6 @@ const megaMenuData: MegaMenuGroup[] = [
     { label: "Structural Modelling", href: "/services/structural" },
     { label: "MEP Modelling", href: "/services/mep" },
     { label: "Architectural Modelling", href: "/services/architectural" }]
-
   },
   {
     label: "BIM Management",
@@ -37,7 +34,6 @@ const megaMenuData: MegaMenuGroup[] = [
     { label: "BIM Coordination", href: "/services" },
     { label: "EIR & BEP Creation", href: "/services" },
     { label: "CDE Management", href: "/services" }]
-
   },
   {
     label: "Clash Detection",
@@ -46,7 +42,6 @@ const megaMenuData: MegaMenuGroup[] = [
     { label: "Automated Clash Review", href: "/services" },
     { label: "Coordination Workshops", href: "/services" },
     { label: "Audit Reports", href: "/services" }]
-
   },
   {
     label: "BIM Staffing",
@@ -55,10 +50,8 @@ const megaMenuData: MegaMenuGroup[] = [
     { label: "Resource Deployment", href: "/services/staffing" },
     { label: "Talent Solutions", href: "/services/staffing" },
     { label: "Technical Vetting", href: "/services/staffing" }]
-
   },
   { label: "Digital Delivery", href: "/services" }]
-
 }];
 
 
@@ -92,7 +85,6 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Prevent body scroll when overlays open
   useEffect(() => {
     document.body.style.overflow = megaOpen || menuOpen ? "hidden" : "";
     return () => {document.body.style.overflow = "";};
@@ -108,23 +100,15 @@ const Header = () => {
     setExpandedItems({});
   };
 
-  const isHomePage = location.pathname === "/";
-
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 border-b ${
-          isHomePage 
-            ? "bg-black/95 backdrop-blur-2xl border-white/5" 
-            : "bg-white/95 backdrop-blur-2xl border-zinc-100 shadow-sm"
-        } ${scrolled ? "top-0 shadow-lg" : "top-0"}`}
+        className={`fixed left-0 right-0 z-50 transition-all duration-500 border-b bg-background/95 backdrop-blur-2xl border-border ${scrolled ? "top-0 shadow-lg" : "top-0"}`}
       >
         <div className="container-wide flex items-center justify-between h-16 md:h-24">
           {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center group" onClick={closeAll}>
-            <span className={`font-heading text-2xl tracking-tighter font-bold lg:text-5xl transition-colors duration-500 ${
-              isHomePage ? "text-white" : "text-black"
-            }`}>
+            <span className="font-heading text-2xl tracking-tighter font-bold lg:text-5xl text-foreground">
               IIES
             </span>
           </Link>
@@ -153,12 +137,12 @@ const Header = () => {
                     className={`flex items-center gap-2 px-6 py-2 text-[11px] uppercase tracking-[0.2em] font-bold transition-colors duration-300 relative ${
                       isMegaOpen || isActive 
                         ? "text-accent" 
-                        : isHomePage ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-black"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {item.label}
                     <span className="relative w-3 h-3 flex items-center justify-center opacity-50">
-                      <span className={`absolute w-3 h-[1px] bg-current transition-transform duration-300 ${isMegaOpen ? "rotate-0" : "rotate-0"}`} />
+                      <span className={`absolute w-3 h-[1px] bg-current transition-transform duration-300`} />
                       <span className={`absolute w-3 h-[1px] bg-current transition-transform duration-300 ${isMegaOpen ? "rotate-0" : "rotate-90"}`} />
                     </span>
                     {(isActive || isMegaOpen) &&
@@ -176,7 +160,7 @@ const Header = () => {
                     className={`px-6 py-2 text-[11px] uppercase tracking-[0.2em] font-bold transition-colors duration-300 relative ${
                       isActive 
                         ? "text-accent" 
-                        : isHomePage ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-black"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {item.label}
@@ -190,7 +174,6 @@ const Header = () => {
                   </Link>
                   }
                 </div>);
-
             })}
           </nav>
 
@@ -208,36 +191,23 @@ const Header = () => {
                   className={`text-[11px] uppercase tracking-[0.2em] font-bold transition-colors duration-300 relative ${
                   isActive 
                     ? "text-accent" 
-                    : isHomePage ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-black"
+                    : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {item.label}
                 </Link>);
             })}
-            <button
-              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
-                isHomePage 
-                  ? "border-white/10 text-white/50 hover:text-white hover:border-white" 
-                  : "border-zinc-200 text-zinc-400 hover:text-black hover:border-black"
-              }`}
-              aria-label="Search"
-            >
-              <Search className="w-4 h-4" />
-            </button>
           </div>
 
           <button
             onClick={() => {setMenuOpen(!menuOpen);setActiveMegaGroup(null);}}
-            className={`lg:hidden relative z-10 w-10 h-10 flex items-center justify-center ${
-              isHomePage ? "text-white" : "text-black"
-            }`}
+            className="lg:hidden relative z-10 w-10 h-10 flex flex-col items-center justify-center gap-1.5 text-foreground"
             aria-label="Toggle menu"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <span className={`w-5 h-[1.5px] bg-current transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-[4px]" : ""}`} />
+            <span className={`w-5 h-[1.5px] bg-current transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-[4px]" : ""}`} />
           </button>
         </div>
-
-        {/* Accent line removed as per user request */}
       </header>
 
       {/* Desktop mega menu overlay */}
@@ -250,61 +220,41 @@ const Header = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}>
           
-            {/* Backdrop */}
-            <div 
-              className={`absolute inset-0 backdrop-blur-sm transition-colors duration-500 ${
-                isHomePage ? "bg-black/60" : "bg-black/20"
-              }`} 
-              onClick={closeAll} 
-            />
+            <div className="absolute inset-0 bg-background/60 backdrop-blur-sm" onClick={closeAll} />
  
-            {/* Panel */}
             <motion.div
-            className={`relative border-b shadow-2xl transition-colors duration-500 mt-20 ${
-              isHomePage 
-                ? "bg-black border-white/10" 
-                : "bg-white border-zinc-100"
-            }`}
+            className="relative border-b bg-background border-border mt-20"
             initial={{ y: -10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -10, opacity: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
             
               <div className="container-wide py-16 lg:py-24 relative">
-                {/* Top Right Close Button */}
                 <div className="absolute top-8 right-8">
                   <button
                   onClick={closeAll}
-                  className={`w-10 h-10 flex items-center justify-center rounded-full border transition-all duration-300 group/close ${
-                    isHomePage 
-                      ? "border-white/10 text-white/40 hover:text-white hover:border-white" 
-                      : "border-zinc-100 text-zinc-400 hover:text-black hover:border-black"
-                  }`}
+                  className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-all duration-300 group/close"
                   aria-label="Close Menu">
-                  
-                    <X className="w-5 h-5 group-hover/close:rotate-90 transition-transform duration-300" />
+                    <span className="relative w-4 h-4 flex items-center justify-center">
+                      <span className="absolute w-4 h-[1.5px] bg-current rotate-45" />
+                      <span className="absolute w-4 h-[1.5px] bg-current -rotate-45" />
+                    </span>
                   </button>
                 </div>
 
                 <div className="flex gap-24 items-start max-w-6xl mx-auto">
-                  {/* Left branding/category side */}
                   <div className="w-1/3">
                     <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1, duration: 0.6 }}>
-                    
                       <span className="inline-block text-[11px] font-bold tracking-[0.3em] uppercase text-accent mb-4">
                         Category
                       </span>
-                      <h2 className={`font-heading text-6xl font-bold tracking-tighter mb-6 ${
-                        isHomePage ? "text-white" : "text-black"
-                      }`}>
+                      <h2 className="font-heading text-6xl font-bold tracking-tighter mb-6 text-foreground">
                         {activeMegaGroup}
                       </h2>
-                      <p className={`text-lg leading-relaxed max-w-xs ${
-                        isHomePage ? "text-white/50" : "text-zinc-500"
-                      }`}>
+                      <p className="text-lg leading-relaxed max-w-xs text-muted-foreground">
                         {activeMegaGroup === "SERVICES" ?
                       "Comprehensive BIM & Engineering solutions tailored for complex global projects." :
                       "Specialized infrastructure and building sectors where we deliver excellence."}
@@ -312,7 +262,6 @@ const Header = () => {
                     </motion.div>
                   </div>
 
-                  {/* Right grid side */}
                   <div className="flex-1">
                     <div className="grid grid-cols-2 gap-x-12 gap-y-2">
                       {megaMenuData.
@@ -325,26 +274,15 @@ const Header = () => {
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}>
-                          
-                              <div className={`group flex flex-col py-6 border-b transition-all duration-300 ${
-                                isHomePage ? "border-white/10 hover:border-accent" : "border-zinc-100 hover:border-accent"
-                              }`}>
+                              <div className="group flex flex-col py-6 border-b border-border hover:border-accent transition-all duration-300">
                                 <Link
                               to={item.href}
                               onClick={closeAll}
                               className="flex items-center justify-between mb-2">
-                              
-                                  <div className="flex items-center gap-3">
-                                    <span className={`text-xl font-bold tracking-tight group-hover:text-accent transition-colors ${
-                                      isHomePage ? "text-white" : "text-black"
-                                    }`}>
-                                      {item.label}
-                                    </span>
-                                    {hasChildren &&
-                                <Plus className="w-3.5 h-3.5 text-accent/60 group-hover:text-accent group-hover:rotate-90 transition-all duration-500" strokeWidth={3} />
-                                }
-                                  </div>
-                                  <ArrowRight className="w-5 h-5 -translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-accent" />
+                                  <span className="text-xl font-bold tracking-tight group-hover:text-accent transition-colors text-foreground">
+                                    {item.label}
+                                  </span>
+                                  <span className="-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-accent">→</span>
                                 </Link>
                                 
                                 {hasChildren ?
@@ -354,27 +292,18 @@ const Header = () => {
                                 key={child.label}
                                 to={child.href}
                                 onClick={closeAll}
-                                className={`text-[13px] hover:text-accent transition-colors flex items-center gap-1.5 ${
-                                  isHomePage ? "text-white/50" : "text-zinc-500"
-                                }`}>
-                                
-                                        <span className={`w-1 h-1 rounded-full transition-colors ${
-                                          isHomePage ? "bg-white/20 group-hover:bg-accent/30" : "bg-zinc-200 group-hover:bg-accent/30"
-                                        }`} />
+                                className="text-[13px] text-muted-foreground hover:text-accent transition-colors flex items-center gap-1.5">
+                                        <span className="w-1 h-1 rounded-full bg-border" />
                                         {child.label}
                                       </Link>
                               )}
                                   </div> :
-
-                            <span className={`text-sm transition-colors ${
-                              isHomePage ? "text-white/40 group-hover:text-white/60" : "text-zinc-400 group-hover:text-zinc-600"
-                            }`}>
+                            <span className="text-sm text-muted-foreground group-hover:text-muted-foreground/80">
                                     Explore our expertise in {item.label.toLowerCase()}
                                   </span>
                             }
                               </div>
                             </motion.div>);
-
                     })}
                     </div>
                   </div>
@@ -393,22 +322,9 @@ const Header = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className={`fixed inset-0 z-40 lg:hidden overflow-y-auto pt-20 transition-colors duration-500 ${
-            isHomePage ? "bg-black" : "bg-white"
-          }`}>
+          className="fixed inset-0 z-40 lg:hidden overflow-y-auto pt-20 bg-background">
           
             <div className="container-wide py-8">
-              <button
-              onClick={() => {setMenuOpen(!menuOpen);setActiveMegaGroup(null);}}
-              className={`absolute top-5 right-5 w-10 h-10 flex items-center justify-center ${
-                isHomePage ? "text-white" : "text-black"
-              }`}
-              aria-label="Toggle menu">
-              
-                <X size={22} />
-              </button>
-
-              {/* Primary nav links */}
               {primaryNav.filter((n) => !n.megaGroup).map((item, i) => {
               const isActive = item.href === "/" ?
               location.pathname === "/" :
@@ -419,122 +335,88 @@ const Header = () => {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.25 }}>
-                  
                     <Link
                     to={item.href}
                     onClick={closeAll}
-                    className={`block font-heading text-2xl font-bold transition-colors py-4 border-b ${
-                    isHomePage ? "border-white/10" : "border-zinc-100"
-                    } ${
-                    isActive ? "text-accent" : isHomePage ? "text-white hover:text-accent" : "text-black hover:text-accent"}`
-                    }>
-                    
+                    className={`block font-heading text-2xl font-bold transition-colors py-4 border-b border-border ${
+                    isActive ? "text-accent" : "text-foreground"
+                    }`}>
                       {item.label}
                     </Link>
                   </motion.div>);
+              })}
 
-            })}
-
-              {/* Mega menu groups inline on mobile */}
-              {megaMenuData.map((group, gi) =>
-            <motion.div
-              key={group.heading}
-              className="mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.15 + gi * 0.1 }}>
-              
-                  <h3 className={`font-heading text-[11px] font-bold tracking-[0.2em] uppercase mb-4 ${
-                    isHomePage ? "text-white/40" : "text-zinc-400"
-                  }`}>
+              {megaMenuData.map((group) =>
+              <div key={group.heading} className="mt-6">
+                  <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-accent mb-4">
                     {group.heading}
-                  </h3>
-                  <div className="space-y-0">
-                    {group.items.map((item) => {
-                  const key = `mob-${group.heading}-${item.label}`;
-                  const isOpen = expandedItems[key];
+                  </p>
+                  {group.items.map((item) => {
                   const hasChildren = item.children && item.children.length > 0;
-
+                  const isExpanded = expandedItems[item.label];
                   return (
-                    <div key={item.label} className={`border-b ${isHomePage ? "border-white/10" : "border-zinc-100"}`}>
-                          <button
-                        onClick={() => {
-                          if (hasChildren) {
-                            toggleExpand(key);
-                          } else {
-                            closeAll();
-                          }
-                        }}
-                        className={`w-full flex items-center justify-between py-3.5 text-left transition-colors duration-200 ${
-                        isOpen ? "text-accent" : isHomePage ? "text-white" : "text-black"}`
-                        }>
-                        
-                              {hasChildren ?
-                        <span className="text-base font-medium">{item.label}</span> :
+                    <div key={item.label} className="border-b border-border">
+                        {hasChildren ?
+                      <>
+                              <button
+                            onClick={() => toggleExpand(item.label)}
+                            className="w-full flex items-center justify-between py-4 text-foreground font-heading text-lg font-bold">
+                                {item.label}
+                                <span className={`text-accent transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`}>+</span>
+                              </button>
+                              <AnimatePresence>
+                                {isExpanded &&
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden">
+                                    <div className="pl-4 pb-4 space-y-3">
+                                      {item.children!.map((child) =>
+                                  <Link
+                                    key={child.label}
+                                    to={child.href}
+                                    onClick={closeAll}
+                                    className="block text-muted-foreground text-sm hover:text-accent transition-colors">
+                                          {child.label}
+                                        </Link>
+                                  )}
+                                    </div>
+                                  </motion.div>
+                            }
+                              </AnimatePresence>
+                            </> :
 
-                        <Link to={item.href} className="text-base font-medium w-full" onClick={closeAll}>
-                                  {item.label}
-                                </Link>
-                        }
-                            {hasChildren && (
-                        isOpen ? <Minus className={`w-4 h-4 ${isHomePage ? "text-white/40" : "text-zinc-400"}`} /> : <Plus className={`w-4 h-4 ${isHomePage ? "text-white/40" : "text-zinc-400"}`} />)
-                        }
-                          </button>
+                      <Link
+                          to={item.href}
+                          onClick={closeAll}
+                          className="block py-4 text-foreground font-heading text-lg font-bold hover:text-accent transition-colors">
+                            {item.label}
+                          </Link>
+                      }
+                      </div>);
+                  })}
+                </div>
+              )}
 
-                          <AnimatePresence>
-                            {isOpen && hasChildren &&
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="overflow-hidden">
-                          
-                                <div className="pl-4 pb-3 space-y-1">
-                                  {item.children!.map((child) =>
-                            <Link
-                              key={child.label}
-                              to={child.href}
-                              onClick={closeAll}
-                              className={`block py-1.5 text-sm hover:text-accent transition-colors ${
-                                isHomePage ? "text-white/50" : "text-zinc-500"
-                              }`}>
-                              
-                                      {child.label}
-                                    </Link>
-                            )}
-                                </div>
-                              </motion.div>
-                        }
-                          </AnimatePresence>
-                        </div>);
-
-                })}
-                  </div>
-                </motion.div>
-            )}
-
-              {/* CTA */}
-              <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}>
-              
+              <div className="mt-8 pt-8 border-t border-border">
+                {utilityNav.map((item) =>
                 <Link
-                to="/contact"
-                onClick={closeAll}
-                className="mt-10 inline-flex items-center gap-3 px-8 py-4 bg-accent text-accent-foreground font-bold text-[11px] uppercase tracking-widest">
-                
-                  Get in Touch
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </motion.div>
+                  key={item.label}
+                  to={item.href}
+                  onClick={closeAll}
+                  className="block font-heading text-2xl font-bold text-foreground py-4 hover:text-accent transition-colors">
+                    {item.label}
+                  </Link>
+                )}
+              </div>
             </div>
           </motion.div>
         }
       </AnimatePresence>
-    </>);
-
+    </>
+  );
 };
 
 export default Header;

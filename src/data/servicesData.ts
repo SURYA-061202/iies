@@ -1,18 +1,6 @@
-import { Building2, Zap, PenTool, Layers, Boxes, Eye, Ruler, FileText, Calendar, Wrench, ScanLine, Cpu, Settings, Workflow, Trees } from "lucide-react";
-
 import structuralImg from "../assets/expertise/structural.png";
 import mepImg from "../assets/expertise/mep.png";
 import architecturalImg from "../assets/expertise/architectural.png";
-
-export interface Deliverable {
-  title: string;
-  description: string;
-}
-
-export interface ProcessStep {
-  title: string;
-  description: string;
-}
 
 export interface LODStage {
   lod: string;
@@ -35,7 +23,7 @@ export interface Discipline {
 export const disciplines: Discipline[] = [
   {
     id: "structural",
-    icon: Building2,
+    icon: null,
     image: structuralImg,
     label: "Structural Modelling",
     tagline: "Load-bearing precision from foundation to roof.",
@@ -59,7 +47,7 @@ export const disciplines: Discipline[] = [
   },
   {
     id: "mep",
-    icon: Zap,
+    icon: null,
     image: mepImg,
     label: "MEP Modelling",
     tagline: "Every duct, pipe and cable tray — coordinated.",
@@ -83,7 +71,7 @@ export const disciplines: Discipline[] = [
   },
   {
     id: "architectural",
-    icon: PenTool,
+    icon: null,
     image: architecturalImg,
     label: "Architectural Modelling",
     tagline: "Precision detailing that builds confidence.",
@@ -136,17 +124,17 @@ export const supportingServices = [
 ];
 
 export const staffingRoles = [
-  { title: "BIM Managers", icon: Cpu, desc: "Strategic digital leadership for complex project portfolios.", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" },
-  { title: "BIM Coordinators", icon: Boxes, desc: "Technical multi-discipline integration and clash management.", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Architectural BIM Modelers", icon: Layers, desc: "High-precision architectural detailing and documentation.", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Structural BIM Modelers", icon: Ruler, desc: "Complex structural geometry and connection modelling.", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" },
-  { title: "MEPF BIM Modelers", icon: Workflow, desc: "Coordinated services routing for high-compliance projects.", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Infrastructure BIM Leads", icon: Workflow, desc: "Specialists for NHAI, large-scale bridges and rail corridors.", image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" },
-  { title: "GIS Specialists", icon: Layers, desc: "Bridging architectural precision with geospatial context.", image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Digital Twin Specialists", icon: Cpu, desc: "IoT integration for living building operational data.", image: "https://images.unsplash.com/photo-1510673398445-94f476ef2cbc?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Scan-to-BIM Experts", icon: ScanLine, desc: "Point cloud processing into as-built digital intelligence.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop" },
-  { title: "Civil 3D Professionals", icon: Workflow, desc: "Advanced corridor modelling for linear infrastructure.", image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" },
-  { title: "BIM Data Analysts", icon: Calendar, desc: "Strategic COBie and asset data governance.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" },
+  { title: "BIM Managers", icon: null, desc: "Strategic digital leadership for complex project portfolios.", image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" },
+  { title: "BIM Coordinators", icon: null, desc: "Technical multi-discipline integration and clash management.", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Architectural BIM Modelers", icon: null, desc: "High-precision architectural detailing and documentation.", image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Structural BIM Modelers", icon: null, desc: "Complex structural geometry and connection modelling.", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop" },
+  { title: "MEPF BIM Modelers", icon: null, desc: "Coordinated services routing for high-compliance projects.", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Infrastructure BIM Leads", icon: null, desc: "Specialists for NHAI, large-scale bridges and rail corridors.", image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200&auto=format&fit=crop" },
+  { title: "GIS Specialists", icon: null, desc: "Bridging architectural precision with geospatial context.", image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Digital Twin Specialists", icon: null, desc: "IoT integration for living building operational data.", image: "https://images.unsplash.com/photo-1510673398445-94f476ef2cbc?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Scan-to-BIM Experts", icon: null, desc: "Point cloud processing into as-built digital intelligence.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop" },
+  { title: "Civil 3D Professionals", icon: null, desc: "Advanced corridor modelling for linear infrastructure.", image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop" },
+  { title: "BIM Data Analysts", icon: null, desc: "Strategic COBie and asset data governance.", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" },
 ];
 
 export const vettingProtocol = [
