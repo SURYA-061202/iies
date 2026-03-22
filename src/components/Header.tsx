@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Plus } from "lucide-react";
 
 interface MegaMenuGroup {
   heading: string;
@@ -11,55 +12,66 @@ const megaMenuData: MegaMenuGroup[] = [
 {
   heading: "SECTORS",
   items: [
-  { label: "Transport", href: "/sectors" },
-  { label: "Energy", href: "/sectors" },
-  { label: "Buildings", href: "/sectors" },
-  { label: "Water", href: "/sectors" }]
+  { label: "Buildings", href: "/sectors/buildings" },
+  { label: "Transport", href: "/sectors/transport" },
+  { label: "Energy", href: "/sectors/energy" },
+  { label: "Water", href: "/sectors/water" }]
 },
 {
   heading: "SERVICES",
   items: [
   {
     label: "3D Modelling",
-    href: "/services",
+    href: "/services/modelling",
     children: [
     { label: "Structural Modelling", href: "/services/structural" },
     { label: "MEP Modelling", href: "/services/mep" },
     { label: "Architectural Modelling", href: "/services/architectural" }]
   },
   {
-    label: "BIM Management",
-    href: "/services",
+    label: "Information Management",
+    href: "/services/iso-19650",
     children: [
-    { label: "BIM Coordination", href: "/services" },
-    { label: "EIR & BEP Creation", href: "/services" },
-    { label: "CDE Management", href: "/services" }]
+    { label: "ISO 19650 Protocols", href: "/services/iso-19650" },
+    { label: "EIR & BEP Creation", href: "/services/eir-bep" }]
   },
   {
     label: "Clash Detection",
-    href: "/services",
+    href: "/services/automated-clash",
     children: [
-    { label: "Automated Clash Review", href: "/services" },
-    { label: "Coordination Workshops", href: "/services" },
-    { label: "Audit Reports", href: "/services" }]
+    { label: "Automated Review", href: "/services/automated-clash" },
+    { label: "Coordination", href: "/services/coordination-workshops" }]
   },
   {
     label: "BIM Staffing",
     href: "/services/staffing",
     children: [
     { label: "Resource Deployment", href: "/services/staffing" },
-    { label: "Talent Solutions", href: "/services/staffing" },
     { label: "Technical Vetting", href: "/services/staffing" }]
   },
-  { label: "Digital Delivery", href: "/services" }]
+  {
+    label: "Project Controls",
+    href: "/services/bim-4d-scheduling",
+    children: [
+    { label: "4D Scheduling", href: "/services/bim-4d-scheduling" },
+    { label: "5D Cost Management", href: "/services/bim-5d-cost" }]
+  },
+  {
+    label: "Data & Systems",
+    href: "/services/cobie-delivery",
+    children: [
+    { label: "COBie Delivery", href: "/services/cobie-delivery" },
+    { label: "CDE Management", href: "/services/cde-setup" }]
+  }]
 }];
 
 
 const primaryNav = [
-{ label: "Projects", href: "/projects" },
-{ label: "Services", href: "/services", megaGroup: "SERVICES" },
-{ label: "Sectors", href: "/sectors", megaGroup: "SECTORS" },
-{ label: "About", href: "/about" }];
+  { label: "Services", href: "/services", megaGroup: "SERVICES" },
+  { label: "Sectors", href: "/sectors", megaGroup: "SECTORS" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" }
+];
 
 
 const utilityNav = [
@@ -141,10 +153,16 @@ const Header = () => {
                     }`}
                   >
                     {item.label}
-                    <span className="relative w-3 h-3 flex items-center justify-center opacity-50">
-                      <span className={`absolute w-3 h-[1px] bg-current transition-transform duration-300`} />
-                      <span className={`absolute w-3 h-[1px] bg-current transition-transform duration-300 ${isMegaOpen ? "rotate-0" : "rotate-90"}`} />
-                    </span>
+                    <motion.div
+                      animate={{ rotate: isMegaOpen ? 180 : 0 }}
+                      className="ml-2 flex items-center justify-center"
+                    >
+                      {isMegaOpen ? (
+                        <div className="w-3 h-[1.5px] bg-accent" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5 text-accent" strokeWidth={2.5} />
+                      )}
+                    </motion.div>
                     {(isActive || isMegaOpen) &&
                       <motion.div
                         layoutId="activeNav"
@@ -266,42 +284,74 @@ const Header = () => {
                     <div className="grid grid-cols-2 gap-x-12 gap-y-2">
                       {megaMenuData.
                     find((g) => g.heading === activeMegaGroup)?.
-                    items.map((item, idx) => {
+                    items?.map((item, idx) => {
                       const hasChildren = item.children && item.children.length > 0;
+                      const isExpanded = !!expandedItems[item.label];
                       return (
                         <motion.div
                           key={item.label}
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.1 + idx * 0.05, duration: 0.4 }}>
-                              <div className="group flex flex-col py-6 border-b border-border hover:border-accent transition-all duration-300">
-                                <Link
-                              to={item.href}
-                              onClick={closeAll}
-                              className="flex items-center justify-between mb-2">
-                                  <span className="text-xl font-bold tracking-tight group-hover:text-accent transition-colors text-foreground">
-                                    {item.label}
-                                  </span>
-                                  <span className="-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 text-accent">→</span>
-                                </Link>
+                              <div className={`group flex flex-col py-6 border-b border-border transition-all duration-300 ${isExpanded ? 'bg-accent/5 px-6 -mx-6' : 'hover:border-accent'}`}>
+                                {hasChildren ? (
+                                  <button
+                                    onClick={() => toggleExpand(item.label)}
+                                    className="flex items-center justify-between w-full group/head"
+                                  >
+                                    <span className={`text-sm font-black uppercase tracking-[0.2em] transition-colors ${isExpanded ? 'text-accent' : 'text-foreground group-hover/head:text-accent'}`}>
+                                      {item.label}
+                                    </span>
+                                    {isExpanded ? (
+                                      <div className="w-4 h-[1.5px] bg-accent" />
+                                    ) : (
+                                      <Plus className="w-4 h-4 text-accent/60 group-hover/head:text-accent transition-all duration-300" strokeWidth={2.5} />
+                                    )}
+                                  </button>
+                                ) : (
+                                  <Link
+                                    to={item.href}
+                                    onClick={closeAll}
+                                    className="flex items-center w-full group/head"
+                                  >
+                                    <span className="text-sm font-black uppercase tracking-[0.2em] transition-colors text-foreground group-hover/head:text-accent">
+                                      {item.label}
+                                    </span>
+                                  </Link>
+                                )}
                                 
-                                {hasChildren ?
-                            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-2">
-                                    {item.children!.map((child) =>
-                                <Link
-                                key={child.label}
-                                to={child.href}
-                                onClick={closeAll}
-                                className="text-[13px] text-muted-foreground hover:text-accent transition-colors flex items-center gap-1.5">
-                                        <span className="w-1 h-1 rounded-full bg-border" />
-                                        {child.label}
-                                      </Link>
-                              )}
-                                  </div> :
-                            <span className="text-sm text-muted-foreground group-hover:text-muted-foreground/80">
-                                    Explore our expertise in {item.label.toLowerCase()}
-                                  </span>
-                            }
+                                <AnimatePresence>
+                                  {isExpanded && hasChildren && (
+                                    <motion.div
+                                      initial={{ height: 0, opacity: 0 }}
+                                      animate={{ height: "auto", opacity: 1 }}
+                                      exit={{ height: 0, opacity: 0 }}
+                                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                                      className="overflow-hidden"
+                                    >
+                                      <div className="flex flex-col gap-y-3 mt-6 pb-2">
+                                        {item.children!.map((child) => (
+                                          <Link
+                                            key={child.label}
+                                            to={child.href}
+                                            onClick={closeAll}
+                                            className="text-[13px] font-black uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-3 group/sub"
+                                          >
+                                            <span className="w-1.5 h-[1.5px] bg-border group-hover/sub:w-3 group-hover/sub:bg-accent transition-all duration-300" />
+                                            {child.label}
+                                          </Link>
+                                        ))}
+                                        <Link
+                                          to={item.href}
+                                          onClick={closeAll}
+                                          className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent/60 hover:text-accent mt-4 flex items-center gap-2"
+                                        >
+                                          View Category Overview →
+                                        </Link>
+                                      </div>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
                               </div>
                             </motion.div>);
                     })}
@@ -362,7 +412,12 @@ const Header = () => {
                             onClick={() => toggleExpand(item.label)}
                             className="w-full flex items-center justify-between py-4 text-foreground font-heading text-lg font-bold">
                                 {item.label}
-                                <span className={`text-accent transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`}>+</span>
+                                <motion.div
+                                  animate={{ rotate: isExpanded ? 45 : 0 }}
+                                  className="text-accent"
+                                >
+                                  <Plus className="w-5 h-5" strokeWidth={2.5} />
+                                </motion.div>
                               </button>
                               <AnimatePresence>
                                 {isExpanded &&

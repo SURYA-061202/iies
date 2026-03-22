@@ -40,15 +40,15 @@ const ApproachSection = ({ isHome }: { isHome?: boolean }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}>
             
-            <div className="flex items-center gap-3 mb-6">
-              <span className="w-8 h-[2px] bg-accent" />
-              <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Our Approach</span>
+            <div className="flex items-center gap-4 mb-8">
+              <span className="w-12 h-[2px] bg-accent" />
+              <span className="text-accent text-[11px] font-black uppercase tracking-[0.4em]">Our Approach</span>
             </div>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold leading-[1.1] text-balance text-foreground mb-6">
-              A clear process, every time
+            <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold leading-[0.9] tracking-tighter text-balance text-foreground mb-10 uppercase">
+              Rigorous <br /> <span className="text-muted-foreground/30">Process</span> <br /> Every Time.
             </h2>
-            <p className="text-base leading-relaxed max-w-md text-muted-foreground">
-              Every project follows the same rigorous BIM workflow — adapted to scale, sector 
+            <p className="text-lg leading-relaxed max-w-md text-muted-foreground font-medium tracking-tight">
+              Every project follows the same rigorous engineering workflow — adapted to scale, sector 
               and client requirements but always rooted in ISO 19650 best practice.
             </p>
           </motion.div>
@@ -58,33 +58,36 @@ const ApproachSection = ({ isHome }: { isHome?: boolean }) => {
             {steps.map((step, i) =>
             <motion.div
               key={step.num}
-              className="group relative pl-16 md:pl-20 pb-16 last:pb-0"
+              className="group relative pl-20 md:pl-28 pb-16 last:pb-0"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}>
+              transition={{ duration: 0.8, delay: i * 0.1 }}>
               
                 {/* Vertical line */}
                 {i < steps.length - 1 &&
-              <div className="absolute left-[22px] md:left-[26px] top-12 bottom-0 w-[1px] bg-border" />
-              }
+               <div className="absolute left-[26px] md:left-[31px] top-16 bottom-0 w-px bg-border/20" />
+               }
  
                 {/* Number */}
-                <div className="absolute left-0 top-0 w-11 h-11 md:w-[52px] md:h-[52px] border border-border flex items-center justify-center group-hover:border-accent group-hover:bg-accent/10 transition-all duration-300">
-                  <span className="text-xs font-heading font-bold text-muted-foreground group-hover:text-accent transition-colors">
+                <div className="absolute left-0 top-0 w-14 h-14 md:w-16 md:h-16 border border-border/10 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all duration-500 rounded-full shadow-xl">
+                  <span className="text-[10px] font-black tracking-[0.2em] text-muted-foreground group-hover:text-accent-foreground transition-colors uppercase">
                     {step.num}
                   </span>
                 </div>
  
-                <h3 className="font-heading text-2xl md:text-3xl font-bold group-hover:text-accent transition-colors duration-300 mb-3 text-foreground">
+                <h3 className="font-heading text-3xl lg:text-4xl font-black group-hover:text-accent transition-colors duration-500 mb-4 text-foreground uppercase tracking-tighter leading-none">
                   {step.title}
                 </h3>
-                <p className="text-base leading-relaxed mb-2 max-w-lg text-muted-foreground">
+                <p className="text-[14px] leading-relaxed mb-4 max-w-lg text-muted-foreground font-medium">
                   {step.desc}
                 </p>
-                <p className="text-sm italic text-muted-foreground/60">
-                  {step.detail}
-                </p>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-6 bg-accent/40" />
+                  <p className="text-[10px] uppercase font-black tracking-[0.1em] text-muted-foreground/40 group-hover:text-muted-foreground transition-colors">
+                    {step.detail}
+                  </p>
+                </div>
               </motion.div>
             )}
           </div>

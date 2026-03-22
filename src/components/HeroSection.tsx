@@ -36,25 +36,26 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.h1
-              className="font-heading text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] font-bold text-foreground leading-[0.95] tracking-tighter mb-8"
+              className="font-heading text-4xl md:text-5xl lg:text-6xl font-black text-foreground leading-[0.9] tracking-tighter mb-12 uppercase"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}>
 
-              Structural. MEP. <br />
-              Architectural. <br />
-              <span className="text-accent">Modelled.</span>
+              Architectural <br />
+              Structural <br />
+              MEP <br />
+              <span className="text-accent opacity-20">Modelled</span>
             </motion.h1>
 
             <motion.p
-              className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-[50ch] mb-12 font-medium"
+              className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-[60ch] mb-16 font-medium tracking-tight"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.9 }}>
 
-              LOD-compliant 3D BIM models for structural, MEP and architectural
+              LOD-compliant 3D BIM models for architectural, structural and MEP
               disciplines — from conceptual massing through to as-built
-              asset handover across complex infrastructure projects.
+              asset handover across complex infrastructure projects
             </motion.p>
 
             <motion.div
@@ -65,14 +66,14 @@ const HeroSection = () => {
 
               <Link
                 to="/services"
-                className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-foreground hover:text-background transition-all duration-500">
-                <span className="relative z-10">Initialize Project</span>
-                <span className="relative z-10 group-hover:translate-x-1 transition-transform">→</span>
+                className="group relative inline-flex items-center justify-center gap-5 px-14 py-7 bg-accent text-accent-foreground font-black text-[11px] uppercase tracking-[0.4em] hover:bg-foreground hover:text-background transition-all duration-500 shadow-2xl">
+                <span className="relative z-10">Initialize Programme</span>
+                <span className="relative z-10 group-hover:translate-x-2 transition-transform">→</span>
               </Link>
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-3 px-10 py-5 border border-border bg-secondary/30 backdrop-blur-sm text-foreground text-[12px] font-bold uppercase tracking-widest hover:border-accent hover:text-accent transition-all duration-500">
-                Portfolio
+                className="inline-flex items-center justify-center gap-5 px-14 py-7 border border-border/10 bg-secondary/5 backdrop-blur-md text-foreground text-[11px] font-black uppercase tracking-[0.4em] hover:border-accent hover:text-accent transition-all duration-500 shadow-xl">
+                Asset Portfolio
               </Link>
             </motion.div>
           </div>

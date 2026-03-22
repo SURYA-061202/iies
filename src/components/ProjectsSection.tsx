@@ -30,7 +30,7 @@ const projects = [
   scope: "Full lifecycle BIM from Stage 2 concept through to Stage 5 asset handover",
   value: "£95M",
   lod: "LOD 500",
-  services: ["BIM Management", "3D Modelling", "Handover"]
+  services: ["Information Management", "3D Modelling", "Handover"]
 }];
 
 
@@ -51,30 +51,30 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}>
           
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-8 h-[2px] bg-accent" />
-            <span className="text-accent text-[13px] font-medium tracking-widest uppercase">Projects</span>
+          <div className="flex items-center gap-4 mb-8">
+            <span className="w-12 h-[2px] bg-accent" />
+            <span className="text-accent text-[11px] font-black uppercase tracking-[0.4em]">Projects</span>
           </div>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold leading-[1.1] text-balance text-foreground">
-              Recent BIM deliveries
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
+            <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold leading-[0.9] tracking-tighter text-balance text-foreground uppercase">
+              Recent <span className="text-muted-foreground/30">Deliveries</span>
             </h2>
-            <Link to="/contact" className="inline-flex items-center gap-2 text-accent text-sm font-semibold hover:underline underline-offset-4 group shrink-0">
+            <Link to="/contact" className="inline-flex items-center gap-4 text-accent text-[11px] font-black uppercase tracking-[0.3em] hover:text-foreground transition-colors group shrink-0 mb-4">
               Discuss your project
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+              <span className="group-hover:translate-x-2 transition-transform">→</span>
             </Link>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-px bg-border/20">
+        <div className="grid grid-cols-1 gap-px bg-border/20 border border-border/10">
           {displayProjects.map((project, i) =>
           <motion.div
             key={project.title}
-            className="group grid grid-cols-1 lg:grid-cols-12 bg-background hover:bg-secondary/30 transition-all duration-500 cursor-pointer overflow-hidden"
+            className="group grid grid-cols-1 lg:grid-cols-12 bg-background hover:bg-secondary/10 transition-all duration-700 cursor-pointer overflow-hidden"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: i * 0.1 }}>
+            transition={{ duration: 0.8, delay: i * 0.1 }}>
             
               {/* Image */}
               <div className="lg:col-span-5 relative overflow-hidden">
@@ -82,11 +82,11 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                   <img
                   src={project.img}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                  className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000" />
                 
-                  <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-60" />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-accent text-accent-foreground text-[9px] font-black uppercase tracking-widest">
+                  <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-40" />
+                  <div className="absolute top-8 left-8">
+                    <span className="px-5 py-2 bg-accent text-accent-foreground text-[10px] font-black uppercase tracking-[0.3em] shadow-2xl">
                       {project.sector}
                     </span>
                   </div>
@@ -94,32 +94,32 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
               </div>
 
               {/* Content */}
-              <div className="lg:col-span-7 p-10 lg:p-16 flex flex-col justify-center">
-                <div className="flex items-center gap-6 mb-6">
+              <div className="lg:col-span-7 p-10 lg:p-20 flex flex-col justify-center">
+                <div className="flex items-center gap-10 mb-8">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold uppercase tracking-widest mb-1 text-muted-foreground">Asset Value</span>
-                    <span className="text-sm font-bold tracking-tight text-foreground">{project.value}</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">Asset Value</span>
+                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.value}</span>
                   </div>
-                  <div className="w-[1px] h-8 bg-border" />
+                  <div className="w-px h-10 bg-border/40" />
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold uppercase tracking-widest mb-1 text-muted-foreground">BIM Scope</span>
-                    <span className="text-sm font-bold tracking-tight text-foreground">{project.lod}</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">BIM Scope</span>
+                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.lod}</span>
                   </div>
                 </div>
 
-                <h3 className="font-heading text-3xl md:text-4xl font-bold leading-[1] mb-6 tracking-tighter text-foreground group-hover:text-accent transition-all duration-300">
+                <h3 className="font-heading text-3xl md:text-4xl lg:text-5xl font-black leading-none mb-8 tracking-tighter text-foreground group-hover:text-accent transition-all duration-500 uppercase">
                   {project.title}
                 </h3>
 
-                <p className="text-base leading-relaxed mb-10 font-medium text-muted-foreground">
+                <p className="text-[14px] leading-relaxed mb-12 font-medium text-muted-foreground max-w-xl">
                   {project.scope}
                 </p>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {project.services.map((tag) =>
                 <span
                   key={tag}
-                  className="px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-muted-foreground border border-border bg-secondary/50 group-hover:border-accent/40 group-hover:text-accent transition-all duration-300">
+                  className="px-4 py-2 text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground border border-border/40 bg-secondary/5 group-hover:border-accent/40 group-hover:text-accent transition-all duration-500">
                       {tag}
                     </span>
                 )}
@@ -131,16 +131,15 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
 
         {isHome &&
         <motion.div
-          className="mt-16 text-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}>
-          
+            className="mt-20 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}>
             <Link
             to="/projects"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-accent-foreground font-bold text-[12px] uppercase tracking-widest hover:bg-foreground hover:text-background transition-all duration-500">
-              View Full Portfolio
-              <span>→</span>
+            className="inline-flex items-center gap-5 px-14 py-6 bg-accent text-accent-foreground font-black text-[11px] uppercase tracking-[0.4em] hover:bg-foreground hover:text-background transition-all duration-500 shadow-xl group">
+              Full Portfolio
+              <span className="group-hover:translate-x-2 transition-transform">→</span>
             </Link>
           </motion.div>
         }

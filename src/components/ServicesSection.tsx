@@ -78,30 +78,29 @@ const disciplines = [
 const supportingServices = [
 {
   num: "01",
-  title: "BIM Management & Coordination",
-  desc: "EIR review, BEP development, multi-discipline coordination and federated model delivery to ISO 19650."
+  title: "Information Management & Coordination",
+  desc: "ISO 19650 protocols, EIR/BEP architecture, and federated Information delivery for Tier-1 programmes."
 },
 {
   num: "02",
-  title: "Clash Detection & Resolution",
-  desc: "Systematic spatial coordination using Navisworks and BIM Collab — resolving clashes before they reach site."
+  title: "Automated Clash Analytics",
+  desc: "Algorithmic conflict resolution using logic-based grouping to eliminate 90% of manual coordination friction."
 },
 {
   num: "03",
-  title: "4D & 5D BIM",
-  desc: "Programme-linked visual sequencing and quantity-based cost intelligence integrated into 3D models."
+  title: "4D & 5D Intelligence",
+  desc: "Synchronising construction schedules and quantity-based cost models directly with the digital asset."
 },
 {
   num: "04",
-  title: "COBie & Data Delivery",
-  desc: "Structured data drops in COBie format validated and FM-ready, aligned with ISO 19650 requirements."
+  title: "COBie & Lifecycle Data",
+  desc: "Validated asset data delivery for facility management, ensuring zero-gap handover from construction to ops."
 },
 {
   num: "05",
-  title: "CDE Setup & Management",
-  desc: "Common Data Environment configuration on ACC, Asite, Viewpoint and SharePoint with full workflow governance."
+  title: "CDE Architecture & Governance",
+  desc: "Strategic setup of Common Data Environments with automated ISO 19650 workflow enforcement."
 }];
-
 
 interface ServicesSectionProps {
   isHome?: boolean;
@@ -113,37 +112,36 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
   if (isHome) {
     return (
-      <section id="services" className="py-24 md:py-32 border-b border-border/10 bg-background">
+      <section id="services" className="py-24 md:py-36 border-b border-border/10 bg-background">
         <div className="container-wide">
-          <div className="mb-16 relative">
+          <div className="mb-20 relative">
             <motion.div
-              className="flex items-center gap-3 mb-6"
+              className="flex items-center gap-4 mb-8"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}>
               
               <motion.span
-                className="w-8 h-[2px] bg-accent"
+                className="w-12 h-[2px] bg-accent"
                 initial={{ width: 0 }}
-                whileInView={{ width: 32 }}
+                whileInView={{ width: 48 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.5 }} />
               
-              <span className="text-accent text-[13px] font-medium tracking-widest uppercase">
+              <span className="text-accent text-[11px] font-black tracking-[0.4em] uppercase">
                 Expertise
               </span>
             </motion.div>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
               <motion.h2
-                className="font-heading text-3xl md:text-4xl lg:text-[2.8rem] font-bold text-foreground leading-[1.1] text-balance"
+                className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-[0.9] tracking-tighter uppercase"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.2 }}>
-                
-                Digital Engineering & <br /> Technical BIM Excellence
+                Digital Engineering <br /> & <span className="text-muted-foreground/30">Technical</span> Excellence
               </motion.h2>
               <motion.div
                 className="lg:ml-auto"
@@ -152,26 +150,24 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.4 }}>
                 
-                <p className="text-muted-foreground text-base leading-relaxed max-w-md mb-8">
-                  We deliver LOD-compliant 3D BIM models for structural, MEP and
-                  architectural disciplines across the UK's critical infrastructure.
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-md mb-10 font-medium tracking-tight">
+                  We deliver LOD-compliant 3D models for architectural, structural and MEP disciplines across Global critical infrastructure.
                 </p>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 text-accent text-sm font-bold hover:gap-3 transition-all">
-                  
-                  Explore Our Services
-                  <span className="text-accent">→</span>
+                  className="inline-flex items-center gap-4 text-accent text-[11px] font-black uppercase tracking-[0.3em] hover:text-foreground transition-all group shadow-xl">
+                  Explore Services
+                  <span className="group-hover:translate-x-2 transition-transform">→</span>
                 </Link>
               </motion.div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border/20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border/20 border border-border/10">
             {disciplines.map((d, i) => (
               <motion.div
                 key={d.id}
-                className="group relative h-[420px] overflow-hidden bg-background"
+                className="group relative h-[480px] overflow-hidden bg-background"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -182,26 +178,26 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
                   <img
                     src={d.image}
                     alt={d.label}
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/40 to-background/90 group-hover:to-background/80 transition-all duration-500" />
+                    className="w-full h-full object-cover grayscale opacity-50 transition-all duration-1000 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background/95 group-hover:to-background/80 transition-all duration-700" />
                 </div>
 
                 {/* Content */}
-                <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
-                  <span className="text-accent text-[10px] font-bold tracking-[0.3em] uppercase mb-3">
-                    0{i + 1}
+                <div className="absolute inset-x-0 bottom-0 p-10 flex flex-col justify-end">
+                  <span className="text-accent text-[10px] font-black tracking-[0.4em] uppercase mb-4 opacity-60">
+                    DI0{i + 1}
                   </span>
-                  <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground mb-2">
+                  <h3 className="font-heading text-3xl font-black tracking-tighter text-foreground mb-4 uppercase leading-none">
                     {d.label}
                   </h3>
-                  <p className="text-muted-foreground text-[13px] leading-relaxed mb-5 group-hover:text-accent transition-colors duration-500">
+                  <p className="text-muted-foreground text-[11px] font-black uppercase tracking-[0.1em] leading-relaxed mb-8 opacity-60 group-hover:opacity-100 group-hover:text-accent transition-all duration-500">
                     {d.tagline}
                   </p>
                   <Link
                     to={`/services/${d.id}`}
-                    className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground group-hover:text-accent transition-all duration-300 flex items-center gap-2">
+                    className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground group-hover:text-accent transition-all duration-300 flex items-center gap-3">
                     Discover More
-                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="group-hover:translate-x-2 transition-transform">→</span>
                   </Link>
                 </div>
               </motion.div>
@@ -212,7 +208,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
   }
 
   return (
-    <section id="services" className="py-24 md:py-36">
+    <section id="services" className="py-24 md:py-36 bg-background">
       <div className="container-wide">
         {/* Header */}
         <motion.div
@@ -220,29 +216,27 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}>
+          transition={{ duration: 0.8 }}>
           
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-8 h-[2px] bg-accent" />
-            <span className="text-accent text-[13px] font-medium tracking-widest uppercase">
+          <div className="flex items-center gap-4 mb-8">
+            <span className="w-12 h-[2px] bg-accent" />
+            <span className="text-accent text-[11px] font-black tracking-[0.4em] uppercase">
               Our Services
             </span>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-[3.2rem] font-bold text-foreground leading-[1.1] text-balance">
-              3D Modelling across every discipline and LOD stage
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
+            <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-[0.9] tracking-tighter uppercase">
+              LOD <span className="text-muted-foreground/30">Precision</span> across Disciplines
             </h2>
-            <p className="text-muted-foreground text-base leading-relaxed max-w-md lg:ml-auto">
-              We deliver LOD-compliant 3D BIM models for structural, MEP and
-              architectural disciplines — from conceptual massing through to
-              as-built asset handover.
+            <p className="text-lg leading-relaxed lg:mr-auto max-w-md font-medium tracking-tight text-muted-foreground">
+              We deliver LOD-compliant digital assets for architectural, structural and MEP disciplines — from conceptual massing to Global asset handover.
             </p>
           </div>
         </motion.div>
 
         {/* Discipline selector tabs */}
         <motion.div
-          className="flex flex-wrap gap-2 mb-8"
+          className="flex flex-wrap gap-px bg-border/20 border border-border/10 mb-10 overflow-hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}>
@@ -253,9 +247,9 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
               <button
                 key={d.id}
                 onClick={() => setActiveDiscipline(d.id)}
-                className={`px-5 py-3 text-[11px] font-bold uppercase tracking-widest border transition-all duration-300 ${isActive ?
-                "bg-accent text-accent-foreground border-accent" :
-                "bg-card text-muted-foreground border-border hover:border-accent/50 hover:text-foreground"}`
+                className={`flex-1 min-w-[200px] px-10 py-6 text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-700 ${isActive ?
+                "bg-accent text-accent-foreground" :
+                "bg-background text-muted-foreground hover:bg-secondary/50 hover:text-foreground"}`
                 }>
                 {d.label}
               </button>);
@@ -265,37 +259,37 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
         {/* Active discipline detail */}
         <motion.div
           key={activeDiscipline}
-          className="bg-card border border-border p-8 md:p-12 lg:p-16 mb-6 relative overflow-hidden"
+          className="bg-secondary/10 border border-border/10 p-10 lg:p-20 mb-10 relative overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}>
+          transition={{ duration: 0.6 }}>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
             {/* Left — overview */}
             <div className="lg:col-span-5 relative z-10">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-accent text-[11px] font-bold tracking-[0.2em] uppercase">
-                  {active.label}
+              <div className="flex items-center gap-4 mb-8">
+                <span className="text-accent text-[9px] font-black tracking-[0.4em] uppercase opacity-60">
+                  DISCIPLINE OVERVIEW
                 </span>
               </div>
-              <h3 className="font-heading text-3xl md:text-4xl font-bold leading-[1.05] mb-4 tracking-tight text-foreground">
+              <h3 className="font-heading text-4xl lg:text-5xl font-black leading-none mb-8 tracking-tighter text-foreground uppercase">
                 {active.tagline}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-8">
+              <p className="text-sm leading-relaxed mb-12 text-muted-foreground font-medium">
                 {active.description}
               </p>
 
               {/* Capabilities */}
-              <div className="mb-8">
-                <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-muted-foreground mb-3 block">
-                  Capabilities
+              <div className="mb-12">
+                <span className="text-[10px] font-black tracking-[0.3em] uppercase text-accent mb-6 block">
+                  Core Capabilities
                 </span>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                   {active.capabilities.map((c) =>
                   <li
                     key={c}
-                    className="text-foreground text-xs leading-relaxed flex items-start gap-2">
-                      <span className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                    className="text-foreground text-[11px] font-black uppercase tracking-[0.1em] flex items-start gap-3 opacity-70 hover:opacity-100 transition-opacity">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1 shrink-0" />
                       {c}
                     </li>
                   )}
@@ -303,11 +297,11 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
               </div>
 
               {/* Tools */}
-              <div className="flex flex-wrap gap-2 mb-10">
+              <div className="flex flex-wrap gap-2 mb-16">
                 {active.tools.map((tool) =>
                 <span
                   key={tool}
-                  className="px-3 py-1 bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider border border-border/50">
+                  className="px-4 py-2 bg-background text-foreground text-[9px] font-black uppercase tracking-[0.2em] border border-border/20 shadow-sm">
                     {tool}
                   </span>
                 )}
@@ -315,39 +309,39 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-bold text-[11px] uppercase tracking-widest hover:bg-accent hover:text-accent-foreground transition-all duration-500">
-                Discuss Your Project
-                <span>→</span>
+                className="inline-flex items-center gap-5 px-14 py-6 bg-accent text-accent-foreground font-black text-[11px] uppercase tracking-[0.4em] hover:bg-foreground hover:text-background transition-all duration-500 shadow-xl group">
+                Discuss Strategy
+                <span className="group-hover:translate-x-2 transition-transform">→</span>
               </Link>
             </div>
 
             {/* Right — LOD stages */}
-            <div className="lg:col-span-7 relative z-10 lg:pl-10 lg:border-l border-border/50">
-              <div className="flex items-center gap-2 mb-8">
-                <span className="text-muted-foreground text-[10px] font-bold tracking-[0.15em] uppercase">
-                  LOD Progression — {active.label}
+            <div className="lg:col-span-7 relative z-10 lg:pl-16 lg:border-l border-border/10">
+              <div className="flex items-center gap-4 mb-10">
+                <span className="text-muted-foreground text-[9px] font-black tracking-[0.3em] uppercase opacity-40">
+                  LOD PROGRESSION ARCHITECTURE
                 </span>
               </div>
               <div className="space-y-4">
                 {active.lodStages.map((stage, i) =>
                 <motion.div
                   key={stage.lod}
-                  className="p-5 bg-secondary/30 border border-border/40 hover:border-accent/40 transition-all duration-300 relative overflow-hidden"
+                  className="p-8 bg-background border border-border/10 hover:border-accent/40 transition-all duration-700 relative overflow-hidden group/stage"
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}>
+                  transition={{ duration: 0.6, delay: i * 0.08 }}>
                     <div className="relative z-10">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="text-accent text-xs font-black tracking-widest uppercase">
+                      <div className="flex items-center gap-4 mb-3">
+                        <span className="text-accent text-xs font-black tracking-[0.2em] uppercase">
                           {stage.lod}
                         </span>
-                        <span className="h-[1px] w-4 bg-border" />
-                        <span className="text-foreground text-[13px] font-bold uppercase tracking-tight">
+                        <span className="h-px w-6 bg-border/20 group-hover/stage:w-12 group-hover/stage:bg-accent/40 transition-all duration-700" />
+                        <span className="text-foreground text-[11px] font-black uppercase tracking-widest opacity-60 group-hover/stage:opacity-100 transition-opacity">
                           {stage.phase}
                         </span>
                       </div>
-                      <p className="text-muted-foreground text-xs leading-relaxed">
+                      <p className="text-muted-foreground text-[12px] leading-relaxed font-medium">
                         {stage.desc}
                       </p>
                     </div>
@@ -360,37 +354,37 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
         {/* Supporting services */}
         <motion.div
-          className="mt-16 md:mt-24"
+          className="mt-24 md:mt-32"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}>
+          transition={{ duration: 0.8 }}>
           
-          <div className="flex items-center gap-3 mb-8">
-            <span className="w-8 h-[2px] bg-border" />
-            <span className="text-muted-foreground text-[13px] font-medium tracking-widest uppercase">
-              Supporting Services
+          <div className="flex items-center gap-4 mb-10">
+            <span className="w-12 h-[2px] bg-accent" />
+            <span className="text-accent text-[11px] font-black tracking-[0.4em] uppercase">
+              Supporting Infrastructure
             </span>
           </div>
 
-          <div className="border-t border-border">
+          <div className="border-y border-border/10 divide-y divide-border/10">
             {supportingServices.map((service) =>
             <Link
               key={service.num}
               to="/contact"
-              className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-7 md:py-8 border-b border-border items-start cursor-pointer">
+              className="group grid grid-cols-1 md:grid-cols-12 gap-8 py-12 items-center cursor-pointer hover:bg-secondary/10 transition-all duration-700 px-8">
               
-                <span className="md:col-span-1 text-muted-foreground/30 text-sm font-heading font-medium">
+                <span className="md:col-span-1 text-muted-foreground/20 text-xs font-black tracking-widest uppercase group-hover:text-accent group-hover:opacity-100 transition-all">
                   {service.num}
                 </span>
-                <h3 className="md:col-span-4 font-heading text-lg md:text-xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
+                <h3 className="md:col-span-4 font-heading text-2xl font-black text-foreground group-hover:text-accent transition-colors duration-500 uppercase tracking-tighter leading-none">
                   {service.title}
                 </h3>
-                <p className="md:col-span-5 text-muted-foreground text-sm leading-relaxed">
+                <p className="md:col-span-6 text-muted-foreground text-[13px] font-medium leading-relaxed opacity-70 group-hover:opacity-100 transition-opacity">
                   {service.desc}
                 </p>
-                <div className="md:col-span-2 flex items-center justify-end">
-                  <span className="text-muted-foreground/30 group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
+                <div className="md:col-span-1 flex items-center justify-end">
+                  <span className="w-12 h-12 rounded-full border border-border/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent group-hover:text-background transition-all duration-700 group-hover:translate-x-2">→</span>
                 </div>
               </Link>
             )}

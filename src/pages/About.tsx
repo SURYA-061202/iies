@@ -10,10 +10,10 @@ const About = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="min-h-screen bg-background pt-32 text-foreground">
       <Header />
       <AboutSection />
-      <div className="py-12 md:py-20">
+      <div className="pb-24 lg:pb-32">
         <StatsBar />
       </div>
       <Footer />

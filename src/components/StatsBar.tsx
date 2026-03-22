@@ -51,16 +51,16 @@ function StatItem({ stat, index }: {stat: typeof stats[0];index: number;}) {
   return (
     <motion.div
       ref={ref}
-      className="text-center py-10 md:py-14"
+      className="text-center py-12 lg:py-16 group"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}>
+      transition={{ duration: 0.8, delay: index * 0.1 }}>
       
-      <span className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tabular-nums tracking-tight text-foreground">
+      <span className="font-heading text-3xl md:text-4xl lg:text-[2.8rem] font-black tabular-nums tracking-tighter text-foreground block mb-2 transition-transform group-hover:scale-110 duration-500">
         {stat.prefix || ""}{displayValue}{stat.suffix}
       </span>
-      <p className="text-sm mt-3 font-medium text-muted-foreground">
+      <p className="text-[10px] font-black uppercase tracking-[0.4em] text-accent opacity-60 group-hover:opacity-100 transition-opacity">
         {stat.label}
       </p>
     </motion.div>);
