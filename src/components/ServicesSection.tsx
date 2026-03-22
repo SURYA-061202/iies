@@ -112,7 +112,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
 
   if (isHome) {
     return (
-      <section id="services" className="py-24 md:py-36 border-b border-border/10 bg-background">
+      <section id="services" className="py-16 md:py-36 border-b border-border/10 bg-background">
         <div className="container-wide">
           <div className="mb-20 relative">
             <motion.div
@@ -208,7 +208,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
   }
 
   return (
-    <section id="services" className="py-24 md:py-36 bg-background">
+    <section id="services" className="py-16 md:py-36 bg-background">
       <div className="container-wide">
         {/* Header */}
         <motion.div
@@ -259,7 +259,7 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
         {/* Active discipline detail */}
         <motion.div
           key={activeDiscipline}
-          className="bg-secondary/10 border border-border/10 p-10 lg:p-20 mb-10 relative overflow-hidden"
+          className="bg-secondary/10 border border-border/10 p-6 md:p-10 lg:p-20 mb-10 relative overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}>

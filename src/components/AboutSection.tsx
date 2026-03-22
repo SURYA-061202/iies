@@ -13,7 +13,7 @@ interface AboutSectionProps {
 
 const AboutSection = ({ isHome }: AboutSectionProps) => {
   return (
-    <section id="about" className="py-24 md:py-36 bg-background">
+    <section id="about" className="py-16 md:py-36 bg-background">
       <div className="container-wide">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           {/* Left column */}
@@ -52,7 +52,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
 
           {/* Right column */}
           <motion.div
-            className="lg:col-span-7 flex flex-col justify-center relative p-10 lg:p-16 border border-border/10 bg-secondary/10 overflow-hidden"
+            className="lg:col-span-7 flex flex-col justify-center relative p-8 md:p-10 lg:p-16 border border-border/10 bg-secondary/10 overflow-hidden"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -70,7 +70,7 @@ const AboutSection = ({ isHome }: AboutSectionProps) => {
             </p>
 
             {/* Quote */}
-            <div className="border-l-2 border-accent p-10 bg-background/40 backdrop-blur-sm">
+            <div className="border-l-2 border-accent p-6 md:p-10 bg-background/40 backdrop-blur-sm">
               <p className="text-lg leading-relaxed mb-6 font-medium text-foreground tracking-tight">
                 "IIES redefined the information flow on our largest capital projects.
                 Their data-first approach eliminated the typical coordination friction

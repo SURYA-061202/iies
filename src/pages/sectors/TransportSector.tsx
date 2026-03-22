@@ -48,7 +48,7 @@ const TransportSector = () => {
       <Header />
       
       {/* Hero Section */}
-      <section className="py-20 md:py-32 relative overflow-hidden bg-background">
+      <section className="py-16 md:py-32 relative overflow-hidden bg-background">
         <div className="container-wide relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -61,7 +61,7 @@ const TransportSector = () => {
               <span className="text-[11px] font-black uppercase tracking-[0.5em] text-accent">Sector Profile</span>
             </div>
             
-            <h1 className="font-heading text-6xl md:text-8xl font-black uppercase tracking-tighter mb-8 leading-[0.9] text-foreground">
+            <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter mb-6 md:mb-8 leading-[0.9] text-foreground break-words">
               TRANSPORT
             </h1>
             <p className="text-xl md:text-2xl font-medium tracking-tight text-muted-foreground/80 leading-relaxed max-w-2xl">
@@ -91,12 +91,12 @@ const TransportSector = () => {
       </section>
 
       {/* Scope Breakdown */}
-      <section className="py-24 bg-secondary/5 border-t border-border/10">
+      <section className="py-16 md:py-24 bg-secondary/5 border-t border-border/10">
         <div className="container-wide">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-24">
             
             <div className="col-span-1 lg:col-span-1 border-b lg:border-b-0 lg:border-r border-border/40 pb-16 lg:pb-0 lg:pr-16">
-              <h2 className="font-heading text-4xl font-black uppercase tracking-tighter mb-6 text-foreground/90 leading-none">
+              <h2 className="font-heading text-3xl md:text-4xl font-black uppercase tracking-tighter mb-6 text-foreground/90 leading-none">
                 Scope of Delivery
               </h2>
               <p className="text-lg font-medium tracking-tight text-muted-foreground/80 leading-relaxed">
