@@ -1,38 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import transportImg from "@/assets/project-transport.jpg";
-import energyImg from "@/assets/project-energy.jpg";
-import buildingsImg from "@/assets/project-buildings.jpg";
-
-const projects = [
-{
-  img: transportImg,
-  sector: "Transport",
-  title: "Rail Infrastructure — BIM Coordination",
-  scope: "Multi-discipline clash detection & 4D sequencing across a major civils package",
-  value: "£420M",
-  lod: "LOD 400",
-  services: ["BIM Coordination", "4D Sequencing", "Clash Detection"]
-},
-{
-  img: energyImg,
-  sector: "Energy",
-  title: "Power Generation — Digital Twin",
-  scope: "Federated Revit model & COBie data delivery for turbine hall MEP systems",
-  value: "£180M",
-  lod: "LOD 500",
-  services: ["Digital Twin", "COBie", "Federation"]
-},
-{
-  img: buildingsImg,
-  sector: "Buildings",
-  title: "Civic Quarter — Full Lifecycle BIM",
-  scope: "Full lifecycle BIM from Stage 2 concept through to Stage 5 asset handover",
-  value: "£95M",
-  lod: "LOD 500",
-  services: ["Information Management", "3D Modelling", "Handover"]
-}];
-
+import { projects } from "@/data/projectsData";
 
 interface ProjectsSectionProps {
   isHome?: boolean;
@@ -42,10 +10,10 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
   const displayProjects = isHome ? projects.slice(0, 2) : projects;
 
   return (
-    <section id="projects" className="py-24 md:py-36 border-t border-border/10 bg-background">
+    <section id="projects" className={isHome ? "py-24 md:py-36 border-t border-border/10 bg-background" : "pt-8 pb-16 md:pt-12 md:pb-20 bg-background"}>
       <div className="container-wide">
         <motion.div
-          className="mb-16 md:mb-24"
+          className={isHome ? "mb-16 md:mb-24" : "mb-10 md:mb-12"}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -66,21 +34,24 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-px bg-border/20 border border-border/10">
+        <div className="grid grid-cols-1 gap-6 md:gap-8">
           {displayProjects.map((project, i) =>
           <motion.div
-            key={project.title}
-            className="group grid grid-cols-1 lg:grid-cols-12 bg-background hover:bg-secondary/10 transition-all duration-700 cursor-pointer overflow-hidden"
+            key={project.slug}
+            className="group bg-background border border-border/20"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: i * 0.1 }}>
+            <Link
+            to={`/projects/${project.slug}`}
+            className="group grid grid-cols-1 lg:grid-cols-12 bg-background hover:bg-secondary/10 transition-all duration-700 cursor-pointer overflow-hidden">
             
               {/* Image */}
               <div className="lg:col-span-5 relative overflow-hidden">
-                <div className="aspect-[16/10] lg:aspect-auto lg:h-full">
+                <div className="aspect-[16/9] lg:aspect-auto lg:h-full">
                   <img
-                  src={project.img}
+                  src={project.cover}
                   alt={project.title}
                   className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000" />
                 
@@ -94,25 +65,25 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
               </div>
 
               {/* Content */}
-              <div className="lg:col-span-7 p-10 lg:p-20 flex flex-col justify-center">
-                <div className="flex items-center gap-10 mb-8">
+              <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-10 mb-5">
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">Asset Value</span>
-                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.value}</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">Location</span>
+                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.location}</span>
                   </div>
                   <div className="w-px h-10 bg-border/40" />
                   <div className="flex flex-col">
-                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">BIM Scope</span>
-                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.lod}</span>
+                    <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">Discipline</span>
+                    <span className="text-xs font-black tracking-widest text-foreground uppercase">{project.discipline}</span>
                   </div>
                 </div>
 
-                <h3 className="font-heading text-3xl md:text-4xl lg:text-5xl font-black leading-none mb-8 tracking-tighter text-foreground group-hover:text-accent transition-all duration-500 uppercase">
+                <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl font-black leading-none mb-4 tracking-tighter text-foreground group-hover:text-accent transition-all duration-500 uppercase">
                   {project.title}
                 </h3>
 
-                <p className="text-[14px] leading-relaxed mb-12 font-medium text-muted-foreground max-w-xl">
-                  {project.scope}
+                <p className="text-[14px] leading-relaxed mb-6 font-medium text-muted-foreground max-w-xl">
+                  {project.description}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
@@ -124,7 +95,13 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                     </span>
                 )}
                 </div>
+
+                <span className="mt-6 inline-flex items-center gap-4 text-accent text-[11px] font-black uppercase tracking-[0.3em] group-hover:text-foreground transition-colors">
+                  View Gallery · {project.images.length} Images
+                  <span className="group-hover:translate-x-2 transition-transform">→</span>
+                </span>
               </div>
+            </Link>
             </motion.div>
           )}
         </div>

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { bimPhases, bimServicesByPhase, type BIMPhase } from "@/data/bimServicesData";
 
 import structuralImg from "../assets/expertise/structural.png";
 import mepImg from "../assets/expertise/mep.png";
@@ -109,6 +110,8 @@ interface ServicesSectionProps {
 const ServicesSection = ({ isHome }: ServicesSectionProps) => {
   const [activeDiscipline, setActiveDiscipline] = useState("structural");
   const active = disciplines.find((d) => d.id === activeDiscipline)!;
+  const [activePhase, setActivePhase] = useState<BIMPhase>("design");
+  const phase = bimPhases.find((p) => p.id === activePhase)!;
 
   if (isHome) {
     return (
@@ -350,6 +353,78 @@ const ServicesSection = ({ isHome }: ServicesSectionProps) => {
               </div>
             </div>
           </div>
+        </motion.div>
+
+        {/* BIM services by phase */}
+        <motion.div
+          className="mt-24 md:mt-32"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}>
+
+          <div className="flex items-center gap-4 mb-8">
+            <span className="w-12 h-[2px] bg-accent" />
+            <span className="text-accent text-[11px] font-black tracking-[0.4em] uppercase">
+              BIM Services
+            </span>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-12">
+            <h2 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-[0.9] tracking-tighter uppercase">
+              Across the <span className="text-muted-foreground/30">Project</span> Lifecycle
+            </h2>
+            <p className="text-lg leading-relaxed lg:mr-auto max-w-md font-medium tracking-tight text-muted-foreground">
+              {phase.intro}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-px bg-border/20 border border-border/10 mb-8 overflow-hidden">
+            {bimPhases.map((p) => {
+              const isActive = p.id === activePhase;
+              return (
+                <button
+                  key={p.id}
+                  onClick={() => setActivePhase(p.id)}
+                  className={`flex-1 min-w-[160px] px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-700 ${isActive ?
+                  "bg-accent text-accent-foreground" :
+                  "bg-background text-muted-foreground hover:bg-secondary/50 hover:text-foreground"}`
+                  }>
+                  {p.label}
+                </button>);
+            })}
+          </div>
+
+          <motion.div
+            key={activePhase}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}>
+            {bimServicesByPhase[activePhase].map((service, i) => {
+              const to = service.slug ?
+              `/services/bim/${service.slug}` :
+              activePhase === "staffing" ? "/services/staffing" : "/contact";
+              return (
+                <Link
+                  key={service.title}
+                  to={to}
+                  className="group flex flex-col p-8 bg-background border border-border/20 hover:border-accent/40 hover:bg-secondary/10 transition-all duration-700">
+                  <span className="text-muted-foreground/40 text-[10px] font-black tracking-[0.3em] uppercase mb-6 group-hover:text-accent transition-colors">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-heading text-xl font-black text-foreground group-hover:text-accent transition-colors duration-500 uppercase tracking-tighter leading-none mb-4">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground text-[13px] font-medium leading-relaxed mb-8 flex-1">
+                    {service.description}
+                  </p>
+                  <span className="inline-flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground group-hover:text-accent transition-colors">
+                    {service.slug ? "Explore Service" : activePhase === "staffing" ? "View Staffing" : "Enquire"}
+                    <span className="group-hover:translate-x-2 transition-transform">→</span>
+                  </span>
+                </Link>);
+            })}
+          </motion.div>
         </motion.div>
 
         {/* Supporting services */}

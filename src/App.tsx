@@ -5,9 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import Projects from "./pages/Projects.tsx";
+import ProjectGallery from "./pages/ProjectGallery.tsx";
 import About from "./pages/About.tsx";
 import Sectors from "./pages/Sectors.tsx";
 import Services from "./pages/Services.tsx";
+import BIMServiceDetail from "./pages/BIMServiceDetail.tsx";
 import Staffing from "./pages/Staffing.tsx";
 import StructuralModelling from "./pages/StructuralModelling.tsx";
 import MEPModelling from "./pages/MEPModelling.tsx";
@@ -42,6 +44,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<ProjectGallery />} />
           <Route path="/about" element={<About />} />
           <Route path="/sectors" element={<Sectors />} />
           <Route path="/sectors/buildings" element={<BuildingsSector />} />
@@ -49,6 +52,7 @@ const App = () => (
           <Route path="/sectors/energy" element={<EnergySector />} />
           <Route path="/sectors/water" element={<WaterSector />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/bim/:slug" element={<BIMServiceDetail />} />
           <Route path="/services/modelling" element={<ModellingCategory />} />
           <Route path="/services/structural" element={<StructuralModelling />} />
           <Route path="/services/mep" element={<MEPModelling />} />

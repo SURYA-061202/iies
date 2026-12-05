@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 
 interface MegaMenuGroup {
   heading: string;
-  items: {label: string;href: string;children?: {label: string;href: string;}[];}[];
+  items: {label: string;href: string;children?: {label: string;href: string;desc?: string;}[];}[];
 }
 
 const megaMenuData: MegaMenuGroup[] = [
@@ -20,6 +20,16 @@ const megaMenuData: MegaMenuGroup[] = [
 {
   heading: "SERVICES",
   items: [
+  {
+    label: "BIM Services",
+    href: "/services",
+    children: [
+    { label: "BIM Design (LOD 300)", desc: "LOD Development & 3D Modelling", href: "/services/bim/lod-300-modelling" },
+    { label: "BIM Construction (LOD 400)", desc: "Fabrication-ready Modelling", href: "/services/bim/lod-400-modelling" },
+    { label: "4D Scheduling", desc: "Visual Construction Sequencing", href: "/services/bim/4d-scheduling" },
+    { label: "Scan to BIM", desc: "Point Cloud Processing", href: "/services/bim/scan-to-bim" },
+    { label: "BIM Staffing", desc: "Expert BIM Outsourcing & Staffing", href: "/services/staffing" }]
+  },
   {
     label: "3D Modelling",
     href: "/services/modelling",
@@ -337,8 +347,15 @@ const Header = () => {
                                             onClick={closeAll}
                                             className="text-[13px] font-black uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors flex items-center gap-3 group/sub"
                                           >
-                                            <span className="w-1.5 h-[1.5px] bg-border group-hover/sub:w-3 group-hover/sub:bg-accent transition-all duration-300" />
-                                            {child.label}
+                                            <span className="w-1.5 h-[1.5px] bg-border group-hover/sub:w-3 group-hover/sub:bg-accent transition-all duration-300 self-start mt-[0.6em] shrink-0" />
+                                            <span className="flex flex-col gap-1">
+                                              {child.label}
+                                              {child.desc &&
+                                              <span className="text-[10px] font-bold tracking-[0.15em] text-muted-foreground/60 group-hover/sub:text-accent/70 transition-colors">
+                                                  {child.desc}
+                                                </span>
+                                              }
+                                            </span>
                                           </Link>
                                         ))}
                                         <Link
@@ -435,6 +452,9 @@ const Header = () => {
                                     onClick={closeAll}
                                     className="block text-muted-foreground text-sm hover:text-accent transition-colors">
                                           {child.label}
+                                          {child.desc &&
+                                    <span className="block text-xs text-muted-foreground/60 mt-0.5">{child.desc}</span>
+                                    }
                                         </Link>
                                   )}
                                     </div>
