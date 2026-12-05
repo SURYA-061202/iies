@@ -85,13 +85,18 @@ const Footer = () => {
             </div>
 
             <div className="flex gap-4">
-              {["LinkedIn", "Twitter"].map((social) => (
+              {[
+                { label: "LinkedIn", href: "https://www.linkedin.com/company/indian-infraa-aec/" },
+                { label: "Email", href: "mailto:business@indianinfra.in" },
+                { label: "Call", href: "tel:+918939103103" },
+              ].map((social) => (
                 <a
-                  key={social}
-                  href="#"
+                  key={social.label}
+                  href={social.href}
+                  {...(social.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="px-6 py-2 border border-border/20 text-muted-foreground text-[10px] font-black uppercase tracking-[0.3em] hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-500"
                 >
-                  {social}
+                  {social.label}
                 </a>
               ))}
             </div>

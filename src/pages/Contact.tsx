@@ -9,7 +9,7 @@ const Contact = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background pt-32 text-foreground">
+    <div className="min-h-screen bg-background pt-24 text-foreground">
       <Header />
       <ContactSection />
       <Footer />
