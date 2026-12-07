@@ -114,7 +114,13 @@ const ProjectGallery = () => {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/20 border border-border/10">
+          {total === 0 && (
+            <p className="border border-border/20 p-10 text-center text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">
+              Project images coming soon
+            </p>
+          )}
+
+          <div className={total === 0 ? "hidden" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/20 border border-border/10"}>
             {project.images.map((image, i) => (
               <motion.button
                 key={image.src}

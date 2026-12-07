@@ -45,15 +45,15 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
             transition={{ duration: 0.8, delay: i * 0.1 }}>
             <Link
             to={`/projects/${project.slug}`}
-            className="group grid grid-cols-1 lg:grid-cols-12 bg-background hover:bg-secondary/10 transition-all duration-700 cursor-pointer overflow-hidden">
-            
-              {/* Image */}
-              <div className="lg:col-span-5 relative overflow-hidden">
-                <div className="aspect-[16/9] lg:aspect-auto lg:h-full">
+            className="group grid grid-cols-1 xl:grid-cols-12 bg-background hover:bg-secondary/10 transition-all duration-700 cursor-pointer overflow-hidden">
+
+              {/* Image: always landscape. Stacked below xl, beside the text from xl up */}
+              <div className="xl:col-span-7 relative overflow-hidden">
+                <div className="relative aspect-[16/9] xl:aspect-auto xl:h-full xl:min-h-[420px]">
                   <img
                   src={project.cover}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000" />
+                  className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000" />
                 
                   <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-transparent opacity-40" />
                   <div className="absolute top-8 left-8">
@@ -65,7 +65,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
               </div>
 
               {/* Content */}
-              <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center">
+              <div className="xl:col-span-5 p-6 md:p-8 lg:p-10 flex flex-col justify-center">
                 <div className="flex items-center gap-10 mb-5">
                   <div className="flex flex-col">
                     <span className="text-[9px] font-black uppercase tracking-[0.3em] mb-2 text-muted-foreground opacity-60">Location</span>
@@ -97,7 +97,7 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
                 </div>
 
                 <span className="mt-6 inline-flex items-center gap-4 text-accent text-[11px] font-black uppercase tracking-[0.3em] group-hover:text-foreground transition-colors">
-                  View Gallery · {project.images.length} Images
+                  {project.images.length > 0 ? `View Gallery · ${project.images.length} Images` : "View Project"}
                   <span className="group-hover:translate-x-2 transition-transform">→</span>
                 </span>
               </div>
