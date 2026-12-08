@@ -1,13 +1,23 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projectsData";
+
+const filters = [
+  { id: "all", label: "All Projects" },
+  { id: "india", label: "India" },
+  { id: "international", label: "International" },
+] as const;
 
 interface ProjectsSectionProps {
   isHome?: boolean;
 }
 
 const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
-  const displayProjects = isHome ? projects.slice(0, 2) : projects;
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const displayProjects = isHome
+    ? projects.slice(0, 2)
+    : projects.filter((p) => filter === "all" || (filter === "international") === !!p.international);
 
   return (
     <section id="projects" className={isHome ? "py-24 md:py-36 border-t border-border/10 bg-background" : "pt-8 pb-16 md:pt-12 md:pb-20 bg-background"}>
@@ -33,6 +43,24 @@ const ProjectsSection = ({ isHome }: ProjectsSectionProps) => {
             </Link>
           </div>
         </motion.div>
+
+        {!isHome &&
+        <div className="flex flex-wrap gap-px bg-border/20 border border-border/10 mb-8 overflow-hidden">
+            {filters.map((f) =>
+          <button
+            key={f.id}
+            type="button"
+            onClick={() => setFilter(f.id)}
+            aria-pressed={filter === f.id}
+            className={`flex-1 min-w-[160px] px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] transition-all duration-700 ${filter === f.id ?
+            "bg-accent text-accent-foreground" :
+            "bg-background text-muted-foreground hover:bg-secondary/50 hover:text-foreground"}`
+            }>
+                {f.label}
+              </button>
+          )}
+          </div>
+        }
 
         <div className="grid grid-cols-1 gap-6 md:gap-8">
           {displayProjects.map((project, i) =>

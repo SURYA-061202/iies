@@ -8,6 +8,7 @@ export interface Project {
   title: string;
   sector: string;
   location: string;
+  international?: boolean;
   discipline: string;
   description: string;
   services: string[];
@@ -179,9 +180,10 @@ export const projects: Project[] = [
     title: "Doha School Masterplan Landscape",
     sector: "Landscape",
     location: "Doha, Qatar",
+    international: true,
     discipline: "LOD 300 – 350",
     description:
-      "Landscape modelling at LOD 300 and 350 for a six-school masterplan development, coordinated with architectural, structural and MEP models.",
+      "Landscape modelling at LOD 300 and 350 for a Design & Build contractor on a six-school masterplan, coordinated with architectural, structural and MEP models and supported with general arrangement drawings and landscape documentation.",
     services: ["Landscape Modelling", "BIM Coordination", "Drawing Production"],
     cover: "/projects/doha-landscape/campus-view.jpg",
     images: [
@@ -194,9 +196,10 @@ export const projects: Project[] = [
     title: "Riyadh High-Rise MEP BOQ",
     sector: "Buildings",
     location: "Riyadh, Saudi Arabia",
+    international: true,
     discipline: "MEP BOQ",
     description:
-      "MEP BOQ services for a major high-rise project, with quantity take-offs from 2D drawings covering HVAC, plumbing, fire protection and electrical systems.",
+      "MEP BOQ services for a major high-rise project based on detailed CAD inputs and aligned with Saudi Arabian standards, with quantity take-offs from 2D drawings covering HVAC, plumbing, fire protection and electrical systems.",
     services: ["MEP BOQ", "Quantity Take-off", "Saudi Standards"],
     cover: "/projects/riyadh-high-rise/skyline-view.jpg",
     images: [
