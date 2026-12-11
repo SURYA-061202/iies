@@ -82,7 +82,7 @@ const ProjectGallery = () => {
 
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
               <div className="max-w-3xl">
-                <h1 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold leading-[0.9] tracking-tighter text-balance text-foreground uppercase mb-5">
+                <h1 className="font-heading text-2xl md:text-3xl lg:text-4xl font-bold leading-[0.9] tracking-tighter text-balance text-foreground mb-5">
                   {project.title}
                 </h1>
                 <p className="text-[14px] leading-relaxed font-medium text-muted-foreground max-w-xl">

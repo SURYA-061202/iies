@@ -32,7 +32,7 @@ const captionFromFile = (file: string) =>
 export const projects: Project[] = [
   {
     slug: "bangalore-projects",
-    title: "Bangalore Residential Developments",
+    title: "Bangalore Residential Project",
     sector: "Buildings",
     location: "Bangalore, India",
     discipline: "Residential",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chennai-projects",
-    title: "Chennai Residential Developments",
+    title: "Chennai Residential Tower Project 1",
     sector: "Buildings",
     location: "Chennai, India",
     discipline: "Residential",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chennai-commercial-development",
-    title: "Chennai Commercial Development",
+    title: "Chennai Commercial Development Project 1",
     sector: "Commercial",
     location: "Thoraipakkam, Chennai",
     discipline: "Commercial",
@@ -92,7 +92,7 @@ export const projects: Project[] = [
   },
   {
     slug: "infrastructure-engineering-projects",
-    title: "Infrastructure & Engineering Projects",
+    title: "Chennai Commercial Development Project 2",
     sector: "Industrial",
     location: "India",
     discipline: "MEP & Landscape",
@@ -112,23 +112,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "bangalore-high-rise-mep",
-    title: "Bangalore High-Rise Luxury Tower",
-    sector: "Buildings",
-    location: "Bangalore, India",
-    discipline: "MEP BIM",
-    description:
-      "Precise MEP BIM coordination for a premium 30+ storey residential building, ensuring efficient service routing and clash-free design.",
-    services: ["MEP Modelling", "BIM Coordination", "Clash Detection"],
-    cover: "/projects/high-rise-tower/aerial-view.jpg",
-    images: [
-      img("high-rise-tower", "aerial-view.jpg", "Luxury Tower — Aerial View"),
-      img("high-rise-tower", "mep-model.jpg", "Tower MEP Model"),
-    ],
-  },
-  {
     slug: "chennai-gated-community-bim",
-    title: "Chennai Gated Community",
+    title: "Chennai Commercial Development Project 2",
     sector: "Buildings",
     location: "Chennai, India",
     discipline: "BIM & Quantification",
@@ -140,39 +125,6 @@ export const projects: Project[] = [
       img("gated-community", "aerial-view.jpg", "Gated Community — Aerial View"),
       img("gated-community", "mep-model.jpg", "Apartment Cluster MEP Model"),
       img("gated-community", "utility-model.jpg", "Centralised Utility Model"),
-    ],
-  },
-  {
-    slug: "mumbai-lod-400-coordination",
-    title: "Mumbai LOD 400 Coordination",
-    sector: "Buildings",
-    location: "Mumbai, India",
-    discipline: "LOD 400",
-    description:
-      "Revit-based BIM with accurate rebar detailing, LOD 400 detailing and quantity extraction to support efficient planning and procurement.",
-    services: ["LOD 400 Modelling", "Rebar Detailing", "Quantity Take-off"],
-    cover: "/projects/lod-400-coordination/tower-elevation.jpg",
-    images: [
-      img("lod-400-coordination", "tower-elevation.jpg", "Residential Tower Elevation"),
-      img("lod-400-coordination", "development-aerial.jpg", "Development Aerial View"),
-      img("lod-400-coordination", "services-coordination.jpg", "Services Coordination Model"),
-    ],
-  },
-  {
-    slug: "formwork-rebar-modelling",
-    title: "Large-Scale Formwork & Rebar Modelling",
-    sector: "Buildings",
-    location: "India",
-    discipline: "LOD 400",
-    description:
-      "Rapid LOD 400 modelling of formwork and reinforcement for large-scale, multi-tower projects.",
-    services: ["LOD 400 Modelling", "Formwork", "Rebar"],
-    cover: "/projects/formwork-rebar/township-model.jpg",
-    images: [
-      img("formwork-rebar", "township-model.jpg", "Multi-Tower Township Model"),
-      img("formwork-rebar", "structural-frame.jpg", "Structural Frame Model"),
-      img("formwork-rebar", "tower-model.jpg", "Tower Detailing Model"),
-      img("formwork-rebar", "floor-plate-model.jpg", "Floor Plate Model"),
     ],
   },
   {

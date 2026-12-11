@@ -110,22 +110,18 @@ const Footer = () => {
                 <div className="border-b border-border/40">
                   <AccordionItem title="Buildings" items={[
                     { label: "Overview", to: "/sectors/buildings" },
-                    { label: "Case Studies", to: "/projects" },
                     { label: "Contact Specialist", to: "/contact" },
                   ]} />
                   <AccordionItem title="Transport" items={[
                     { label: "Overview", to: "/sectors/transport" },
-                    { label: "Case Studies", to: "/projects" },
                     { label: "Contact Specialist", to: "/contact" },
                   ]} />
                   <AccordionItem title="Energy" items={[
                     { label: "Overview", to: "/sectors/energy" },
-                    { label: "Case Studies", to: "/projects" },
                     { label: "Contact Specialist", to: "/contact" },
                   ]} />
                   <AccordionItem title="Water" items={[
                     { label: "Overview", to: "/sectors/water" },
-                    { label: "Case Studies", to: "/projects" },
                     { label: "Contact Specialist", to: "/contact" },
                   ]} />
                 </div>
